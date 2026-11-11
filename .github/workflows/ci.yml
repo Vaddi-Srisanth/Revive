@@ -1,0 +1,20 @@
+name: S0 checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.3"
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python -m pip check
+      - run: python -m pytest backend/tests -q
+      - run: python -m ruff check backend
