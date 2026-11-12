@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-11  
-**Phase:** PLANNING PACK PREPARED; DEVELOPMENT NOT STARTED.  
-**Active next slice:** **S0 — repo, API schema, finance helpers, test/CI scaffold**.  
-**Important:** This file describes the status **at creation of the documents**. Coding agents must update it only with actual evidence from their branch/CI/deployment. No implementation work is implied to have occurred.
+**Phase:** S0 APPROVED AND COMMITTED; S1 AUDIT UNDER REVIEW.
+**Active slice:** **S1 — dataset audit and leakage-safe preparation**.
+**Evidence:** The initial planning dashboard is preserved below. See §10 for current S1 evidence.
 
 ## 1. Status dashboard
 
@@ -58,7 +58,7 @@
 
 These items are **research context**, not proof that the model or app exists. See `ML_RESEARCH.md` for precise methodology and limitations.
 
-## 4. Current active tasks: S0
+## 4. Archived S0 checklist
 
 1. [ ] Assign four team owners and integration lead; use the approved Python 3.13.3 runtime.
 2. [ ] Create GitHub repo structure and copy nine planning docs to `docs/`.
@@ -120,4 +120,52 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-**Do not guess project state:** read `AGENTS.md`, `status.md` and `slice-spec.md`; present an S0 file-and-test plan; only then scaffold code. If asked to implement the entire system in one prompt, pause and explain the active-slice gate. A complete planning pack is **not** a complete product.
+S1 is active. Follow the authoritative root `slice-spec.md`. The S0 checklist above and the `docs/` snapshots are historical.
+
+## 10. S1 implementation evidence
+
+S0 approval baseline: `2159470d73c59c36c28b9db6af895fd3c2156e21`.
+The root slice specification is active. `docs/slice-spec.md` preserves the S0
+specification from the approved commit.
+
+The offline audit used `archive (2).zip`, member
+`accepted_2007_to_2018q4.csv/accepted_2007_to_2018Q4.csv`, and wrote
+`data/data_audit.json`. It streamed 2,260,701 records. Exact hashes are recorded
+in the ignored report. The archive SHA-256 starts with `b412cf8d26e30a63` and
+the uncompressed accepted member SHA-256 starts with `3eae03c28fd9d2e8`.
+
+| Origination year | Fully Paid | Charged Off | Selected |
+|---|---:|---:|---:|
+| 2011 | 12,602 | 1,499 | 14,101 |
+| 2012 | 37,567 | 5,903 | 43,470 |
+| 2013 | 88,044 | 12,378 | 100,422 |
+| 2014 | 140,255 | 22,315 | 162,570 |
+| Total | 278,468 | 42,095 | 320,563 |
+
+The exclusion ledger has 33 invalid or absent origination dates, 1,815,137
+records outside the year window, and 124,968 outside the term within the year
+window. No status exclusions occurred among rows inside both boundaries.
+Selected rows had no repeated or missing loan IDs, 16,925 missing employment
+values and 181 missing utilisation values. Development annual income reached
+USD 7,141,778 and utilisation reached 104.4 percentage points. These were
+retained. No cohort rows were capped or dropped after reconciliation.
+
+Open review gates: independently tie the archive to a source version and
+permitted usage, establish the outcome observation cutoff, and confirm feature
+timing and historical DTI obligations with source documentation. The owner
+must review these limitations before authorizing S2. S1 contains no modelling
+or calibration results.
+
+Verification on Python 3.13.3: `python -m pytest -q` passed 62 tests,
+`python -m ruff check backend ml` passed and `python -m pip check` reported
+no broken requirements. Two `python -m ml.build_dataset` runs with the
+same archive and member published 320,563 rows each under ignored
+`data/s1-splits` and `data/s1-repro`. SHA-256 matched for all three CSVs and
+their audit report. Hosted CI was not run.
+
+Pre-commit review fixes: the complete suite passed 87 tests, including four
+Windows junction cases run with permission to create test junctions. Ruff,
+`pip check`, `git diff --check` and output ignore checks passed. The real
+archive audit and build were rerun into ignored `data/s1-review-audit.json`
+and `data/s1-review-splits`. The cohort reconciled to 320,563 rows and SHA-256
+matched the prior standalone audit, all split CSVs and the build audit report.
