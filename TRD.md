@@ -334,3 +334,11 @@ streamlit run frontend/app.py
 - [ ] Public UI connects to the actual public API; cold start and server down are handled visibly.
 - [ ] Model source is trusted; no `.env`, raw training data, sensitive traces or private applicant information committed.
 - [ ] [TESTING.md](TESTING.md) gates pass and [status.md](status.md) includes evidence; no unsupported claim of production readiness.
+
+### S3 local documentation configuration
+
+The three business routes remain GET /health, GET /api/v1/metadata, and
+POST /api/v1/assess. Set REVIVE_DEV_DOCS=1 explicitly for local Swagger UI
+at /docs and the schema at /openapi.json. These auxiliary routes default
+to disabled and must stay disabled for public deployment. This opt-in
+satisfies the local OpenAPI documentation check in section 12.

@@ -1,20 +1,12 @@
-# REVIVE active slice — S2 synthetic model training
+# Active slice S3 — Local FastAPI assessment
 
-S1 baseline is 4f7b06d5f2b1e68659b2d9894de6eda45aef8bc0.
-S2 approval covers dependency checks, synthetic implementation and research documentation.
-Real Lending Club fitting and evaluation require a documented use basis and explicit owner approval.
+S2 is archived in docs/slice-spec-s2.md. Implement GET /health, GET
+/api/v1/metadata and POST /api/v1/assess with the frozen S2 bundle and the TRD.
+Use the verified S1 development summary for support. Warn on numeric values
+outside observed bounds and withhold on unfamiliar categories or missing evidence.
+Apply the illustrative finance policy independently. Verify locally with fictional
+inputs, automated tests and Postman cases. Stop for review before committing S3.
 
-See ml/S2_PROTOCOL.md for the frozen protocol and manifest. Use the exact S1
-predictor contract, keep all learned preprocessing inside development folds,
-and isolate calibration, selection and the sealed final evaluation. Hosted CI
-uses synthetic inputs. Local outputs belong under ignored artifacts/.
-S3, deployment and publication are outside this slice.
-
-An owner-approved local training grant and verified S1 audit digest are
-required for the fixed development and validation inputs. Final evaluation
-requires a distinct grant and an independently approved frozen manifest
-digest. The local register consumes each authorized experiment attempt.
-
-Owner records live at the fixed paths described in ml/S2_PROTOCOL.md.
-Keep the real holdout unavailable to the training process where possible.
-The real evaluation register tracks the fixed holdout across manifests.
+Local Swagger UI and OpenAPI are available only with REVIVE_DEV_DOCS=1.
+Public deployment leaves the flag unset. Readiness requires a successful
+prediction on the supported fictional Applicant A fixture.
