@@ -1,8 +1,8 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-11  
-**Phase:** S0 APPROVED AND COMMITTED; S1 AUDIT UNDER REVIEW.
-**Active slice:** **S1 — dataset audit and leakage-safe preparation**.
+**Phase:** S0 AND S1 COMMITTED; S2 SYNTHETIC IMPLEMENTATION.
+**Active slice:** **S2 — synthetic model training and calibration**.
 **Evidence:** The initial planning dashboard is preserved below. See §10 for current S1 evidence.
 
 ## 1. Status dashboard
@@ -120,7 +120,7 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-S1 is active. Follow the authoritative root `slice-spec.md`. The S0 checklist above and the `docs/` snapshots are historical.
+S2 is active. Follow the authoritative root `slice-spec.md`. The S0 checklist above and the `docs/` snapshots are historical.
 
 ## 10. S1 implementation evidence
 
@@ -169,3 +169,20 @@ Windows junction cases run with permission to create test junctions. Ruff,
 archive audit and build were rerun into ignored `data/s1-review-audit.json`
 and `data/s1-review-splits`. The cohort reconciled to 320,563 rows and SHA-256
 matched the prior standalone audit, all split CSVs and the build audit report.
+
+## 11. S2 synthetic implementation
+
+S1 commit 4f7b06d is the S2 branch baseline. The active root specification
+authorizes synthetic experiments and dependency checks. Real-data fitting
+and evaluation remain blocked by unresolved source permission and require
+explicit owner approval. See [S2 protocol](ml/S2_PROTOCOL.md).
+
+The S2 pre-commit changes add separate local training and final-evaluation
+grants, a local evaluation register, and CLI output restrictions. The real
+source-use gate remains closed. See ml/S2_PROTOCOL.md for the grant fields,
+operational limitations and pinned Joblib/NumPy warning.
+
+The owner identified the displayed Kaggle CC0 license as source-use evidence.
+Applicability to the audited archive and activation still need owner review.
+Fixed approval paths, separate evaluation registers and atomic metrics
+publication are implemented for synthetic verification.

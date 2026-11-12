@@ -1,21 +1,20 @@
-# REVIVE active slice — S1 dataset audit
+# REVIVE active slice — S2 synthetic model training
 
-Integration owner approved activation after S0 commit 2159470. The S0 specification
-and planning snapshots under docs/ are historical. The root documents govern S1.
+S1 baseline is 4f7b06d5f2b1e68659b2d9894de6eda45aef8bc0.
+S2 approval covers dependency checks, synthetic implementation and research documentation.
+Real Lending Club fitting and evaluation require a documented use basis and explicit owner approval.
 
-Audit the approved accepted CSV directly from the local ZIP. Reconcile the
-2011–2014, 36-month, Fully Paid/Charged Off cohort before cleaning. Stop split
-publication on any historical count discrepancy. Audit source rights, cutoff,
-feature timing, units, duplicates, missingness and anomalies. Keep 2014
-diagnostics to predeclared aggregate counts, missingness and integrity.
+See ml/S2_PROTOCOL.md for the frozen protocol and manifest. Use the exact S1
+predictor contract, keep all learned preprocessing inside development folds,
+and isolate calibration, selection and the sealed final evaluation. Hosted CI
+uses synthetic inputs. Local outputs belong under ignored artifacts/.
+S3, deployment and publication are outside this slice.
 
-Use the exact eleven predictors in ML_RESEARCH.md. Keep target and split
-metadata distinct from predictors. Preserve zero, map missing employment to
-Unknown and leave missing utilisation blank. Report anomalies before proposing
-cleaning. Use development data only for learned rules. No fitting in S1.
+An owner-approved local training grant and verified S1 audit digest are
+required for the fixed development and validation inputs. Final evaluation
+requires a distinct grant and an independently approved frozen manifest
+digest. The local register consumes each authorized experiment attempt.
 
-Code scope is ml/audit_raw.py, ml/build_dataset.py and ml/test_science.py.
-Document lineage, decisions and evidence in ml/data_dictionary_review.md,
-ml/README.md and status.md. CI runs fictional ZIP/CSV tests on Python 3.13.3.
-Keep real archives and derived records out of Git. Write local outputs under data/.
-S2, model artifacts, inference routes and frontend are outside this slice.
+Owner records live at the fixed paths described in ml/S2_PROTOCOL.md.
+Keep the real holdout unavailable to the training process where possible.
+The real evaluation register tracks the fixed holdout across manifests.
