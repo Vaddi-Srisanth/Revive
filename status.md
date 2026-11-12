@@ -186,3 +186,13 @@ The owner identified the displayed Kaggle CC0 license as source-use evidence.
 Applicability to the audited archive and activation still need owner review.
 Fixed approval paths, separate evaluation registers and atomic metrics
 publication are implemented for synthetic verification.
+
+## S2 closeout — 2026-11-12
+
+The owner approved the frozen sigmoid-calibrated Logistic Regression model
+for restricted educational and retrospective research demonstration.
+Infrastructure commit: 81738eb7ccc0c38927cf2e0218ea1d158f22d53b.
+The single 2014 evaluation completed under revive-s2-final-2014-2026-11-12.
+The frozen manifest, model, authorization, register, and metrics are preserved
+locally. See ML_RESEARCH.md and ml/model_card.md for results and limitations.
+S3 is in planning and awaits approval of the active slice specification.

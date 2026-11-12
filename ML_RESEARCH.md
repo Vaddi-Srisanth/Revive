@@ -191,3 +191,24 @@ Keep binary artifacts, large data and potentially sensitive rows out of Git unle
 - XGBoost Python documentation: `https://xgboost.readthedocs.io/`.
 - UCI credit-card default dataset (independent temporal extension): `https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients`.
 - RBI Digital Lending Directions 2025: consult official RBI text for general context; our 40% affordability rule is **not** represented as mandated by RBI.
+
+## S2 measured results — 2026-11-12
+
+The frozen sigmoid-calibrated Logistic Regression model met the 2013 selection
+criteria. Its 2013 selection Brier score was 0.104904 against 0.108095 for the
+dummy, and AP was 0.196685 against 0.123260. Calibrated XGBoost scored
+0.105258 Brier and 0.192900 AP, so it did not meet the improvement margin.
+
+| Partition | Loans | Observed | Mean predicted | ROC-AUC | AP | Brier | Log loss |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2013 selection | 50,211 | 12.326% | 12.341% | 0.646597 | 0.196685 | 0.104904 | 0.359068 |
+| 2014 final | 162,570 | 13.726% | 12.635% | 0.642617 | 0.210428 | 0.115053 | 0.386152 |
+
+The final run showed modest discrimination and overall underprediction of
+1.091 percentage points. The two occupied risk bands above 40% had 44 and
+4 observations. These findings concern funded, resolved 36-month Lending Club
+loans. The observation cutoff is unknown, listed amounts may reflect lender
+adjustments, and decision-stage bureau timing is unverified. The owner
+approved a restricted educational demonstration. API support rules and
+illustrative affordability policy are deployment assumptions. See
+[the model card](ml/model_card.md).
