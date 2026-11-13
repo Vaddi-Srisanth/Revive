@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/InstrumentSans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --champagne: #EACEAA;
+  --honey-garlic: #85431E;
+  --whiskey-sour: #D39858;
+  --burnt-coffee: #34150F;
+  --balsamico: #150C0C;
+  --ivory: #F8F5EF;
+  --paper: #FFFEFB;
+  --rail: #F0EADF;
+  --warm-surface: #F4E9D9;
+  --line: #DED6CB;
+  --line-strong: #CBBEAE;
+  --control-border: #9A8774;
+  --muted: #71675E;
+  --success: #3E654A;
+  --success-surface: #EDF2EB;
+  --error: #A1322D;
+  --error-surface: #FFF1ED;
+  --font-ui: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --rail-width: 232px;
+  --content-width: 1280px;
+}

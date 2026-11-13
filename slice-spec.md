@@ -1,29 +1,41 @@
-# Active slice S3.5A — Documentation and private-package closeout
+# Slice S4 closeout — Three-page local browser frontend
 
-Deadline: November 21, 2026. The root planning documents are authoritative.
-The completed S3 specification is archived in docs/slice-spec-s3.md.
+Owner approval: November 13, 2026. S3.5A closeout accepted at
+`291592b7b560116838ecf3e22e25a65a9fac8f51`; work on `feature/s4-frontend`.
+The owner accepted S4 implementation and functional verification and approved
+its local commit after final checks on November 13, 2026. Complete S4 closeout
+only; stop after committing and await review. S5 is not active.
 
-Reconcile the nine planning documents, freeze the S4 design contract, verify
-the existing local ignored Kaggle package without publishing it, and document
-academic and hosting readiness. Stage only reviewed S3.5A documentation in Git;
-never stage model artifacts, datasets, secrets, private approvals or evaluation
-registers. Preserve all existing work and S0–S3/frozen scientific results.
+## Approved scope
 
-S3.5A closes documentation and private-package preparation independently of a
-published Kaggle URL. Publication is deferred until closer to November 21,
-2026 and requires separate owner approval. Public visibility and Apache-2.0
-licensing are pending decisions. Do not claim Kaggle account-side private
-status has been verified. This work performs no upload, publication, push,
-merge or deployment and does not alter S3 inference behavior.
+- Build `frontend/index.html`, `assessment.html` and `results.html` using HTML,
+  shared CSS tokens, vanilla JavaScript, accessible responsive navigation and
+  the warm editorial design in `docs/s4-design.md`.
+- Read the unchanged S3 health/metadata endpoints; submit the exact 11-feature
+  request plus 36-month term and existing affordability inputs to `/api/v1/assess`.
+- Preserve unknown versus zero, show genuine historical risk separately from
+  illustrative eligibility/affordability, and handle 422, WITHHELD, loading,
+  unavailable backend, direct-load empty and stale-response states.
+- Use a minimal loopback same-origin static server/proxy restricted to frontend
+  files and the three existing S3 business endpoints. No backend behavior changes.
+- Keep manually entered inputs/results volatile across pages. Optional tab-session
+  storage is limited to the exact labeled fictional demo, bounded by expiry and
+  reset/edit/version invalidation. Do not put applicant data in URLs.
+- Add meaningful JS/frontend and local-proxy tests; verify a fictional browser
+  assessment with the trusted frozen model, desktop/mobile layout and keyboard use.
 
-After reviewed consistency, whitespace, hygiene and existing test checks pass,
-commit only the approved documentation with the requested S3.5A message. Then
-create feature/s4-frontend from that local baseline, preserving existing
-branches and commits, and prepare the S4 implementation plan for owner review.
-S4 can proceed independently using the unchanged local FastAPI backend.
+## Verification and stop boundary
 
-S4 will deliver the first three pages in docs/s4-design.md. S5 starts with
-Decision Stability; S6/S7 deliver the remaining feature pages. Random Forest,
-stacking and PCA remain optional exploratory research. Do not retrain, reopen
-the 2014 holdout, change the frozen model/contracts, or implement S4–S7 code.
-Stop after the closeout report and S4 plan; await review before implementation.
+Run the full existing Python suite, Ruff, pip check, frontend tests, local
+browser/API parity, whitespace and sensitive-file checks. Record actual outcomes
+in status.md and report exact changed files, UX limitations and design deviations.
+After all checks pass, inspect the exact staged list and diff, then commit only
+the reviewed S4 files with:
+
+`feat: build REVIVE multi-page JavaScript frontend`
+
+Stop after committing and await owner review.
+
+Do not modify S2 methodology, frozen model/artifacts/manifests/metrics/audits or S3
+inference contracts. Do not retrain, recalibrate, reopen the 2014 holdout, implement
+S5–S7, publish to Kaggle, deploy publicly, push or merge.

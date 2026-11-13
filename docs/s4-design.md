@@ -37,7 +37,9 @@ links. Display measured metrics and authentic API results with disclosures.
 
 ## S4 implementation boundary and verification plan
 
-S4 is planning only until owner review. Implement the three S4 HTML pages with
+S4 implementation and product-quality review were accepted on November 13,
+2026. The owner approved a local S4 commit after final repository, scope, privacy,
+test and staging checks. The three S4 HTML pages use
 shared CSS/vanilla JavaScript and a local same-origin proxy to the unchanged
 S3 FastAPI endpoints. First establish tokens and navigation, then metadata and
 the form, then real API result rendering. Keep historical repayment risk,
@@ -79,3 +81,17 @@ fixture/result. Session storage can survive reload or browser session restore;
 it is not memory-only and must never hold real applicant information. Do not
 persist either mode through a service-worker cache. Test that independent
 workspaces cannot read one another and that edits invalidate late API results.
+
+## S4 local implementation notes — November 13, 2026
+
+The approved visual identity and three-page scope are implemented for review;
+no S4 commit is authorized automatically. Fonts are self-hosted with upstream
+licenses. The manual-state worker requests extended lifetime and uses active
+port ownership to fork copied-tab tokens before reading profiles. Unsupported
+or storage-denied browsers retain the real manual result inline on Assessment;
+worker loss yields an empty Results page. This documented fallback extends the
+planning-only empty-state behavior without adding persistent manual storage.
+The Overview demo link uses a nonsensitive fixture-load fragment, never applicant
+values. A disabled, POST-only native form prevents data appearing in GET URLs
+before scripts initialize. See frontend/README.md and status.md for run/test
+instructions and verification boundaries. S5–S7 remain excluded.

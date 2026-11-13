@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-13\
-**Phase:** S0–S3 implemented locally; S3.5A documentation/private-package recovery verified for this closeout commit.
-**Active slice:** **S3.5A closeout; S4 planning only, awaiting review before implementation**.
-**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 application code has not been implemented and public deployment is not claimed.
+**Phase:** S0–S3 implemented locally; S3.5A accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`; S4 local implementation, functional verification and product-quality review accepted.
+**Active slice:** **S4 closeout only; S5 is not active**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 implementation and local verification are recorded below on `feature/s4-frontend`; the owner approved the local S4 commit after final checks. Public deployment is not claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
 
@@ -122,7 +122,11 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Close only the approved S3.5A documentation/private-package preparation and prepare the S4 plan. Follow the authoritative root `slice-spec.md`. After successful reviewed checks and documentation commit, create `feature/s4-frontend` from that local baseline, preserve existing branches/commits, and stop for owner review before S4 application code. The earlier checklists and `docs/` planning snapshots are historical.
+Complete only the approved S4 final checks and local commit on
+`feature/s4-frontend`, then stop for owner review. The accepted parent baseline
+is `291592b7b560116838ecf3e22e25a65a9fac8f51`; implementation and review evidence
+are recorded below. Preserve all S0–S3 contracts and frozen scientific evidence.
+Do not begin S5–S7, retrain, reopen the 2014 holdout, push, publish or deploy.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -245,3 +249,161 @@ holdout was reopened. Checked frozen/staging/audit files were unchanged afterwar
 No real-data training, recalibration, S3 behavior change, push, merge, upload,
 publication or deployment was performed. Account-side Kaggle visibility remains
 unverified and all publication/licensing decisions remain separate approval gates.
+
+
+## S4 local implementation — 2026-11-13 (awaiting owner review)
+
+The owner accepted S3.5A and authorized S4 implementation without an automatic
+commit. This entry supersedes the earlier handoff's S4-planned wording; earlier
+checkpoints remain historical. No S4 commit, push, merge or deployment occurred.
+
+Implemented Overview, Loan Assessment and Results as separate HTML pages with
+shared warm editorial CSS tokens, self-hosted Instrument fonts, accessible form
+controls, responsive navigation and reduced-motion support. Ten small vanilla
+JavaScript modules handle metadata, typed requests, volatile state and safe DOM
+rendering. The stdlib loopback helper serves only frontend assets and proxies the
+three existing S3 business routes. It does not modify the FastAPI application.
+See frontend/README.md for the two-terminal setup and test commands.
+
+The form supports all 11 frozen model fields, 36 months and existing-debt/DTI
+source selection. Unknown stays null and known zero stays zero. Real Fetch
+responses drive historical risk, separate illustrative eligibility, affordability,
+evidence warnings and provenance. Invalid typed values show an error summary
+and field feedback. Edits cancel/invalidate pending requests and previous results.
+Native fallback uses POST with the submit button disabled until its JavaScript
+handler is installed, preventing financial fields from entering GET URLs.
+
+Manually entered fictional profiles/results stay in volatile worker memory.
+The worker requests extended lifetime and active-port ownership; copied-token
+concurrent tabs fork before reading. Normal page exit releases ownership while
+retaining volatile state for navigation. Only the exact approved fictional demo
+and its genuine response can use expiring tab-session storage. Edits/reset/model
+changes clear it. Older or storage-denied browsers render manual results inline;
+worker loss produces an honest empty Results page. No manual profile is persisted.
+
+Verification on native macOS arm64 Python 3.13.3 and Node 26:
+
+- `PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest
+  backend/tests ml tests/frontend -q -p no:cacheprovider` with a temporary
+  `--basetemp`: **185 passed**, 44 existing Joblib/NumPy deprecation warnings,
+  6.85 seconds (137 existing tests and 48 new proxy/markup tests).
+- `node --test tests/frontend/core.test.mjs tests/frontend/view.test.mjs`:
+  **28 passed**, including null/zero, validation, Fetch/timeout/422/503,
+  WITHHELD, stale requests, demo expiry, worker loss, copied-token isolation,
+  full navigation and rendered-result semantics.
+- `python -m ruff check --no-cache backend ml scripts tests/frontend` and
+  `python -m pip check`: PASS. No dependency or Python-version pins changed.
+- Browser checks at 1280x720 and 390x844: all three pages/navigation, no horizontal
+  overflow, keyboard menu Enter/Escape, field labels, validation focus, direct-load
+  empty state, stale-edit invalidation, unavailable backend and genuine missing-FICO
+  WITHHELD passed. Browser logs contained no app script warnings/errors.
+- The approved fictional case rendered genuine historical risk **15.5%**, EMI
+  **$498.21** and combined burden **30.0%**. An independent local-proxy request
+  matched direct inference from the trusted hash-verified frozen artifact.
+  These are fictional runtime smoke results, not a new scientific evaluation.
+- Frozen model/manifest/evaluation/staging/support-audit hashes match prior pins.
+  No holdout was reopened, no real-data training/recalibration occurred and all
+  tracked backend, ML, sample, CI and dependency files remain unchanged.
+
+Review boundaries: no formal screen-reader audit or exhaustive browser/device
+certification is claimed. Manual cross-page recovery depends on browser worker
+lifetime; unsupported engines use the documented inline/empty fallback. The
+visual identity follows docs/s4-design.md; inline fallback is an explicitly
+documented extension to its loss/empty-state plan. S5–S7 remain unimplemented.
+Kaggle publication, public visibility, licensing and public hosting remain
+separate later owner-approval decisions. Await review before committing S4.
+
+
+## S4 product-quality review — 2026-11-13 (awaiting owner review)
+
+The owner requested a targeted quality pass without committing. Existing S4
+work was backed up outside tracked files. No S4 commit, staging, push, merge,
+publication, deployment or S5–S7 work occurred.
+
+Confirmed and corrected: the demo navigation fragment replayed on refresh;
+late restore/readiness/request completions could supersede newer input or work;
+page exit cleanup could register too late; body-read cancellation could be
+misreported as a malformed response. A model-version/availability change now
+clears an already displayed inline result and cancels its pending assessment.
+Loading uses an explicit Assessing label, and fallback results receive focus.
+
+Results now use structured, labelled inline sections when cross-page transfer
+is unavailable. A saved verified response shown during a backend outage has a
+compact timestamped warning, without a contradictory fatal-error panel. Empty,
+loading and error states hide the Edit action. Input summaries describe
+backend-derived DTI/debt without calculating extra prediction outputs. Result
+assumptions and explanatory text have improved readability; withholding reasons
+are shown only when relevant. The approved palette and fonts are unchanged.
+
+An intermittent initial disabled form was observed during browser navigation.
+Independent concurrent asset requests reproduced connection resets at the local
+frontend server's default listen queue of five. The frontend-only helper now
+admits a burst of connections with a queue of 64. A deterministic synthetic
+20-client module test failed under the old queue (15 dropped/reset connections)
+and passes under the new queue. A fresh 20-way static probe also passed 20/20.
+The loopback preview was restarted; repeated full journeys then passed. No
+speculative workspace/lifecycle redesign was introduced.
+
+Final verification on native macOS arm64 Python 3.13.3 and Node 26:
+
+- Full Python suite: **186 passed**, 44 existing Joblib/NumPy warnings, 7.16s.
+  Loopback tests ran with the required local-network permission.
+- `node --test tests/frontend/*.test.mjs`: **50 passed**, including controller
+  races, cancellation during body reads, current readiness, structured fallback,
+  safe text rendering and correct empty/saved/withheld semantics.
+- Ruff, pip check, tracked and untracked whitespace, local links/assets, JavaScript
+  syntax, Git ignore and sensitive-file hygiene checks: PASS.
+- Desktop 1280x720/800 and mobile 390x844 renderings of all three pages were
+  inspected. No horizontal overflow; keyboard menu Enter/Escape, field errors,
+  focus outlines, live announcements and reduced-motion CSS were checked. Key
+  normal-text contrast pairs meet 4.5:1; the field-border pair exceeds 3:1.
+- Genuine fictional API result: **15.5%** historical charge-off probability,
+  **USD 498.21/month** illustrative EMI and **30.0%** combined burden. A manually
+  entered fictional case returned **8.5%**, **USD 398.57/month**, **21.6%**.
+  Missing FICO returned WITHHELD without a fabricated probability.
+- Browser journeys covered direct empty Results, edits invalidating results,
+  pending-request supersession, refresh/back/forward, slow metadata, unavailable
+  cross-page transfer, the 12-second request timeout, backend outage and retry.
+  Review screenshots and diagnostic evidence are outside the repository.
+- All 31 protected tracked backend/ML/sample/CI/dependency files remain byte-exact
+  to HEAD; all 12 frozen/staging/audit hashes match prior pins. No holdout access,
+  retraining, recalibration, model modification or S3 inference change occurred.
+
+Manual data remains volatile; only the exact labelled fictional fixture may use
+expiring session storage. Formal screen-reader certification and exhaustive
+cross-browser coverage remain outside this review. S4 is ready for owner review
+of the uncommitted changes; await explicit approval before committing.
+
+
+## S4 approved local commit gate — 2026-11-13
+
+The owner accepted the S4 implementation and functional verification, subject to
+final checks, and authorized the local commit
+`feat: build REVIVE multi-page JavaScript frontend`. Earlier pending-review
+entries remain historical. S5 is not activated.
+
+The complete reviewed scope is 32 files: five modified documentation files and
+27 new source/test/font files. The 16-file product-quality delta described edits
+to that existing implementation, not the whole commit. All 32 paths and hashes
+matched the accepted review snapshots before these closeout-status updates.
+The 27 new files are three HTML pages, two CSS files, ten JavaScript modules,
+six font/license/provenance assets, one loopback helper and five test files.
+No generated review artifact is part of this scope. Screenshots, backups,
+verification reports and logs remain outside the repository.
+
+Fresh native macOS arm64 Python 3.13.3 verification: **186 Python tests passed**
+(44 existing Joblib/NumPy warnings, 7.26s), **50 JavaScript tests passed**, Ruff
+and pip check passed. All 31 protected tracked files and 12 frozen/staging/audit
+hashes match their prior pins. No model, methodology, dependency pin or S3
+inference behavior changed, and no holdout was reopened.
+
+A fresh browser Overview → Assessment → Results journey used the actual local
+FastAPI service and displayed the fictional case at 15.5% historical risk,
+USD 498.21/month illustrative EMI and 30.0% combined burden. Computed styles
+match all five approved brand colors. Manual applicant details remain volatile;
+only the exact labeled fictional fixture may use expiring tab-session storage.
+
+Final index validation must confirm the exact reviewed file list, staged
+whitespace and exclusion of private artifacts/data/secrets/screenshots before
+creating the approved local commit. Stop afterward for owner review; no push,
+merge, public deployment, Kaggle publication or later-slice work is authorized.

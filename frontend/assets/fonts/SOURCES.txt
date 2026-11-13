@@ -1,0 +1,23 @@
+Self-hosted Instrument font binaries are unmodified upstream bytes. License text differs only by removal of trailing whitespace.
+
+InstrumentSans.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/InstrumentSans%5Bwdth,wght%5D.ttf
+SHA-256: b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1
+
+InstrumentSerif.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf
+SHA-256: 498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88
+
+InstrumentSerif-Italic.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf
+SHA-256: 08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385
+
+InstrumentSans-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/OFL.txt
+Upstream SHA-256: 9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966
+Local SHA-256 (trailing whitespace normalized): bc29b497c4e8316b2d248322a9cea670c2f0afc24ae0eb7bbaa54e02e00eebab
+
+InstrumentSerif-OFL.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt
+Upstream SHA-256: 129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521
+Local SHA-256 (trailing whitespace normalized): b6b2292aa580937fb63796878d65a027a27f8c3db2d97601d0c34d9031f4ca17

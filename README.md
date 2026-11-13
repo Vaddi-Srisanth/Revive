@@ -1,6 +1,6 @@
 # REVIVE
 
-REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and the local FastAPI assessment service at commit `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A prepares the academic handoff and S4 design; the browser frontend remains planned. Use fictional requests under `samples/`. See [status.md](status.md) for current evidence and limitations.
+REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and the local FastAPI assessment service at commit `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A was accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`. The three-page S4 frontend is implemented and verified locally; see [frontend/README.md](frontend/README.md) for the two-terminal setup and tests. Use fictional requests under `samples/`. See [status.md](status.md) for current evidence and limitations.
 
 ## Windows setup
 
