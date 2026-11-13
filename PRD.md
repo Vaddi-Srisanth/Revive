@@ -137,3 +137,9 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 A release is not ready until `TESTING.md` gates pass and `status.md` records evidence. If research contradicts a design choice (e.g., unexpected target leakage or unusable feature), document the change in `ML_RESEARCH.md` and update API/UI/test contracts together. No silent model swaps. See `AGENTS.md` for coding-agent scope control.
 
 **Dependencies:** `ML_RESEARCH.md` is canonical for cohort, features and evaluation. `TRD.md` is canonical for API and engineering contracts. `APP_FLOW.md` is canonical for screen behaviours. `status.md` is canonical for current progress, not for historical facts.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+The faculty handoff requires the academic brief, verified Kaggle Models URL and version, and a working multi-page browser demonstration. See docs/s3.5-academic.md.

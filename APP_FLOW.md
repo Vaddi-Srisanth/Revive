@@ -151,3 +151,9 @@ Only API response can set model `AVAILABLE`. Local derived visuals may render EM
 ## 8. UX scope gate
 
 P0 screens: landing, form, assessment and health/errors. P1 after model passes science gates: Stability, Evidence, Alternatives, report. Do not design or implement an Indian-loan-mode tab, real document upload, personalised loan offer, chatbot, authentication or multi-agent dashboard under this spec. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for active slice sequencing.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+The six-page browser navigation and visual rules are specified in docs/s4-design.md. The screen labels above describe the UX. Implementation slice assignments follow the page matrix in the design contract.

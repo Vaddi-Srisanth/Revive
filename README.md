@@ -1,6 +1,6 @@
 # REVIVE
 
-REVIVE demonstrates loan affordability and the design of a historical US charge-off risk review. S0 provides Python contracts and finance functions. The current entry points are the tests and the two fictional JSON requests under `samples/`.
+REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and the local FastAPI assessment service at commit `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A prepares the academic handoff and S4 design; the browser frontend remains planned. Use fictional requests under `samples/`. See [status.md](status.md) for current evidence and limitations.
 
 ## Windows setup
 
@@ -9,11 +9,15 @@ Use Python **3.13.3**. Run these commands from the project root in PowerShell.
 ```powershell
 python --version
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r ml/requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest backend/tests -q
-.\.venv\Scripts\python.exe -m ruff check backend
+.\.venv\Scripts\python.exe -m pytest backend/tests ml -q
+.\.venv\Scripts\python.exe -m ruff check backend ml
 ```
+
+## Native macOS verification
+
+Use a separate native Python **3.13.3** environment outside this checkout; do not reuse a copied Windows `.venv`. Install both pinned requirement files unchanged. The recovery verification used arm64 macOS and a native source build of `xgboost-cpu==3.2.0`; see [status.md](status.md) for the executed checks. No runtime or dependency pins were changed.
 
 ## Reading an application
 
@@ -29,7 +33,9 @@ The root `AGENTS.md` is the authoritative agent instruction file. The other eigh
 
 Provisional roles are integration, backend, ML and frontend. Integration owns closeout and any activation of the next slice.
 
-## Open contract details
+## Archived S0 contract details
+
+The notes below record the S0 checkpoint. S3 now owns normalization, metadata and assessment behavior; use the current root TRD and backend schemas for integration. They do not describe current implementation gaps.
 
 - Request schemas preserve supplied DTI and debt. A pure helper calculates a derived value separately when the caller provides its inputs. HTTP normalization and derivation provenance belong to S3.
 - S0 checks the structure of category strings. Historical category lists and supported numeric ranges depend on the audited data and model manifest.

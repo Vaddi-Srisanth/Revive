@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** PLANNED. **No trained model, API, UI, or deployment is claimed to exist.** Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S3 implemented locally; latest confirmed implementation commit is `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A documentation/private-package recovery is verified in this documentation closeout; S4 implementation awaits owner review. S4 and later features remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -16,7 +16,7 @@
 5. Integration owner reviews diff/API contract, merges and updates `status.md` with results and next slice.
 6. Freeze `slice-spec.md` for one slice at a time. Every slice must have a negative scope list.
 
-**Critical path:** `S0 → S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8`. Parallel backend/frontend scaffolding is fine only once S0 contract is frozen; the release must still pass ordered gates. `S9` is optional, never a launch blocker.
+**Critical path:** `S0 → S1 → S2 → S3 → S3.5A → S4 → S5 → S6 → S7 → S8`. S3.5A closes documentation and private-package preparation; a published Kaggle URL is a separate faculty submission gate, not an S4 prerequisite. Parallel backend/frontend scaffolding is fine only once S0 contract is frozen; the release must still pass ordered gates. `S9` is optional, never a launch blocker.
 
 ## 1. Slice register and dependencies
 
@@ -26,7 +26,8 @@
 | S1 | Cohort raw audit, quality exclusions, leakage report | ML + reviewer | S0 | `data_audit.json`, counts, anomaly report, hashes |
 | S2 | Trained, compared, calibrated artifact and model card | ML | S1 | Manifest/artifact, validation & untouched test report |
 | S3 | Real FastAPI `/assess`, `/health`, `/metadata`, policy + EMI | Backend + ML | S2 | Postman and TestClient passing with true model |
-| S4 | Streamlit form + assessed result + deployment connectivity | Frontend + integration | S3 | Local + deployed E2E screenshot/proof and tests |
+| S3.5A | Academic handoff, private Kaggle package preparation, hosting plan | Integration + ML | S3 | Reviewed documentation, private-package checks and unchanged S3 verification; publication deferred |
+| S4 | Three-page browser frontend and local API connectivity | Frontend + integration | S3.5A | Local fictional browser-to-FastAPI E2E proof and tests; public deployment separately approved |
 | S5 | Decision Stability | Backend + frontend | S4 | Scenarios recalc real model + accounting invariants |
 | S6 | Evidence Priority | ML + backend + frontend | S5 | Rank algorithm benchmark + UI with no fake priority |
 | S7 | Alternatives + final decision report | Backend + frontend | S6 | Valid amounts, EMI arithmetic, tradeoffs, report fidelity |
@@ -37,7 +38,7 @@
 
 Without a valid calibrated model and manifest, a polished UI would risk hardcoded predictions. Without a stable `/assess` contract, three feature teams will write inconsistent definitions of income, DTI and term. Without a real baseline assessment, Stability/Evidence/Alternatives cannot honestly claim to be integrated. The plan intentionally puts **science before showmanship**, while allowing the team to scaffold UI with clearly marked synthetic fixed contract fixtures in tests (never false E2E claims).
 
-## 2. S0 — Project setup and contract checkpoint (ACTIVE FIRST SLICE)
+## 2. S0 — Project setup and contract checkpoint (completed slice definition)
 
 **Goal:** establish shared API vocabulary and reproducible development before manipulating 1.3M outcome labels. **Inputs:** planning pack, professor's teaching example, audited CSV reports. **Implementation changes:** create repository tree, `.gitignore`, `.env.example`, `README.md`, `backend/app/schemas.py`, package initialisation, `backend/app/finance.py` tests, CI skeleton, `samples/applicant_a.json` containing **fictional** values. Basic Pydantic models compile; no actual `/predict` or scored user interface yet.
 
@@ -79,7 +80,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 5. S3 — API and real model-backed assess service
 
-**Code:** `backend/app/main.py`, `schemas.py`, `validation.py`, `inference.py`, `policies.py`, `finance.py`, `support.py` and tests. **Routes:** `/health`, `/api/v1/metadata`, `/api/v1/assess`; `/docs` automatically generated. Other endpoints should return 404 until their actual slices exist, not fake placeholders claiming completion.
+**Code:** `backend/app/main.py`, `schemas.py`, `validation.py`, `inference.py`, `policies.py`, `finance.py`, `support.py` and tests. **Routes:** `/health`, `/api/v1/metadata`, `/api/v1/assess`; local `/docs` and `/openapi.json` require `REVIVE_DEV_DOCS=1` and default to disabled. Other endpoints should return 404 until their actual slices exist, not fake placeholders claiming completion.
 
 **Tasks:** load trusted artifact once; check manifest/version/schema/SHA; map exact 11 inputs, verify category normalization and DTI derivation; withhold score on missing core evidence; use allowed `emp_length` unknown and `revol_util` imputation only with explanation; compute EMI and combined burden in USD; return rule checks independent of model probability; return valid `model_version`, `policy_version`, `target_definition`, `support`. Use explicit 422/503 paths.
 
@@ -87,13 +88,15 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 **Exit:** backend usable independently from frontend, meets scope and verified contract.
 
-## 6. S4 — Streamlit application and integrated base deployment
+## 6. S4 — Three-page browser frontend with local API integration
 
-**Code:** `frontend/app.py`, optional components, UI tests, local/deployed smoke script. **Flow:** landing/methodology → applicant form → assessment (policy, actual risk or withheld, affordability) → limitations; navigation placeholders may be displayed as disabled “Not yet available” with accurate status, not fake simulated features.
+**Planning only until owner review.** Use `docs/s4-design.md` as the authoritative UI specification. Implement `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. Show only functional navigation links. Do not implement S5–S7 routes or pages.
 
-**Tasks:** read server metadata, use labels and USD units, show 36-month term, borrower's existing debt and model DTI separately, enter actual bureau fields, load fictional applicant, call API via configurable URL, handle 422/503/timeouts and provider cold start, prevent stale result reuse, display model cohort and review warnings. Test mobile layout and accessibility.
+**Tasks:** build tokens and accessible responsive navigation; fetch `/health` and `/api/v1/metadata`; populate supported categories and distinguish observed-support warnings from schema validation limits; submit exact typed assessment fields to `/api/v1/assess`; render genuine policy, historical risk, affordability, versions, evidence and limitations separately. Support USD, fixed 36 months, qualifying existing debt or DTI, all bureau fields, explicitly unknown evidence and a clearly labeled fictional applicant. Handle 422/503/timeouts, loading, missing evidence, unfamiliar categories, withheld predictions and stale-result invalidation. Never hardcode probabilities or duplicate server finance/inference logic.
 
-**Acceptance:** local end-to-end, deployed API `/health`, public frontend can actually assess sample; no probability coded in frontend, no non-36 scored option. **Release not yet complete:** P1 differentiators remain to implement.
+**Integration and privacy:** use relative Fetch URLs behind a local same-origin proxy serving only `frontend/` and forwarding the existing S3 endpoints to loopback FastAPI. Keep S3 behavior unchanged. Full HTML navigation loses ordinary JavaScript memory: validate the volatile manual-state handoff and fictional-only session-storage rules in `docs/s4-design.md`; never store real applicant inputs/results persistently or put them in URLs.
+
+**Acceptance:** all three pages work over local HTTP, a fictional browser assessment matches an independent call to the unchanged local FastAPI backend, and mobile/keyboard, 422/503/timeout, withheld, stale-edit and direct-load-empty states pass. Kaggle publication and public deployment are independent, separately approved later gates. S4 can proceed with the existing privately provisioned local model/backend. P1 differentiators remain for S5–S7.
 
 ## 7. S5 — Decision Stability Lab
 
@@ -127,7 +130,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 **Tasks:** clean install from README; pass unit, API, frontend, model science and deploy smoke gates; verify real data source terms; confirm model hash; test model unavailable/cold starts; load fictional case and run complete 3–5-minute presentation; collect Postman exports; capture verified calibration results with actual metrics, not placeholder numbers; test public URLs from an unrelated browser session. Secure environment variables and model distribution. Report all non-completed features honestly and keep older unsupported claims out of slides.
 
-**Deliverables:** publicly reachable backend `/docs`, API health and frontend, repository/README, trusted model artifact distribution, model card, metrics, structured evidence benchmark, decision report demo, screenshot/video if desired, and explicit known limitations. **Do not claim deployed until URLs work and smoke tests pass.**
+**Deliverables after separate deployment approval:** publicly reachable `/health`, `/api/v1/metadata` and frontend, locally verified opt-in API documentation, repository/README, trusted model artifact distribution, model card, metrics, structured evidence benchmark, decision report demo, screenshot/video if desired, and explicit known limitations. **Do not claim deployed until URLs work and smoke tests pass.**
 
 ## 11. S9 — Optional enhancements only if gates pass
 
@@ -144,7 +147,7 @@ A selection-bias explorer for rejected vs funded file distributions (date/field 
 
 ## 13. Operational fallback hierarchy if time becomes tight
 
-1. Preserve **correct real model + policy + FastAPI + one public Streamlit assessment** above all bells and whistles.
+1. Preserve **correct real model + policy + FastAPI + one public browser frontend assessment** above all bells and whistles.
 2. Preserve one well-tested **Stability Lab**; it is the best visual differentiator.
 3. Add alternatives with true EMI, keeping unsupported risk changes explicitly omitted.
 4. Add Evidence Priority **only as genuine scored prioritisation if evaluated**; otherwise honest missing-evidence workflow.
@@ -167,3 +170,9 @@ A hackathon deadline is a deadline, **not** permission to fake a capability. Sta
 ```
 
 A slice is never complete solely because an AI coding agent says “done.” See [TESTING.md](TESTING.md) for formal gates.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+S3.5A prepares the academic brief, local private Kaggle package and hosting handoff independently of publication. Kaggle publication is deferred until closer to November 21, 2026 and requires separate owner approval; public visibility and Apache-2.0 licensing are pending decisions. No account-side visibility has been verified by this work. S4 completes Overview, Loan Assessment and Results against the unchanged local FastAPI backend. Continue with S5 Decision Stability, S6 Evidence Priority, S7 Alternatives/Decision Report and S8 release rehearsal. Planning targets are S3.5A by Nov 15, local S4 by Nov 17, S5–S7 by Nov 19 and release checks on Nov 20; publication and deployment retain their separate approval gates. Defer Random Forest, stacking and PCA.

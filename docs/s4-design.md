@@ -1,0 +1,81 @@
+# S4–S7 browser design contract
+
+Warm Editorial + Modern SaaS. Default light theme with balanced,
+information-rich layouts. Define all visual tokens as CSS custom properties.
+
+| Primary color | Hex | Suggested role |
+|---|---|---|
+| Champagne | #EACEAA | Soft accent surfaces |
+| Honey Garlic | #85431E | Primary actions and links on light surfaces |
+| Whiskey Sour | #D39858 | Secondary accents with dark text |
+| Burnt Coffee | #34150F | Editorial headings |
+| Balsamico | #150C0C | Body text and dark surfaces |
+
+Warm ivory, white and accessible semantic error/success colors may support the
+palette. Use Instrument Serif for prominent headings and Instrument Sans for
+application text, with local serif/sans fallbacks. Use an 8px spacing scale,
+moderate radii, high contrast, visible keyboard focus, and subtle transitions
+that respect reduced motion. Use top navigation and a compact workspace sidebar.
+On narrow screens, collapse the sidebar into an accessible navigation control.
+
+| Page | File | Delivery |
+|---|---|---|
+| Overview | index.html | S4 |
+| Loan Assessment | assessment.html | S4 |
+| Results | results.html | S4 |
+| Decision Stability | stability.html | S5 |
+| Evidence & Alternatives | explore.html | S6 evidence, S7 alternatives |
+| Decision Report | report.html | S7 |
+
+Use HTML/CSS and vanilla JavaScript with Fetch, event listeners and DOM updates.
+S4 completes the first three pages. Build shared navigation and tokens first,
+then metadata and assessment submission, then the results view and direct-load
+empty state. Verify mobile layout, keyboard access, stale-result invalidation,
+and 422/503/timeout states. Keep fictional demo state scoped to the active
+workspace and out of URLs and long-lived storage. Show only functional feature
+links. Display measured metrics and authentic API results with disclosures.
+
+## S4 implementation boundary and verification plan
+
+S4 is planning only until owner review. Implement the three S4 HTML pages with
+shared CSS/vanilla JavaScript and a local same-origin proxy to the unchanged
+S3 FastAPI endpoints. First establish tokens and navigation, then metadata and
+the form, then real API result rendering. Keep historical repayment risk,
+illustrative policy eligibility and affordability visually separate. Categories
+come from metadata; observed numeric support ranges generate warnings rather
+than replacing schema validation. Keep missing values distinct from zero.
+
+The proposed structure is `frontend/{index,assessment,results}.html`,
+`frontend/assets/css/{tokens,styles}.css`, shared `api.js`, `navigation.js` and
+`workspace.js` with a volatile `workspace-worker.js`, plus one script per page
+under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
+Do not create S5–S7 application files or modify the model/API contracts.
+
+Verify a fictional browser assessment against a direct local API response,
+metadata failure, loading, field validation/422, missing evidence, unfamiliar
+categories, WITHHELD, 503, timeout, response/version mismatch, stale edits,
+direct-load empty states, keyboard access and narrow-screen navigation. Public
+deployment and Kaggle publication are separate later approval gates.
+
+## Multi-page state and privacy plan
+
+Ordinary JavaScript memory is lost during full navigation between these HTML
+pages. Do not claim that a module variable preserves an applicant across pages.
+The proposed default for manually entered inputs and API results is a volatile
+same-origin SharedWorker handoff, isolated by an opaque workspace token. Only
+the token may occupy tab-scoped storage; applicant inputs/results stay in
+memory. Validate browser support and worker lifetime in S4 before relying on
+this transport. If unsupported, terminated, expired or missing, the results
+page must show an honest empty state and link to assessment; a direct page load
+must never display invented results. Never serialize manual profiles into URLs,
+history state, window.name, localStorage, IndexedDB or sessionStorage.
+
+An optional fallback may use sessionStorage for the exact clearly labeled
+fictional demo fixture and its genuine API result/version only. Give that
+synthetic workspace a 15-minute TTL, clear it on reset, expiry or model-version
+change, and clear its stored result on every edit. Any edit that leaves the
+approved fixture switches to volatile manual mode and removes the serialized
+fixture/result. Session storage can survive reload or browser session restore;
+it is not memory-only and must never hold real applicant information. Do not
+persist either mode through a service-worker cache. Test that independent
+workspaces cannot read one another and that edits invalidate late API results.

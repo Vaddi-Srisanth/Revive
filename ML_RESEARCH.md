@@ -1,7 +1,7 @@
 # REVIVE — ML Research Protocol and Dataset Contract
 
 **Document ID:** REVIVE-ML-001 | **Version:** 1.0 | **As of:** 2026-11-11  
-**Research status:** Audited population and feature shortlist; **model not trained, metrics not measured**.  
+**Research status:** S1 audit and S2 frozen model/evaluation completed; see the S2 measured-results addendum and [status.md](status.md) for current evidence. Sections 1–13 preserve the original research protocol and its review gates.
 **Evidence classes:** **[AUDITED]** user-uploaded aggregate reports; **[SOURCE-DEFINED]** lending-field definitions reviewed in prior research; **[PROPOSED]** experimental design; **[UNVERIFIED]** demands new raw-dataset inspection or trained output.
 
 ## 1. Scientific claim, scope and estimand
@@ -212,3 +212,9 @@ adjustments, and decision-stage bureau timing is unverified. The owner
 approved a restricted educational demonstration. API support rules and
 illustrative affordability policy are deployment assumptions. See
 [the model card](ml/model_card.md).
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+Publish only the approved frozen sigmoid-calibrated Logistic Regression release after separate approval. Its Kaggle Models URL and version are publication evidence. Random Forest, stacking and PCA are optional exploratory research outside the submission critical path. The existing evaluation and model remain frozen.

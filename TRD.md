@@ -6,7 +6,7 @@
 
 ## 1. Technical objective and hard constraints
 
-Ship a publicly reachable, integrated **Streamlit UI → FastAPI inference service → trusted Joblib-trained scikit-learn pipeline** application. The model is trained **offline** on Lending Club's selected US historical resolved **36-month, 2011–2014 cohort**, not in the live API. Scope remains the four connected capabilities: core risk + policy, decision stability, evidence priority, and responsible 36-month alternatives. **No chatbot, bank integration, document identity verification, speculative multi-agent digital twin, or Indian-model claim.**
+Ship a publicly reachable, integrated **browser frontend UI → FastAPI inference service → trusted Joblib-trained scikit-learn pipeline** application. The model is trained **offline** on Lending Club's selected US historical resolved **36-month, 2011–2014 cohort**, not in the live API. Scope remains the four connected capabilities: core risk + policy, decision stability, evidence priority, and responsible 36-month alternatives. **No chatbot, bank integration, document identity verification, speculative multi-agent digital twin, or Indian-model claim.**
 
 The professor's instructional path, `train_model.py → saved .pkl/.joblib → FastAPI → Uvicorn → Postman`, is retained. Model-family selection (logistic baseline versus XGBoost challenger) is scientific rather than imposed by the professor's KNN churn example. Local commands, CI, API, and frontend must all use the **same** frozen feature and unit contract.
 
@@ -16,7 +16,7 @@ The professor's instructional path, `train_model.py → saved .pkl/.joblib → F
 
 ```mermaid
 flowchart TD
-  UI[Streamlit application] -->|HTTPS JSON| API[FastAPI v1]
+  UI[browser frontend application] -->|HTTPS JSON| API[FastAPI v1]
   API --> VALID[Pydantic / semantic validation]
   VALID --> ASSESS[Assessment orchestrator]
   ASSESS --> POLICY[Illustrative policy + EMI library]
@@ -44,12 +44,12 @@ All numeric calculations and inference happen server-side. The UI never derives 
 | Modelling | scikit-learn, XGBoost challenger; `ColumnTransformer`, `Pipeline`, `CalibratedClassifierCV` or vetted calibrated bundle | Compare measured results; don't deploy XGBoost automatically |
 | Model packaging | `joblib` with immutable manifest + SHA-256 | **Never load files from untrusted input** |
 | API | FastAPI, Pydantic v2, Uvicorn | OpenAPI `/docs`, typed response models |
-| UI | Streamlit, `requests`/HTTPX | Polished multi-section workflow without React setup |
+| UI | HTML, CSS, vanilla JavaScript and Fetch | Multi-page browser application |
 | Tests | pytest, FastAPI TestClient, optional Playwright browser smoke, Ruff | Unit, contract, scientific and live checks |
-| Deployment | Render (FastAPI) + Streamlit Community Cloud (UI), or equivalent | No need to host a training job; free tiers may sleep/change availability |
+| Deployment | HTTPS reverse proxy, static frontend and loopback FastAPI | No need to host a training job; free tiers may sleep/change availability |
 | Versions | GitHub PRs, branches, pinned lock/requirements, GitHub Actions | Four-person integration discipline |
 
-Optional SHAP only after tested correct feature attribution and acceptable latency; avoid model import / package conflicts. Avoid database for v1; application state can remain Streamlit session state, **not persisted**. No applicant accounts or production data retention.
+Optional SHAP only after tested correct feature attribution and acceptable latency; avoid model import / package conflicts. Avoid database for v1; manually entered applicant state must remain volatile and must not be persisted. Separate HTML page navigation destroys ordinary JavaScript memory; the proposed privacy-aware handoff and direct-load empty state are specified in docs/s4-design.md. No applicant accounts or production data retention.
 
 ## 4. Repository layout and ownership
 
@@ -77,10 +77,10 @@ revive/
 │   ├── tests/
 │   └── requirements.txt
 ├── frontend/
-│   ├── app.py
-│   ├── components/               # optional small modules
-│   ├── tests/
-│   └── requirements.txt
+│   ├── index.html               # S4 Overview
+│   ├── assessment.html          # S4 Loan Assessment
+│   ├── results.html             # S4 Assessment Results
+│   └── assets/                  # shared CSS and vanilla JavaScript
 ├── ml/
 │   ├── audit_raw.py
 │   ├── build_dataset.py
@@ -139,7 +139,7 @@ FEATURES = [
 
 ## 6. Frozen REST API version 1 — design contract
 
-**Base prefix:** `/api/v1`. All JSON. `Content-Type: application/json`. In the frontend use server URL from environment (`REVIVE_API_BASE_URL`), not a hard-coded localhost address. API `/docs` supports educational Postman tests. The example responses below illustrate **structure**, not measured predictions; do not invent a numeric trained score in documentation.
+**Base prefix:** `/api/v1`. All JSON. `Content-Type: application/json`. The frontend uses relative API paths with same-origin routing. API `/docs` supports educational Postman tests. The example responses below illustrate **structure**, not measured predictions; do not invent a numeric trained score in documentation.
 
 ### 6.1 `GET /health`
 
@@ -289,24 +289,23 @@ Not required for first deployment. V1 reports can be downloaded **client-side fr
 
 **Logging:** request correlation ID, endpoint, duration, status, server and model version; **never log full applicant request, precise income/FICO or unmasked personal financial profile by default**. Demo loads synthetic/non-identifying cases. Retain no user inputs on server in v1. If adding telemetry later, obtain appropriate notices/consent and retention rules.
 
-**CORS:** allow exact Streamlit deployment origin(s) via env variable; do not rely on `*` for authenticated endpoints if auth later added. Streamlit server-side requests generally do not need browser CORS. HTTPS; disable debug tracebacks in public API; `.env` and credentials ignored.
+**CORS:** Prefer same-origin HTTPS routing. For split origins, allow only the approved frontend origins and the required methods and headers. See docs/s3.5-hosting.md.
 
 **Failures:** 422 invalid fields; 503 model unavailable; timeout/network failure shown by UI with retry, no fabricated score; missing evidence yields 200 with `risk.WITHHELD`; OOD yields structured warnings and possibly withheld score per policy. Tests cover every case.
 
 ## 10. Deployment and environment
 
-**Backend Render:** build command `pip install -r backend/requirements.txt` (adjust `rootDirectory` or command to actual repository); start command `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`. Configure trusted artifact path, package versions and CORS origin in environment. Host's filesystem/size limits must be confirmed; model included in secure deployed release or authenticated artifact download with checksum verification.
+**Backend hosting:** Install both backend/requirements.txt and ml/requirements.txt. Provision the pinned files and use loopback Uvicorn behind the HTTPS proxy as described in docs/s3.5-hosting.md.
 
-**Frontend Streamlit Community Cloud:** entry `frontend/app.py`, requirements in frontend directory (or path supported by platform), app secret/environment `REVIVE_API_BASE_URL=https://<actual-render-host>`. Do not commit secrets. Display progress, error and cold-start messages.
+**Frontend:** Serve the static HTML pages and assets. Use relative API URLs behind a same-origin reverse proxy. Public browser configuration contains no secrets.
 
 **Local startup (after files exist):**
 ```bash
 python -m venv .venv
 # activate venv using OS-specific command
-pip install -r backend/requirements.txt
-uvicorn backend.app.main:app --reload
-# separately, after frontend deps:
-streamlit run frontend/app.py
+pip install -r backend/requirements.txt -r ml/requirements.txt
+uvicorn backend.app.main:app --host 127.0.0.1 --reload
+# S4 browser integration requires the same-origin proxy described in docs/s3.5-hosting.md
 ```
 
 **Postman:** use base URL env, save example requests for `/health`, `/api/v1/metadata`, `/api/v1/assess`, `/api/v1/stability`, `/api/v1/evidence/priority`, `/api/v1/alternatives`, plus invalid input and missing-evidence cases. Postman collection under `tests/postman/` with synthetic-only values.
@@ -342,3 +341,9 @@ POST /api/v1/assess. Set REVIVE_DEV_DOCS=1 explicitly for local Swagger UI
 at /docs and the schema at /openapi.json. These auxiliary routes default
 to disabled and must stay disabled for public deployment. This opt-in
 satisfies the local OpenAPI documentation check in section 12.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+S4 uses HTML, CSS and vanilla JavaScript. Fetch calls the existing S3 endpoints. Use DOM updates and event listeners, and serve pages over HTTP locally or HTTPS for release. See docs/s3.5-hosting.md for the same-origin plan and loader provisioning.

@@ -1,11 +1,13 @@
 # REVIVE — Project Status and Decision Log
 
-**Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-11  
-**Phase:** S0 AND S1 COMMITTED; S2 SYNTHETIC IMPLEMENTATION.
-**Active slice:** **S2 — synthetic model training and calibration**.
-**Evidence:** The initial planning dashboard is preserved below. See §10 for current S1 evidence.
+**Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-13\
+**Phase:** S0–S3 implemented locally; S3.5A documentation/private-package recovery verified for this closeout commit.
+**Active slice:** **S3.5A closeout; S4 planning only, awaiting review before implementation**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 application code has not been implemented and public deployment is not claimed.
 
-## 1. Status dashboard
+## 1. Archived planning dashboard — 2026-11-11
+
+This original snapshot predates S1–S3. Its NOT STARTED and OPEN entries must be read with the later evidence and current header; it is retained for traceability.
 
 | Workstream | Status | Evidence / next requirement |
 |---|---|---|
@@ -27,7 +29,7 @@
 | Public deployment | **NOT STARTED** | No project API or frontend URL exists yet |
 | Nine planning documents | **DRAFTED FOR TEAM REVIEW** | PRD, TRD, ML Research, App Flow, Plan, Agents, Active Slice, Testing, Status |
 
-## 2. Project facts and recorded decisions
+## 2. Initial project facts and recorded decisions (historical baseline)
 
 | ID | Decision | Evidence / authority | Status |
 |---|---|---|---|
@@ -48,7 +50,7 @@
 | ADR-015 | Evidence ranking must outperform/meaningfully compare with baselines; otherwise honest checklist | Research method; ML protocol | Gate selected |
 | ADR-016 | No final automated loan approval; outcomes are illustrative policy/risk support | PRD | Selected |
 
-## 3. What has actually been verified from user reports
+## 3. Initial verification from user reports (historical baseline)
 
 1. The uploaded full-profile scan reports 2,260,701 accepted and 27,648,741 rejected records; rejected records have no observed subsequent repayment label.
 2. Standard resolved: 1,076,751 fully paid and 268,559 charged off, across all years and tenors, for **1,345,310** standard resolved records.
@@ -56,7 +58,7 @@
 4. In the selected 11-feature audit, **16,925** employment-length nulls and **181** revolving-utilisation nulls; the checked selected-cohort rules reported **zero** nonpositive incomes, negative DTIs or FICO values outside 300–850.
 5. **Not verified:** full numeric distributions, all valid category mappings, duplicates, raw observation cutoff, true final default horizon, protection against selective labels, calibrated risk quality, deployment or ranking performance.
 
-These items are **research context**, not proof that the model or app exists. See `ML_RESEARCH.md` for precise methodology and limitations.
+These initial items are **research context**, not implementation evidence. Later sections record the completed S1/S2 work and S3 baseline. See `ML_RESEARCH.md` for measured results, methodology and continuing limitations.
 
 ## 4. Archived S0 checklist
 
@@ -85,15 +87,15 @@ These items are **research context**, not proof that the model or app exists. Se
 | R-08 | OOD or unsupported hypothetical scenarios | High | Manifest support boundaries and warning/withheld policy, measured tests |
 | R-09 | Real-person financial privacy if deployed publicly | High | Fictional demos only, no PII fields or server retention, minimal logs |
 | R-10 | Team unfamiliar with XGBoost/calibration | Medium | Logistic baseline first, learning while implementing, deploy measured winner |
-| R-11 | Deadline uncertain after earlier discussions | Medium | Explicit P0→P1 fallback and honest incomplete feature labels |
+| R-11 | November 21, 2026 submission deadline; publication/hosting gates outstanding | Medium | Keep local S4 independent; obtain separate owner approval near the deadline for publication and deployment |
 
 ## 6. Decisions requiring actual team confirmation
 
 - Who is the integration/merge owner, and who owns ML/backend/frontend?
 - Python 3.13.3 is approved. The team still needs to confirm the long-term dependency-lock tool.
-- Is the hackathon duration/working window **36 hours**, **10 days**, or another date? Previous discussions used both; **do not silently assume either**. The plan is ordered by technical dependencies, not invented due dates.
+- The earlier working-window question (36 hours versus 10 days) is superseded by the confirmed November 21, 2026 submission deadline. Milestone dates are planning targets; publication and deployment still require separate approval.
 - Has anyone confirmed the original Lending Club source licence and exact observation cutoff?
-- Have real lending-risk scores/metrics been produced? At creation of this file: **no**.
+- The initial answer to whether real scores/metrics existed was **no**. The S2 closeout below now records the frozen model and single final evaluation; do not rerun that evaluation.
 
 ## 7. Change history
 
@@ -120,9 +122,11 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-S2 is active. Follow the authoritative root `slice-spec.md`. The S0 checklist above and the `docs/` snapshots are historical.
+Close only the approved S3.5A documentation/private-package preparation and prepare the S4 plan. Follow the authoritative root `slice-spec.md`. After successful reviewed checks and documentation commit, create `feature/s4-frontend` from that local baseline, preserve existing branches/commits, and stop for owner review before S4 application code. The earlier checklists and `docs/` planning snapshots are historical.
 
-## 10. S1 implementation evidence
+## 10. S1 implementation evidence (historical work log)
+
+The following gate statements record the S1-era state; later S2 closeout evidence supersedes the then-closed training gate.
 
 S0 approval baseline: `2159470d73c59c36c28b9db6af895fd3c2156e21`.
 The root slice specification is active. `docs/slice-spec.md` preserves the S0
@@ -170,7 +174,9 @@ archive audit and build were rerun into ignored `data/s1-review-audit.json`
 and `data/s1-review-splits`. The cohort reconciled to 320,563 rows and SHA-256
 matched the prior standalone audit, all split CSVs and the build audit report.
 
-## 11. S2 synthetic implementation
+## 11. S2 synthetic implementation (historical work log)
+
+This section preserves the earlier synthetic-only stage. See the subsequent S2 closeout for the later owner-authorized local training/evaluation decision.
 
 S1 commit 4f7b06d is the S2 branch baseline. The active root specification
 authorizes synthetic experiments and dependency checks. Real-data fitting
@@ -195,4 +201,47 @@ Infrastructure commit: 81738eb7ccc0c38927cf2e0218ea1d158f22d53b.
 The single 2014 evaluation completed under revive-s2-final-2014-2026-11-12.
 The frozen manifest, model, authorization, register, and metrics are preserved
 locally. See ML_RESEARCH.md and ml/model_card.md for results and limitations.
-S3 is in planning and awaits approval of the active slice specification.
+S3 completed locally. See the faculty roadmap update below.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+S3 completed locally at `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A covers documentation and local private-package preparation; its closeout does not require publication. This work does not upload or publish the package, and Kaggle account-side visibility has not been verified. Public visibility and Apache-2.0 licensing remain pending owner decisions. Kaggle publication is deferred until closer to November 21, 2026, with separate owner approval; hosting also requires separate approval. S4 can proceed independently with the unchanged locally hosted FastAPI backend after S3.5A closeout and owner review of its implementation plan. S4 and S5–S7 remain planned.
+
+
+## S3.5A verification — 2026-11-13
+
+This documentation commit records the reviewed S3.5A recovery and private-package
+preparation checks. S4 remains planning only. The archived planning dashboard
+above preserves its original labels; the current three-page HTML/CSS/vanilla
+JavaScript plan is in `docs/s4-design.md`.
+
+Verification used an isolated native arm64 Python 3.13.3 environment. All 31
+applicable pinned requirements matched; `xgboost-cpu` 3.2.0 was built from source
+for this environment. Existing tests passed: **137 passed**, with 44
+Joblib/NumPy deprecation warnings, in 7.41 seconds. The command used
+`PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest
+backend/tests ml -q -p no:cacheprovider` with a fresh temporary `--basetemp`
+directory. `python -m ruff check --no-cache backend ml` passed and
+`python -m pip check` reported no broken requirements.
+
+Final documentation consistency and local-link checks passed (46 paths, no
+broken links), as did Git whitespace, ignore and sensitive-file hygiene checks.
+The reviewed scope is 15 Markdown files only. All tracked backend, ML, sample,
+CI and dependency files are byte-identical to the S3 implementation baseline.
+The 33 original line-ending-only modifications were restored without content
+changes. TRD encoding recovery used a verified reversible UTF-8/CP1252
+transformation, retaining its intended S3.5 edits and original technical contracts.
+
+Frozen model, manifest, final/selection metrics, validation indices and support
+audit hashes match their recorded pins. The staging package contains exactly
+the six approved files; model/manifest bytes match the frozen originals and the
+requirements digest matches the academic handoff. The native ML runtime matches
+the frozen manifest specification. A trusted hash-verified model startup and
+fictional TestClient smoke passed for health, metadata, genuine assessment/direct
+prediction parity, missing-FICO WITHHELD and invalid-input 422 cases. No 2014
+holdout was reopened. Checked frozen/staging/audit files were unchanged afterward.
+No real-data training, recalibration, S3 behavior change, push, merge, upload,
+publication or deployment was performed. Account-side Kaggle visibility remains
+unverified and all publication/licensing decisions remain separate approval gates.

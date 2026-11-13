@@ -164,7 +164,7 @@ Until model training, API-01 is **BLOCKED** rather than satisfied by mock predic
 | UI-04 | Change scenario | Previous scenario result cleared/marked stale |
 | UI-05 | Mobile/keyboard | Usable inputs; visual chart textual equivalent |
 | UI-06 | Timeout/503 | Retry action and no fake result |
-| DEP-01 | Backend public URLs | `/health`, `/docs` and model status tested externally |
+| DEP-01 | Backend public URLs, after separate deployment approval | `/health`, `/api/v1/metadata` and model status tested externally; `/docs` remains local opt-in only |
 | DEP-02 | Frontend public URL | Loads externally and calls actual public API |
 | DEP-03 | Fictional E2E case | UI result matches independent direct API response |
 | DEP-04 | Cold-start test | UI explains wake-up delay rather than using placeholder scores |
@@ -181,12 +181,11 @@ Until model training, API-01 is **BLOCKED** rather than satisfied by mock predic
 The commands below are **future commands**, not records of execution:
 
 ```bash
-python -m pytest backend/tests -q
-python -m pytest ml/test_science.py -q
-python -m pytest tests -q
+python -m pytest backend/tests ml -q
+# Browser tests under tests/ are added in S4; do not claim they exist yet.
 ruff check backend ml frontend tests
 uvicorn backend.app.main:app --reload
-streamlit run frontend/app.py
+# Use the same-origin proxy in docs/s3.5-hosting.md for S4 browser tests.
 ```
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
@@ -208,7 +207,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 - **S1:** reconciled source/counts, outlier/duplicates, feature-timing audit.
 - **S2:** real trained model/calibration or honest block, manifest, untouched 2014 metrics.
 - **S3:** real `/assess`, health/metadata, Postman and API tests.
-- **S4:** public working Streamlit form→risk/policy display, 503/422 handling.
+- **S4:** three locally served HTML pages with a working browser frontend form→real API risk/policy display, 422/503/timeout handling, responsive keyboard navigation and stale-result invalidation. Kaggle publication and public deployment are separate later approval gates.
 - **S5:** true Stability Lab with correct DTI dependencies.
 - **S6:** benchmarked evidence ranker **or** clearly described required-fields fallback.
 - **S7:** constrained 36m alternatives and faithful report.
@@ -231,3 +230,9 @@ Gate owner / approval:
 ```
 
 **Do not turn this planning table green merely because an agent reports success.** Evidence belongs in `status.md`, committed logs, or recorded CI results.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+Verify the Kaggle URL, version, access and downloaded digests after publication. For S4 verify direct page loads, keyboard and responsive navigation, Fetch error states and stale-result invalidation, and a fictional browser-to-API assessment. If origins differ, test preflight from the actual frontend origin. Confirm the distinct Kaggle and API URLs in the handoff.

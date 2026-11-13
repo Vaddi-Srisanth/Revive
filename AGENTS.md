@@ -6,7 +6,7 @@
 
 ## 1. Mission and prioritisation
 
-Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-risk decision-support app, **not** a generic loan approval classifier. Exactly these P0/P1 goals: trustworthy modelling, explicit policy, Decision Stability, Evidence Priority, Responsible Alternatives, transparent report. Keep the professor's offline Joblib → FastAPI → Postman → Streamlit/deployment learning flow. The original REVIVE X advanced causal twin/agents/sequence/psychometric/climate modules are **not** requested functionality. No chatbot.
+Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-risk decision-support app, **not** a generic loan approval classifier. Exactly these P0/P1 goals: trustworthy modelling, explicit policy, Decision Stability, Evidence Priority, Responsible Alternatives, transparent report. Keep the professor's offline Joblib → FastAPI → Postman → browser frontend/deployment learning flow. The original REVIVE X advanced causal twin/agents/sequence/psychometric/climate modules are **not** requested functionality. No chatbot.
 
 **Order of truth:** measured raw data > verified source definitions > tested model behaviour > app contracts > unverified idea/pitch. Never optimise for an attractive demo by falsifying model outputs. The expected product can say “insufficient evidence” or “no feasible alternative.”
 
@@ -61,7 +61,7 @@ Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-
 ## 6. API, code and architecture rules
 
 - API v1 endpoints (exact): `GET /health`; `GET /api/v1/metadata`; `POST /api/v1/assess`; `POST /api/v1/stability`; `POST /api/v1/evidence/priority`; `POST /api/v1/alternatives`. Implement only endpoints in active slice; do not return mock 200 success for incomplete future modules.
-- Put Pydantic contracts and normalisation in `backend/app/schemas.py` and `validation.py`. Centralise model calls in `inference.py`, policies/finance in `policies.py` and `finance.py`; no duplication in Streamlit.
+- Put Pydantic contracts and normalisation in `backend/app/schemas.py` and `validation.py`. Centralise model calls in `inference.py`, policies/finance in `policies.py` and `finance.py`; no duplication in browser frontend.
 - API must return `risk.status=AVAILABLE|WITHHELD`, real probability or `null`, `eligibility.status=PASS|REVIEW|FAIL`, explicit next action, support warnings, target/model/policy version. HTTP 422 invalid typed input; 503 missing model; 200 permitted evidence-null draft with score withheld.
 - Frontend reads `/metadata`, sends typed requests to backend, handles unavailable/timeout/422, clears stale results on edit. No model training, API keys or invented risk numbers on frontend.
 - Use descriptive functions, type hints, pure math where practical, fixed seed for experiments, docstrings for non-obvious financial semantics, and small testable modules. No unnecessary DB, complex Docker/Kubernetes, React migration, LLM prompts or auth.
@@ -110,3 +110,9 @@ When blocked, document **symptom → evidence → proposed options → recommend
 ```
 
 **Instruction to an agent starting work:** Implement **only** the current `slice-spec.md`; tell the integration owner when tests pass, then stop. Do not declare the entire REVIVE product ready just because your slice is complete.
+
+## Faculty submission roadmap
+
+Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
+
+Follow the faculty submission gates in IMPLEMENTATION_PLAN.md. Publication and deployment require separate approval.
