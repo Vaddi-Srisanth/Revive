@@ -1,11 +1,16 @@
-import {featureLabel} from './contract.js';
+/**
+ * Render genuine financial comparisons and provide the table reused by the printable report.
+ * Smaller amounts are tradeoffs, not offers; alternative historical risk is explicitly not computed.
+ */
+import {featureLabel} from './loan-contract.js';
 import {validateAlternativesResponse} from './alternatives-api.js';
-import {validateAssessmentResponse} from './api.js';
+import {validateAssessmentResponse} from './api-client.js';
 import {formatAssessmentTime, formatMoney} from './results-view.js';
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const money = value => finite(value) ? formatMoney(value) : 'Not available';
 const percent = value => finite(value) ? value.toFixed(2) + '%' : 'Not available';
+// Keep tiny nonzero differences visible below display precision rather than rounding them into apparent zero.
 export function signedComparisonMoney(value) {
   if (!finite(value)) return 'Not comparable';
   if (value !== 0 && Math.abs(value) < 0.005) return (value < 0 ? '−' : '+') + '<$0.01';
@@ -49,6 +54,7 @@ export function renderAlternativesBaseline(doc, assessment) {
 }
 
 /** Reused by the screen comparison and printable report. Values are server-calculated. */
+// Reuse one semantic financial table for the screen and report so units and row order remain consistent.
 export function createAlternativesTable(doc, response, {className = 'alternatives-table'} = {}) {
   validateAlternativesResponse(response);
   const table = element(doc, 'table', undefined, className);
@@ -92,6 +98,7 @@ function optionNotes(doc, option) {
 }
 
 /** Finance-only comparisons never display a manufactured alternative risk estimate. */
+// Display the server-selected smaller amounts with explicit tradeoffs and no invented candidate prediction.
 export function renderAlternatives(doc, response, {assessment = null, checkedAt = Date.now()} = {}) {
   validateAlternativesResponse(response);
   const baseline = find(doc, 'alternatives-baseline');
@@ -125,6 +132,7 @@ export function renderAlternatives(doc, response, {assessment = null, checkedAt 
     : response.alternatives.length + ' smaller financial comparison' + (response.alternatives.length === 1 ? '' : 's') + ' ready. Historical risk was not recalculated.';
 }
 
+// Clearing removes the baseline, rows and announcement; no stale financial result remains in the DOM.
 export function clearAlternatives(doc) {
   find(doc, 'alternatives-baseline')?.replaceChildren(); find(doc, 'alternatives-results')?.replaceChildren();
   const results = find(doc, 'alternatives-results'); if (results) results.hidden = true;

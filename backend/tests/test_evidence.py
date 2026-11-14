@@ -9,9 +9,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from backend.app.evidence import review_evidence
+from backend.app.eligibility_policy import POLICY_VERSION
+from backend.app.evidence_priority import review_evidence
 from backend.app.main import create_app
-from backend.app.policies import POLICY_VERSION
 from backend.app.schemas import EvidenceReviewRequest, EvidenceReviewResponse
 
 CASE = json.loads(Path("samples/applicant_a.json").read_text())

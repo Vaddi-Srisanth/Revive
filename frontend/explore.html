@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Explore: Evidence Priority and Responsible Alternatives share the same unchanged original workspace.
+  evidence.js and alternatives.js request genuine server policy/financial results, not guessed risk outputs.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,6 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
   <title>Evidence &amp; Alternatives · REVIVE</title>
+  <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="assets/js/evidence.js"></script>
@@ -14,6 +19,7 @@
 <body data-page="evidence">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="app-shell">
+    <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
     <aside class="workspace-rail" aria-label="Workspace sidebar">
       <div class="rail-top">
         <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark" aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
@@ -42,6 +48,7 @@
         <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Evidence &amp; Alternatives</strong></div>
         <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
       </header>
+      <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
       <main id="main-content" class="page-content" tabindex="-1">
         <noscript><div class="notice notice-error" role="alert">JavaScript is required to request genuine evidence priorities. No findings are inferred or restored without the current fictional inputs and backend response.</div></noscript>
         <section class="page-heading compact-heading" aria-labelledby="page-title">
@@ -51,7 +58,8 @@
         <nav class="explore-section-nav" aria-label="Evidence and loan comparison sections"><a class="button button-secondary" href="#evidence-content">Evidence priorities</a><a class="button button-secondary" href="#responsible-alternatives">Loan comparisons</a><a class="button button-secondary" href="report.html">Open Decision Report</a></nav>
         <p id="evidence-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         <div id="evidence-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
-        <section id="evidence-loading" class="state-panel" aria-labelledby="evidence-loading-title" aria-busy="true"><p class="small-label">YOUR CURRENT EVIDENCE</p><h2 id="evidence-loading-title">Finding the next check…</h2><p>Opening the available fictional inputs and checking what each finding affects.</p></section>
+        <!-- Evidence findings describe rule-based operational impact; they do not run a new risk prediction. -->
+<section id="evidence-loading" class="state-panel" aria-labelledby="evidence-loading-title" aria-busy="true"><p class="small-label">YOUR CURRENT EVIDENCE</p><h2 id="evidence-loading-title">Finding the next check…</h2><p>Opening the available fictional inputs and checking what each finding affects.</p></section>
         <section id="evidence-empty" class="state-panel" tabindex="-1" aria-labelledby="evidence-empty-title" hidden><span class="state-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11M14 13h2m-8 5h8"/></svg></span><p class="small-label">EVIDENCE COMES FROM YOUR INPUTS</p><h2 id="evidence-empty-title">Start with fictional details.</h2><p>No current application can be recovered in this workspace. Enter or assess a fictional case before reviewing its evidence.</p><div class="button-row"><a class="button button-primary" href="assessment.html">Start an assessment</a><a class="button button-secondary" href="assessment.html#fictional-demo">Load the fictional demo</a></div><p class="microcopy">Manual inputs stay in volatile memory. If the browser cannot carry that memory between pages, this page cannot restore the manual profile. Return to Assessment or use the labeled fictional demo. Expired and cleared workspaces also return here.</p></section>
         <section id="evidence-error" class="state-panel error-state" tabindex="-1" aria-labelledby="evidence-error-title" role="alert" hidden><p class="small-label">EVIDENCE CHECK UNAVAILABLE</p><h2 id="evidence-error-title">We couldn’t complete this check.</h2><p id="evidence-error-message">Check the local backend and try again. No new priorities have been calculated.</p><div class="button-row"><button id="retry-evidence" class="button button-primary" type="button">Try again</button><a id="evidence-correct-inputs" class="button button-secondary" href="assessment.html">Review application inputs</a></div></section>
         <div id="evidence-content" tabindex="-1" hidden>
@@ -62,7 +70,8 @@
           </div>
           <section id="evidence-context" class="evidence-context-panel" aria-label="Evidence policy and research context"></section>
         </div>
-        <section id="responsible-alternatives" class="alternatives-section" aria-labelledby="alternatives-heading">
+        <!-- Smaller-amount comparisons require a stated minimum need and retain the original model result. -->
+<section id="responsible-alternatives" class="alternatives-section" aria-labelledby="alternatives-heading">
           <div class="alternatives-heading"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> RESPONSIBLE LOAN ALTERNATIVES</p><h2 id="alternatives-heading">A smaller amount.<br>A different monthly picture.</h2><p>Compare supported, smaller hypothetical amounts against the original request. Keep the borrowing need and the financial trade-off in view.</p></div><span class="label-tag">Illustrative financial comparisons</span></div>
           <p id="alternatives-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
           <div id="alternatives-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>

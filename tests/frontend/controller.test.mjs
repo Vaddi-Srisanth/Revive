@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {MODEL_FEATURES, FICTIONAL_APPLICANT, featureLabel, serializeApplication} from '../../frontend/assets/js/contract.js';
+import {MODEL_FEATURES, FICTIONAL_APPLICANT, featureLabel, serializeApplication} from '../../frontend/assets/js/loan-contract.js';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return {promise, resolve, reject}; };
 const settle = () => new Promise((resolve) => setImmediate(resolve));

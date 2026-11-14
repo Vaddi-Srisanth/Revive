@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/contract.js';
-import {TARGET_DEFINITION} from '../../frontend/assets/js/api.js';
+import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/loan-contract.js';
+import {TARGET_DEFINITION} from '../../frontend/assets/js/api-client.js';
 import {buildAlternativesRequest, getAlternatives, validateAlternativesResponse} from '../../frontend/assets/js/alternatives-api.js';
 
 // Synthetic API-contract fixtures only. These rounded finance/probability values

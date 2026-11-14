@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/contract.js';
+import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/loan-contract.js';
 import {baselineControls, buildScenario, compareAssessments} from '../../frontend/assets/js/stability-model.js';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return {promise, resolve, reject}; };

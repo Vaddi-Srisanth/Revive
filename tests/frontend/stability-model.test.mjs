@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FICTIONAL_APPLICANT, MODEL_FEATURES} from '../../frontend/assets/js/contract.js';
-import {TARGET_DEFINITION} from '../../frontend/assets/js/api.js';
+import {FICTIONAL_APPLICANT, MODEL_FEATURES} from '../../frontend/assets/js/loan-contract.js';
+import {TARGET_DEFINITION} from '../../frontend/assets/js/api-client.js';
 import {baselineControls, buildScenario, compareAssessments} from '../../frontend/assets/js/stability-model.js';
 
 // Synthetic unit fixtures: none of these test probabilities is a measured prediction.

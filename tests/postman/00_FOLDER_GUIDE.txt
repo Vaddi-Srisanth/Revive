@@ -1,0 +1,11 @@
+REVIVE FOLDER GUIDE — tests/postman
+
+The ordered fictional API demonstration collection for Postman.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- revive-local.postman_collection.json — Run the ten fictional API cases in order; earlier requests set later comparison context.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

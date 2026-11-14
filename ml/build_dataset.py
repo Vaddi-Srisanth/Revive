@@ -17,10 +17,12 @@ from ml.audit_raw import (
     write_report,
 )
 
+# Historical temporal boundary: later loans never enter the earlier training partition.
 SPLITS = {2011: "development", 2012: "development", 2013: "validation", 2014: "test"}
 
 
 def build(archive: Path, member: str, destination: Path, *, expected=None) -> dict:
+    """Create chronological splits only after audited counts and data-quality checks pass."""
     expected = EXPECTED if expected is None else expected
     destination = Path(destination)
     if destination.exists():
@@ -72,6 +74,7 @@ def build(archive: Path, member: str, destination: Path, *, expected=None) -> di
 
 
 def main():
+    """Run the historical dataset-building CLI; normal application startup never calls it."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--member", required=True)

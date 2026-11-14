@@ -1,10 +1,14 @@
+/**
+ * Responsible Alternatives controller embedded in Explore, using the existing shared workspace connection.
+ * A stated minimum need is required before requesting genuine server calculations; edits invalidate old comparisons.
+ */
 /** S7 component shares Explore's single volatile workspace connection. */
-import {getMetadata} from './api.js';
+import {getMetadata} from './api-client.js';
 import {buildAlternativesRequest, getAlternatives} from './alternatives-api.js';
 import {renderAlternatives, renderAlternativesBaseline, clearAlternatives} from './alternatives-view.js';
 import {assessmentKey} from './report-state.js';
 import {WORKSPACE_TTL_MS} from './workspace-worker.js';
-import {byId, text, show, readableError} from './ui.js';
+import {byId, text, show, readableError} from './ui-components.js';
 
 export function initAlternatives(workspace) {
   const form = byId('alternatives-form'), minimum = byId('minimum-financing-need');
@@ -24,6 +28,7 @@ export function initAlternatives(workspace) {
     cancel(); clearTimeout(timer); original = null; metadata = null; clearAlternatives(document); button.disabled = true; state('empty'); feedback(message);
     text('alternatives-announcement', message);
   }
+  // Source identity and expiry must still match after every await before a comparison can be displayed.
   async function current(key) {
     const saved = await workspace.get();
     const expired = !Number.isFinite(saved.updatedAt) || Date.now() - saved.updatedAt >= WORKSPACE_TTL_MS
@@ -41,6 +46,7 @@ export function initAlternatives(workspace) {
       catch { if (active) empty('The volatile assessment is unavailable. Assess again.'); }
     }, Math.max(1, end - Date.now()));
   }
+  // Recover the genuine original and current supported-amount metadata before enabling the form.
   async function load() {
     cancel(); clearResult(); errors(); feedback(); state('loading'); metadata = null; button.disabled = true;
     const generation = epoch; controller = new AbortController(); const job = controller;
@@ -64,10 +70,12 @@ export function initAlternatives(workspace) {
       text('alternatives-error-message', readableError(error)); state('error');
     } finally { if (controller === job) controller = null; }
   }
+  // A changed minimum need makes the old result invalid immediately.
   minimum.addEventListener('input', () => {
     cancel(); clearResult(); errors(); workspace.clearSection?.('alternatives').catch(() => {});
     feedback('Minimum borrowing need changed. Compare again for current server calculations.');
   });
+  // Collect the stated need, call FastAPI and accept only the response belonging to this unchanged original.
   form.addEventListener('submit', async event => {
     event.preventDefault(); cancel(); clearResult(); errors(); feedback();
     const generation = epoch;

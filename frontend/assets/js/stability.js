@@ -1,11 +1,15 @@
-import {assessApplication, validateAssessmentResponse} from './api.js';
+/**
+ * Stability Lab controller: recover an unchanged original, collect hypothetical inputs and request a new API assessment.
+ * Revision, expiry and request-identity checks protect against stale results while keeping the baseline read-only.
+ */
+import {assessApplication, validateAssessmentResponse} from './api-client.js';
 import {createWorkspace} from './workspace.js';
 import {WORKSPACE_TTL_MS} from './workspace-worker.js';
 import {initNavigation} from './navigation.js';
 import {baselineControls, buildScenario, compareAssessments} from './stability-model.js';
 import {renderBaseline, renderComparison, clearComparison} from './stability-view.js';
 import {formatMoney, formatAssessmentTime} from './results-view.js';
-import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui.js';
+import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui-components.js';
 
 // The original workflow assessment is read-only here. Hypothetical profiles and
 // responses enter only bounded volatile report memory, never browser storage or a navigation URL.
@@ -39,6 +43,7 @@ function busy(value) {
   if (label) label.textContent = value ? 'Comparing… ' : idleLabel;
   if (value) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
 }
+// Each edit advances a revision and aborts old work so a late response cannot overwrite new controls.
 function cancel(message = '') {
   workspace.clearSection?.('stability').catch(() => {});
   revision++; controller?.abort(); controller = null;
@@ -109,6 +114,7 @@ function empty(message) {
 function sameBaseline(current) {
   return Boolean(baseline && current?.assessment && signature(current.assessment) === signature(baseline));
 }
+// Bound the original assessment lease, including the exact-fictional fallback deadline.
 function scheduleExpiry(current) {
   clearTimeout(expiryTimer);
   if (!baseline || !Number.isFinite(current.updatedAt)) return;
@@ -139,6 +145,7 @@ async function checkBaseline() {
   if (!sameBaseline(latest)) { empty('The original assessment expired or changed. Assess again before comparing.'); return false; }
   scheduleExpiry(latest); return true;
 }
+// Recover the original and verify current metadata before enabling hypothetical comparison.
 async function loadBaseline({preserveInputs = false} = {}) {
   const epoch = ++loadEpoch, previousKey = signature(baseline);
   cancel(); ready = false; busy(false);
@@ -198,6 +205,7 @@ form.addEventListener('change', (event) => {
   if (event.target.tagName !== 'SELECT') return;
   cancel('The debt assumption changed. Compare again for a current API result.'); clearErrors(); mode();
 });
+// Reset restores baseline controls and clears the previous hypothetical result; it does not run new inference.
 byId('reset-scenario').addEventListener('click', () => {
   cancel(); restoreControls(); clearErrors();
   feedback('Scenario reset to the original inputs. The original assessment is unchanged; compare to request a fresh zero-change result.');
@@ -210,6 +218,7 @@ document.addEventListener('visibilitychange', () => {
     if (pageActive && epoch === loadEpoch && key === signature(baseline)) { empty(); metadataStatus(readableError(error), 'unavailable'); }
   });
 });
+// Compare flow: validate controls, recheck the baseline, call FastAPI, then retain only the still-current response.
 form.addEventListener('submit', async (event) => {
   event.preventDefault(); cancel(); clearErrors(); feedback();
   if (!baseline || !ready) { feedback('Open a current original assessment and retry backend status before comparing.', 'error', true); return; }

@@ -1,0 +1,33 @@
+REVIVE FOLDER GUIDE — ml
+
+Original audit/training research code and frozen-model methodology. This is not live request handling.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+HOD ASKS: Which model runs and what was researched?
+Read model_card.md and S2_PROTOCOL.md. The application loads the frozen model;
+training/evaluation scripts are historical offline tools, not startup steps.
+Do not reopen the consumed 2014 holdout.
+
+IMMEDIATE CONTENTS
+- audit_raw.py — Original streaming source audit and feature/cohort checks.
+  Key functions/classes: AuditError; sha256; HashedReader; NumericSummary; cli_output_path.
+- authorization.py — Validates private owner grants and approved input/output boundaries.
+  Key functions/classes: output_path; grant_record; reject_holdout_alias; training_inputs; evaluate_once.
+- build_dataset.py — Original audited historical development/validation/test split builder; do not rerun for cleanup.
+  Key functions/classes: build; main.
+- data_dictionary_review.md — Original feature definitions and time-of-decision caveats.
+- evaluate.py — Original one-time final-evaluation safeguard; the consumed holdout must not be reopened.
+  Key functions/classes: evaluate; prepare; publish_metrics; main.
+- model_card.md — Frozen production model purpose, limitations, historical metrics and trusted hashes.
+- README.md — Original source-audit instructions; normal app startup is in the root README.
+- requirements.txt — Existing exact pinned dependencies for this part of the project; root requirements includes them.
+- S2_PROTOCOL.md — Frozen S2 source-use, split, calibration and authorization protocol.
+- s9_research/ — The separate experimental comparison. Its models never replace the live frozen model.
+- test_science.py — Automated regression checks for science.
+- test_training.py — Automated regression checks for training.
+- train_model.py — Original S2 training implementation; live startup never calls training.
+  Key functions/classes: environment; synthetic_input; load_data; partition; pipeline.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

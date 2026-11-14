@@ -1,0 +1,14 @@
+REVIVE FOLDER GUIDE — backend
+
+The Python server and its automated checks.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- __init__.py — Python package marker; business calculations and workflows live in the named modules.
+- app/ — The actual FastAPI server, frozen model loading, finance and decision-support rules.
+- requirements.txt — Existing exact pinned dependencies for this part of the project; root requirements includes them.
+- tests/ — Python checks for server behavior, formulas, missing evidence and safe page serving.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

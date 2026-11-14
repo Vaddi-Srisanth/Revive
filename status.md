@@ -1,8 +1,110 @@
 # REVIVE — Project Status and Decision Log
 
+## HOD navigation and native setup verification — November 14, 2026
+
+The owner explicitly authorized finishing the work, reviewing it again, then
+committing and pushing the reviewed source to `Vaddi-Srisanth/Revive` on
+`codex/academic-cleanup`. This supersedes earlier stop-before-commit/push gates
+for this source-only change. Model publication, datasets, credentials, approvals,
+generated review files, hosting, default-branch changes and merges remain outside
+the authorized push.
+
+All **21 source folders** now contain `00_FOLDER_GUIDE.txt`, with immediate file
+purposes, real function names where useful and Finder/File Explorer instructions.
+Comments explain important Python, JavaScript, HTML and CSS steps without changing
+their business calculations. Private/generated folders are excluded from the
+guide inventory; the root guide explains their roles without listing contents.
+
+The new `scripts/setup_local.py` creates a native `.venv-revive`, installs exact
+applicable pins from official PyPI and verifies/imports only the three approved
+owner-supplied ZIP files. It never deserializes a model or overwrites different
+existing private files. `--check` verifies the installation offline. The launcher
+automatically chooses that environment, so shell activation is unnecessary.
+
+Actual clean installation exposed and fixed two portability problems: macOS
+needs the official `xgboost==3.2.0` distribution instead of unavailable macOS
+`xgboost-cpu` wheels, and portable POSIX Python environments need interpreter
+symlinks while Windows uses native copies. Every other frozen version/hash guard
+remains strict. The loader permits only the documented same-version macOS
+distribution-name alias. XGBoost's native library is imported lazily only for its
+optional historical training branch; the frozen Logistic app does not require
+OpenMP/Homebrew. Full historical research tests still need the relevant native
+library. No production coefficients, preprocessing, calibration, financial rule
+or saved artifact was changed.
+
+Final local checks in the newly installed native environment: **493 Python tests
+passed**, with 44 existing Joblib/NumPy deprecation warnings; **223 JavaScript
+tests passed**; Ruff and pip check passed. A source-only copy in a path containing
+spaces successfully installed from official wheels, imported the private bundle
+into initially absent data/artifact folders, passed offline checks and started
+through the automatic native environment selection. Genuine frozen probability
+remained **0.1553717735807111**; standard-port readiness, WITHHELD/evidence and
+finance-only alternatives also passed. A real native-venv regression and binary
+newline-byte import coverage were added after the independent final review.
+
+All 33 applicable Windows CPython 3.13 x64 dependency wheels were downloaded
+successfully. That verifies wheel availability, not native Windows execution.
+The source workflow now runs the suites on macOS, Windows and Linux after this
+branch is pushed; native remote results must be inspected and reported separately.
+Browser visual/print coverage remains the previously recorded NOT RUN boundary.
+The small private model handoff stays outside the repository and is not uploaded
+with source. Final staged scope, hashes and push outcome are reported after the
+source gate completes; do not infer public deployment or universal zero-error
+support from these checks.
+
+## Final academic cleanup verification — November 14, 2026
+
+The owner-authorized refactor is implemented locally on `codex/academic-cleanup`
+from S8 commit `68979427f12d96189f8e894b8e326def08057633`; no new commit or
+staging has occurred. The 47 pre-cleanup uncommitted S9 source/documentation
+files and their patch were backed up and hash-verified outside the repository
+before changes. Private datasets, model bytes and credentials were not copied
+into that backup or removed from their existing locations.
+
+Versionable project files decreased from **143 to 134**: **16 removals, 22
+renames/archive moves and seven additions** relative to that saved working tree.
+The isolated CSV research workflow and previous private aggregate results remain
+preserved. No new real-data training/evaluation was run during cleanup.
+
+Verification: **433 Python tests passed** (44 existing Joblib/NumPy warnings),
+**223 JavaScript tests passed**, Ruff and dependency checks passed, and all **18
+application/science/script modules** loaded successfully without running their
+CLI training entry points. All **12 protected artifact/audit/register hashes**
+are unchanged. Original ML Python source, dependency pins and API schemas remain
+byte-identical; moved business functions and API handlers retain their verified
+S8 behavior. All **209 local Markdown links**, 34 Python syntax files and 36
+JavaScript syntax files passed; private-file, secret-pattern and Git whitespace
+checks passed. The retired switch, container and proxy tests were removed with
+those implementations; current feature/security tests and new startup/import
+regressions remain.
+
+Actual `python scripts/run_app.py` startup serves frontend and API on
+`http://127.0.0.1:8000`. Ten exported Postman-compatible fictional requests passed
+over HTTP, including schema/debt validation, WITHHELD risk, genuine sensitivity,
+evidence and finance-only alternatives. Six direct page routes returned 200,
+twelve private/debug/old-mode paths returned 404, and twenty concurrent asset
+requests succeeded. Actual renamed browser Fetch modules also reached the real
+local API, with no runtime-configuration request or prediction fallback.
+
+The original fictional assessment returned probability **0.1553717735807111**,
+EMI **498.2146471927679 USD/month**, and burden **29.96429294385536%**. Its fixed-debt
+54,000 USD/year sensitivity returned **0.16347567248621706**, a difference of
+**0.8103898905505946 percentage points**; no causal or approval claim follows.
+
+Live browser navigation, refresh and print-preview checks are **NOT RUN** for
+this refactor because permission to open the local browser origin was declined.
+Automated controller/markup/report tests and direct HTTP loads do not establish
+visual or print-preview parity. Prior S8 browser evidence remains historical.
+No new screenshots were generated. This coverage gap remains for owner review.
+
+Obsolete review containers and the temporary HTTPS research-mode test services
+were stopped; no Docker volume, image, private artifact or dataset was deleted.
+No push, merge, deployment, publication, visibility change, paid action or history
+rewrite occurred. Stop here for owner review before committing.
+
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-14\
-**Phase:** S0–S7 completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are accepted on `feature/s8-deployment`; the owner has authorized the reviewed local source commit after final checks. Public deployment/submission URLs remain separate uncompleted gates.
-**Active slice:** **S8 closeout — local commit authorized; stop afterward for hosting approval. No push, merge or public deployment**.
+**Phase:** S0–S8 accepted through local S8 commit `68979427f12d96189f8e894b8e326def08057633`. Isolated S9 exploratory research and measured results are preserved. Owner-approved academic cleanup is in progress on `codex/academic-cleanup`; no cleanup commit or public deployment is claimed.
+**Active slice:** **Academic cleanup — manual folder guides/comments, simple private-model setup, local verification and owner-authorized reviewed source commit/push on `codex/academic-cleanup`; no merge, release, visibility change or deployment**.
 **Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier work logs are historical. S7 source is synchronized with the owner-selected private Revive repository; source publication did not deploy an application or publish the model. No live HTTPS URL or Kaggle publication is claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
@@ -65,7 +167,7 @@ These initial items are **research context**, not implementation evidence. Later
 1. [ ] Assign four team owners and integration lead; use the approved Python 3.13.3 runtime.
 2. [ ] Create GitHub repo structure and copy nine planning docs to `docs/`.
 3. [ ] Implement `backend/app/schemas.py` according to TRD.
-4. [ ] Implement deterministic `backend/app/finance.py` and validate expected $15,000/36-month/12% EMI.
+4. [ ] Implement deterministic `backend/app/loan_affordability.py` and validate expected $15,000/36-month/12% EMI.
 5. [ ] Add fictional applicant JSON fixtures and tests, verify null-vs-zero handling.
 6. [ ] Configure Ruff, pytest and CI so raw CSV isn't required.
 7. [ ] Review code/test results, record commit and mark S0 PASS or BLOCKED.
@@ -122,14 +224,17 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Implement and verify only the authorized S8 local production-readiness package
-and HOD demonstration on `feature/s8-deployment`, from accepted S7
-`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. Follow the active root slice,
-record actual native/container/browser/provider evidence and explicit unavailable
-coverage, and stop for owner review. Preserve the frozen model, original ML
-protocol, saved metrics, sealed 2014 holdout and S3–S7 behavior. Do not commit,
-push, merge, incur host charges, enter credentials, deploy publicly, publish a
-model or begin S9 without separate owner approval.
+Complete the owner-approved academic cleanup/manual navigation/private setup on
+`codex/academic-cleanup` from accepted S8
+`68979427f12d96189f8e894b8e326def08057633`. Keep one local app entry point,
+plain folder guides and explanatory comments. Preserve all genuine outputs,
+contracts/privacy, frozen science, consumed holdout and isolated research results.
+Verify native setup/private-bundle import, complete regression/integration and
+Git/artifact hygiene, then commit and push only reviewed source to the existing
+Revive origin on this branch as explicitly authorized. Never include private
+model/data/approval bytes, change visibility/default branch, merge, create a
+release, deploy, incur host charges or publish to Kaggle. Earlier stop-before-
+commit/push work logs are historical and superseded only for this source action.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -1042,3 +1147,237 @@ private GitHub access, secret-file provisioning and the public HTTPS release,
 followed by actual hosted readiness/restart/TLS/browser checks. No service,
 credentials, payment, push, merge, model publication, retraining, holdout access
 or S9 work is authorized. Stop after the local S8 commit for owner review.
+
+
+## S8 accepted local source closeout — 2026-11-14
+
+S8 was committed locally as `68979427f12d96189f8e894b8e326def08057633`,
+`feat: prepare REVIVE production deployment and HOD demonstration`, with exactly
+28 files (13 new, 15 modified) and a clean post-commit working tree. Staged
+scope/diff, privacy/hygiene/whitespace and all twelve protected artifact hashes
+passed; all seventy prior implementation files and API contracts were preserved.
+The accepted 503 Python and 223 JavaScript passes were retained because only
+documentation changed during that commit gate. Nothing was pushed, merged,
+publicly deployed or published. Earlier S8 pending-commit entries are historical.
+The exact S8 specification is archived in `docs/slice-spec-s8.md`.
+
+## S9 authorized implementation — 2026-11-14
+
+The owner activated a strict one-digit runtime mode switch and separate
+experimental ML research from exact S8 commit
+`68979427f12d96189f8e894b8e326def08057633`. The checkout was clean at that
+baseline before creating `feature/s9-runtime-switch-research`.
+
+Mode 1 preserves local frozen-model/FastAPI/Postman behavior. Mode 2 requires
+explicit valid HTTPS hosted configuration and prefers same-origin routing.
+Invalid mode or missing hosted configuration must fail clearly, without another
+mode or a fabricated prediction. Public configuration contains no credentials
+or private paths. A Kaggle Models URL is provenance/documentation only, not an
+inference endpoint. All six existing HTML pages/seven experiences remain in scope.
+
+The research workflow is isolated from production: approved development
+2011–2012 and validation 2013 only, exact feature/target contract, locked protocol,
+training-only preprocessing and disjoint 2013 calibration/selection halves.
+Stacking uses three stratified shuffled development-only OOF folds, not a
+within-development chronology claim. Experimental Logistic Regression, Random
+Forest, justified/feasible stacking and optional
+controlled PCA cannot replace or become selectable beside the frozen S2 model.
+The consumed 2014 holdout, protected artifacts, saved metrics and approval/
+evaluation records remain preserved. Actual measured results or blockers will
+be recorded below after execution; no new research result is claimed here.
+
+Implementation, full suites, both-mode integration, Docker, dependency/lint,
+privacy/hygiene and artifact checks are pending execution for S9. S8 results
+above remain dated S8 evidence rather than an S9 pass. Public host/API/Kaggle
+URLs remain unavailable pending their separate owner approvals. No commit,
+push, merge, paid service, public deployment or visibility change is authorized.
+
+
+### S9 actual experimental research run — 2026-11-14
+
+The fixed `revive-s9-development-validation-v1` experiment ran successfully in
+approximately **12.1 seconds** using Python **3.13.3** and the unchanged pinned
+ML environment. Existing owner authorization and input digests were verified.
+Development contained **57,571** 2011–2012 rows; 2013 validation contained
+**100,422** rows, split into **50,211** sigmoid-calibration and **50,211** disjoint
+selection rows using the existing S2 seed-42 stratified partition. All base/meta
+fitting stayed in development. Stacking used three development-only shuffled
+stratified OOF folds with full preprocessing refit per fold, not chronological
+OOF or self-fitted training probabilities. No new hyperparameter search occurred.
+
+| Experimental candidate, sigmoid calibrated | ROC-AUC | Average precision | Brier | ECE10 |
+|---|---:|---:|---:|---:|
+| Fresh Logistic S2 recipe | 0.646458789 | 0.196548694 | 0.104909741 | 0.002094400 |
+| Random Forest | 0.644638906 | 0.191799423 | 0.105144026 | 0.006306945 |
+| Logistic + Forest stacking | 0.648863027 | 0.197448866 | 0.104933936 | 0.006245151 |
+| Matched scaled-numeric Logistic control | 0.646420319 | 0.196602828 | 0.104910799 | 0.002028044 |
+| Matched numeric PCA6 Logistic | 0.629334656 | 0.185516401 | 0.105576153 | 0.000612417 |
+
+ECE10 is reported on the probability scale from ten fixed equal-width bins;
+counts, observed rates and predicted rates, plus raw/calibrated metrics and log
+loss, are retained in the private aggregate comparison record. The matched PCA
+arms differ only by the numeric six-component reduction; categorical one-hots
+bypass PCA. Parameters, seed 42, one-thread bounds, versions, split and workflow
+hashes and protocol were recorded before/alongside execution.
+
+These are actual exploratory reused-validation measurements, not independent
+final-test evidence. Stacking improved ROC-AUC/AP in this run but had worse Brier
+and ECE10 than the fresh Logistic baseline. Random Forest was worse on all four
+reported measures. Numeric PCA6 had worse discrimination and Brier than its
+matched control despite a smaller binned ECE10; ECE alone is not evidence of an
+overall improvement. No candidate establishes an overall production improvement,
+and none is promoted or made selectable. No uncertainty interval or significance
+test was computed; small differences must not be described as significant.
+
+The archived frozen S2 selection reference remains separate: ROC-AUC
+0.646596615, AP 0.196684996, Brier 0.104903533. The fresh experimental recipe
+refit is not exact reproduction parity with that archived result; the reason for
+the small difference has not been established. It does not modify or invalidate
+the verified frozen serving artifact, and no 2014 evaluation was repeated.
+
+Private generated evidence is under ignored
+`artifacts/s9-research/2026-11-14-fixed-v1/`, including `protocol.json`,
+`comparison.json`, partition indices and run state. No experimental models,
+row-level predictions or borrower profiles were serialized. Serving continues
+with the original frozen Logistic Regression model. The holdout was not opened,
+its consumed evaluation register was not changed, and all saved S2 scientific
+results and production artifacts remain protected. Full runtime/regression and
+final integrity checks are recorded separately after they actually execute.
+
+
+## Owner-approved academic cleanup — 2026-11-14
+
+The owner approved a cleanup implementation after the read-only proposal. The
+existing uncommitted S9 draft was backed up outside tracked project files at
+`/Users/srisanth/Documents/ChatGPT/Revive/cleanup-backup-20261114-202033` before
+changing scope. The current branch is `codex/academic-cleanup`, based on the
+accepted local S8 commit, with previous Git history preserved.
+
+The application now uses the simple local entry point
+`python scripts/run_app.py` at `http://127.0.0.1:8000`, with root
+`requirements.txt` including both unchanged dependency specifications. One process
+serves six HTML pages/seven experiences and the existing FastAPI APIs. Backend
+module names describe affordability, model loading, input validation, eligibility,
+evidence and alternatives; `api_routes.py` separates route registration from the
+short startup module. Frontend shared helpers are `api-client.js`,
+`loan-contract.js` and `ui-components.js`. Business behavior must stay unchanged.
+
+The uncommitted runtime switch and unnecessary default cloud/container launch
+machinery are removed. Older Docker/Render/mode-switch statements in dated work
+logs remain historical. The full original S8 deployment runbook is archived;
+`docs/FUTURE_HOSTING.md` describes separate later hosting gates. Nine S0 planning
+copies are retained under `docs/archive/planning-s0/`, with the old nested AGENTS
+renamed `AGENT_RULES.md` so it is not active instructions. Root canonical docs,
+S2–S8 slice archives, scientific records and HOD guide remain. The obsolete test
+README placeholder is removed; current test commands stay in root TESTING.
+
+`docs/CODE_WALKTHROUGH.md` maps real files/functions to each feature, includes a
+Mermaid data flow and three-minute HOD explanation. The local Postman collection
+is `tests/postman/revive-local.postman_collection.json`; run its fictional cases
+in order so metadata and assessment establish later comparison context.
+
+The isolated S9 research workflow, actual recorded exploratory metrics and all
+scientific limitations are preserved. No new research training or 2014 evaluation
+is part of cleanup. Actual regression and one-process integration results follow below;
+final link/Git hygiene and protected-artifact checks remain pending until they
+execute. No commit, staging, push, merge,
+payment, public deployment, model publication or visibility change is authorized.
+
+
+### Academic cleanup executed verification — 2026-11-14
+
+- Full native Python **3.13.3** suite: **433 passed** in **4.44 seconds**, with
+  **44 existing Joblib/NumPy deprecation warnings**. Command:
+  `python -m pytest backend/tests ml tests/frontend -q`.
+- Full JavaScript suite: **223 passed, zero failed**, using
+  `node --test tests/frontend/*.test.mjs`. Ruff and `pip check`: **PASS**.
+- Actual `python scripts/run_app.py` startup served loopback port **8000**.
+  All **10** ordered fictional Postman-collection HTTP cases passed, including
+  metadata/assessment, missing FICO, invalid term, inconsistent debt, a genuine
+  hypothetical scenario, evidence and finance-only alternatives.
+- Real frozen-model baseline remained probability **0.1553717735807111**, EMI
+  **USD 498.2146471927679/month**, combined burden **29.96429294385536%**.
+  This is actual current API output matching the trusted baseline, not a frontend
+  fallback or a new portfolio/model-performance evaluation.
+- All **six** direct HTTP HTML routes returned **200**. **Twelve** private/debug/
+  abandoned-mode paths returned **404**. **Twenty** concurrent requests for
+  renamed frontend assets passed. These HTTP checks are not visual browser tests.
+- CUA browser navigation permission for the local port-8000 origin was declined.
+  Consequently current live browser navigation, refresh and print preview are
+  **NOT RUN**, and no new screenshots were created. Existing automated tests
+  cover stale/reset/report/print-state behavior; prior S8 browser observations
+  remain dated historical evidence and are not current cleanup visual passes.
+
+Final documentation/link/Git hygiene and all twelve protected-artifact hash
+comparisons are the remaining local checks. No new research training, 2014
+holdout use, source publication, model publication, payment or public deployment
+occurred. Cleanup remains uncommitted and awaits owner review; these passing
+local checks do not constitute approval to publish or a live-host readiness claim.
+
+
+### Latest owner scope: manual navigation, private setup and source push
+
+The owner requested Finder/File Explorer navigation without needing an IDE,
+short explanatory comments, one `00_FOLDER_GUIDE.txt` per project source folder,
+and simple macOS/Windows setup. Twenty-one source folders currently have a
+navigation guide; private/generated ignored directories were not traversed.
+Guides list immediate source files, real key functions and HOD quick paths.
+Existing font licenses and source notes remain intact.
+
+The frozen model will remain private. Pulling source alone cannot supply model
+bytes or genuine predictions; the owner supplies the trusted private serving
+bundle separately. Native setup/import instructions and their actual verification
+will be recorded once the concrete helper is complete. No model bytes or private
+source rows are added to GitHub by this scope change.
+
+The owner explicitly authorizes committing and pushing only the reviewed source
+to the existing `https://github.com/Vaddi-Srisanth/Revive.git` remote on
+`codex/academic-cleanup` after final verification. Earlier stop-before-commit/push
+entries are historical checkpoints superseded only for that source action.
+Default branch and repository visibility remain unchanged. No merge, release,
+public deployment, Kaggle publication, payment or new training is authorized.
+Commit/push and the final test/hash results are not yet claimed in this entry.
+
+
+### Concrete native setup interface and platform correction
+
+The setup interface is `scripts/setup_local.py [--bundle PATH] [--check]`.
+Its default owner-supplied ZIP is `REVIVE_PRIVATE_MODEL.zip` beside README;
+the ZIP is ignored and never uploaded with source. Setup creates native
+`.venv-revive`, installs root requirements and hash-verifies/imports exactly three
+trusted serving files without Joblib deserialization. `run_app.py` automatically
+uses that environment. Mac commands use `python3.13`; Windows uses `py -3.13`;
+normal Python must be exactly 3.13.3. A source pull alone lacks the private model.
+
+A real installation issue was identified: XGBoost CPU 3.2.0 has no official
+macOS wheel. Current dependency markers therefore use `xgboost==3.2.0` on Darwin
+and `xgboost-cpu==3.2.0` on Windows/Linux. Runtime metadata names the distribution
+actually installed; the loader accepts only this same-version Darwin alias.
+Core pins, trusted hashes/classes/features and frozen model bytes remain strict.
+This is a platform packaging correction, not retraining or a scientific change.
+Fresh native installation and updated full checks are pending actual results;
+Windows/Linux native validation is not claimed merely from configuration.
+
+
+### Actual fresh source-only native setup — 2026-11-14
+
+A genuine first-run test succeeded in a fresh source-only copy at a path containing
+spaces (`/private/tmp/REVIVE HOD First Run r0zt937k`). No existing private data or
+artifacts directory was copied. The owner-supplied private ZIP was used with
+`setup_local.py`, which created native `.venv-revive`, installed the reviewed
+versions from official PyPI and imported exactly three independently hash-verified
+serving files. A subsequent offline `--check` passed.
+
+Normal frozen Logistic startup now avoids importing optional XGBoost training
+code. It therefore needs no Homebrew/OpenMP or XGBoost Visual C++ runtime setup
+step. The full historical ML test suite still needs the platform native runtime
+for its optional XGBoost tests: macOS OpenMP, or Windows Visual C++ runtime when
+absent. The three-OS GitHub matrix is configured for those checks but has no
+executed CI result yet. All **33** pinned Windows wheel downloads were checked;
+that proves package availability, not Windows native application execution.
+
+All **21** source-folder guides now include the final setup helper and new setup/
+model-loading regression files. No guide was created in private data/artifacts,
+virtual environments or generated caches. Full fresh-suite counts and the final
+reviewed source commit/push are still to be recorded after actual execution.
+No zero-error guarantee or public hosting/model publication is claimed.

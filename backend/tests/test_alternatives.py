@@ -10,16 +10,16 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from backend.app import alternatives
-from backend.app.alternatives import compare_amounts
-from backend.app.finance import (
+from backend.app import loan_alternatives
+from backend.app.eligibility_policy import POLICY_VERSION
+from backend.app.loan_affordability import (
     combined_burden_pct,
     monthly_emi,
     total_interest,
     total_repaid,
 )
+from backend.app.loan_alternatives import compare_amounts
 from backend.app.main import create_app
-from backend.app.policies import POLICY_VERSION
 from backend.app.schemas import AmountComparisonRequest, AmountComparisonResponse
 
 CASE = json.loads(Path("samples/applicant_a.json").read_text())
@@ -103,13 +103,13 @@ def test_all_money_burden_cost_and_deltas_match_existing_helpers_before_rounding
 
 def test_only_amount_changes_and_original_financial_evidence_is_preserved(monkeypatch):
     seen = []
-    original_helper = alternatives.assess_affordability
+    original_helper = loan_alternatives.assess_affordability
 
     def record(application, debt, notes, missing):
         seen.append(application.model_dump())
         return original_helper(application, debt, notes, missing)
 
-    monkeypatch.setattr(alternatives, "assess_affordability", record)
+    monkeypatch.setattr(loan_alternatives, "assess_affordability", record)
     request = AmountComparisonRequest(**payload({"dti": 20.5, "emp_length": None,
                                                 "revol_util": None, "fico_range_low": None}))
     before = request.model_dump()

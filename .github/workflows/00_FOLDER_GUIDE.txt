@@ -1,0 +1,11 @@
+REVIVE FOLDER GUIDE — .github/workflows
+
+Automatic check definitions. Read these to see what CI is configured to test.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- ci.yml — Configured automated regression, lint and dependency checks.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

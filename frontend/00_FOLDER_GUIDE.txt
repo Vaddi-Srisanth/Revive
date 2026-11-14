@@ -1,0 +1,18 @@
+REVIVE FOLDER GUIDE — frontend
+
+The six HTML pages. Evidence Priority and Alternatives share one page, so there are seven experiences.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- assessment.html — Loan Assessment form for the eleven model fields and finance sources.
+- assets/ — Files loaded by the HTML pages: appearance, fonts and JavaScript behavior.
+- explore.html — Evidence Priority and Responsible Alternatives, together on one page.
+- index.html — Overview and entry point to the fictional demonstration.
+- README.md — Browser setup, page behavior, financial semantics and privacy limitations.
+- report.html — Decision Report with current available sections and browser printing.
+- results.html — Historical risk or WITHHELD, separate policy and affordability results.
+- stability.html — Original versus hypothetical Decision Stability comparison.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

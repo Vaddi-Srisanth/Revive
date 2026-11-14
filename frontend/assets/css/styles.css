@@ -1,3 +1,8 @@
+/*
+ * Screen styles for the six-page vanilla JavaScript application.
+ * Sections cover shared navigation/forms, genuine result displays, Stability, Evidence, Alternatives and Report.
+ * Responsive and focus rules preserve readable financial information and keyboard recovery.
+ */
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--ivory); color: var(--balsamico); font-family: var(--font-ui); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -6,6 +11,7 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: var(--honey-garlic); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .6; }
+/* Visible focus and native hidden-state handling are shared accessibility requirements for every page. */
 :focus-visible { outline: 2px solid var(--honey-garlic); outline-offset: 4px; }
 [hidden] { display: none !important; }
 h1, h2, h3, p { margin: 0; }
@@ -17,6 +23,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; border-radius: 8px; background: var(--burnt-coffee); color: white; transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
 .app-shell { min-height: 100vh; }
+/* Shared desktop rail and page shell; mobile rules below replace the fixed rail with a toggleable menu. */
 .workspace-rail { position: fixed; inset: 0 auto 0 0; z-index: 20; width: var(--rail-width); display: flex; flex-direction: column; padding: 32px 20px 24px; background: var(--rail); border-right: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--burnt-coffee); text-decoration: none; font-size: 23px; font-weight: 600; letter-spacing: 1.7px; line-height: 1.1; }
 .brand-mark { width: 42px; height: 46px; display: grid; place-items: center; padding-bottom: 6px; background: var(--burnt-coffee); border-radius: 11px 11px 3px 11px; color: var(--champagne); font-family: var(--font-editorial); font-weight: 400; font-size: 43px; letter-spacing: -3px; }
@@ -44,10 +51,11 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .breadcrumb-divider { color: var(--line-strong); }
 .masthead-meta { display: flex; align-items: center; gap: 16px; }
 .research-label { color: var(--muted); font-size: 10px; }
+/* JavaScript updates data-state only after a real backend readiness check. */
 .status-pill { display: inline-flex; align-items: center; gap: 6px; max-width: 240px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 30px; color: var(--muted); background: var(--paper); font-size: 10px; line-height: 1.5; }
 .status-pill::before { content: ""; width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: currentColor; }
-.status-pill[data-state="ready"], .status-pill.is-ready { color: var(--success); background: var(--success-surface); border-color: #C9D8C9; }
-.status-pill[data-state="unavailable"], .status-pill.is-unavailable { color: var(--error); background: var(--error-surface); border-color: #E4C5BC; }
+.status-pill[data-state="ready"] { color: var(--success); background: var(--success-surface); border-color: #C9D8C9; }
+.status-pill[data-state="unavailable"] { color: var(--error); background: var(--error-surface); border-color: #E4C5BC; }
 .page-content { max-width: var(--content-width); margin: 0 auto; padding: 48px; }
 .page-heading { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 40px; }
 .overview-heading { align-items: end; }
@@ -125,6 +133,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .notice-error { border-color: #E0B3A8; background: var(--error-surface); color: var(--error); }
 .notice ul { margin-bottom: 0; padding-left: 18px; }
 .notice a { color: inherit; }
+/* Form controls keep units, error messages and input groups readable without changing the API contract. */
 .assessment-layout { display: grid; grid-template-columns: minmax(0, 1fr) 248px; align-items: start; gap: 32px; }
 .assessment-form { min-width: 0; }
 .form-section { min-width: 0; margin: 0 0 24px; padding: 0 24px 24px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
@@ -185,6 +194,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .action-banner .small-label { margin-bottom: 7px; color: var(--honey-garlic); font-size: 8px; }
 .action-banner h2 { font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .action-banner p:last-child { margin-top: 8px; color: #715A46; font-size: 11px; }
+/* Risk, policy and affordability remain separate visual regions; styling never derives an approval. */
 .result-primary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .result-card { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
 .result-card h2 { font-size: 30px; }
@@ -225,6 +235,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .disclosure-panel h2 { font-size: 30px; }
 .disclaimer-text { margin-top: 20px; color: var(--burnt-coffee); font-size: 12px; line-height: 1.8; }
 @media (min-width: 1600px) { .page-content { padding-top: 56px; } }
+/* Narrower layouts reduce columns rather than hiding financial evidence or forcing horizontal scrolling. */
 @media (max-width: 1200px) {
   :root { --rail-width: 208px; }
   .workspace-rail { padding-inline: 14px; }
@@ -248,7 +259,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
   .brand-caption { font-size: 6px; margin-top: 5px; }
   .nav-toggle { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--burnt-coffee); background: transparent; }
   .workspace-navigation { display: none; margin-top: 24px; }
-  .workspace-navigation.is-open, .workspace-navigation[data-open="true"] { display: block; }
+  .workspace-navigation[data-open="true"] { display: block; }
   .workspace-navigation .rail-label { margin-left: 12px; }
   .rail-workspace { margin-top: 24px; padding-top: 20px; }
   .workspace-symbol, .rail-note { display: none; }
@@ -356,6 +367,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
   .disclosure-icon { display: none; }
   .disclosure-panel h2 { font-size: 29px; }
 }
+/* Respect the operating-system motion preference, including focus-driven scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -367,9 +379,6 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .result-status[data-state="withheld"] { border-color: #C8A98A; color: #F2D8BC; }
 .eligibility-value[data-state="pass"], .eligibility-value[data-state="review"] { color: var(--honey-garlic); }
 .eligibility-value[data-state="fail"] { color: var(--error); }
-.check-item { padding-block: 10px; border-bottom: 1px solid var(--line); }
-.check-code { display: block; color: var(--burnt-coffee); font-size: 10px; font-weight: 600; }
-.check-copy { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .inline-results { padding: 28px; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
 .inline-results h3 { margin-top: 24px; color: var(--honey-garlic); font-size: 13px; }
 .inline-results p, .inline-results li { color: var(--muted); font-size: 12px; line-height: 1.8; }
@@ -407,6 +416,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
   .inline-results .inline-finance-grid { grid-template-columns: 1fr; }
 }
 
+/* Sensitivity charts share a zero-based scale and text values so small probability differences are not exaggerated. */
 /* S5: original and hypothetical assessments share the S4 visual language. */
 .lab-baseline-panel, .lab-scenario-panel, .lab-panel, .lab-comparison { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
 .lab-baseline-panel { border-top: 3px solid var(--honey-garlic); }

@@ -1,3 +1,5 @@
+"""Tiny fictional archive tests for audit, temporal splitting, data-quality and path guards."""
+
 import csv
 import io
 import os

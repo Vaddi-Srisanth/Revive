@@ -1,5 +1,9 @@
-import {featureLabel} from './contract.js';
-import {validateAssessmentResponse} from './api.js';
+/**
+ * Render the original/scenario comparison, units, warnings and honest zero-based charts.
+ * Every displayed score comes from a validated API response; formatting never changes the underlying values.
+ */
+import {featureLabel} from './loan-contract.js';
+import {validateAssessmentResponse} from './api-client.js';
 import {formatAssessmentTime, formatMoney} from './results-view.js';
 import {baselineControls} from './stability-model.js';
 
@@ -53,6 +57,7 @@ function inputDelta(item) {
   if (item.field === 'dti') return signedPp(value);
   return null;
 }
+// Put missing or unsupported original evidence before the metrics so a reviewer sees why scoring may be withheld.
 function baselineEvidenceNotice(doc, baseline) {
   const response = baseline.response;
   const withheld = response.risk.status === 'WITHHELD';
@@ -134,6 +139,7 @@ function comparisonTable(doc, baseline, scenario, model) {
   table.append(body); return table;
 }
 
+// Start bars at zero and retain text values; a tiny measured risk change must not look like a large effect.
 function chart(doc, key, title, values, maximum) {
   const node = element(doc, 'div', undefined, 'lab-chart'); node.dataset.chart = key;
   // The semantic table carries the same exact values for assistive technology.
@@ -181,6 +187,7 @@ function scenarioEvidenceNotice(doc, scenario) {
 }
 
 /** Only validated API responses and deterministic comparison arithmetic reach this view. */
+// Show measured differences and accounting assumptions without claiming that the input change causes an outcome.
 export function renderComparison(doc, baseline, scenario, model) {
   validateAssessmentResponse(baseline.response); validateAssessmentResponse(scenario.response);
   const host = find(doc, 'comparison-body'); if (!host) return;
@@ -236,6 +243,7 @@ export function renderComparison(doc, baseline, scenario, model) {
   if (announcement) announcement.textContent = 'Scenario compared. Historical risk change: ' + signedPp(model.riskDeltaPp) + '. Combined debt burden change: ' + signedPp(model.burdenDeltaPp) + '. Review evidence and limitations.';
 }
 
+// Remove both the previous numbers and their live announcement when a comparison becomes stale.
 export function clearComparison(doc) {
   find(doc, 'comparison-body')?.replaceChildren();
   const content = find(doc, 'comparison-content'); if (content) content.hidden = true;

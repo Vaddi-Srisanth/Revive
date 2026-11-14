@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Decision Stability Lab: preserve the original assessment and collect one hypothetical financial scenario.
+  stability.js calls FastAPI again; model sensitivity must never be described as a causal effect.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,6 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
   <title>Decision Stability · REVIVE</title>
+  <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="assets/js/stability.js"></script>
@@ -14,6 +19,7 @@
 <body data-page="stability">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="app-shell">
+    <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
     <aside class="workspace-rail" aria-label="Workspace sidebar">
       <div class="rail-top">
         <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark" aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
@@ -42,6 +48,7 @@
         <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Decision Stability</strong></div>
         <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
       </header>
+      <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
       <main id="main-content" class="page-content" tabindex="-1">
         <noscript><div class="notice notice-error" role="alert">JavaScript is required to read the original assessment and request genuine hypothetical results. No scenario can be submitted until its handler is ready.</div></noscript>
 
@@ -56,9 +63,11 @@
 <section id="lab-error" class="state-panel error-state" tabindex="-1" aria-labelledby="lab-error-title" role="alert" hidden><p class="small-label">BASELINE UNAVAILABLE</p><h2 id="lab-error-title">We couldn’t open the lab.</h2><p id="lab-error-message">Check the local backend and try again.</p><div class="button-row"><button id="retry-lab" class="button button-primary" type="button">Try again</button><a class="button button-secondary" href="assessment.html">Return to assessment</a></div></section>
 <div id="lab-content" tabindex="-1" hidden>
   <p id="baseline-warning" class="notice" hidden></p>
-  <section id="baseline-summary" class="lab-baseline-panel" aria-label="Preserved original assessment"></section>
+  <!-- The original is read-only. Reset changes the hypothetical controls without replacing this assessment. -->
+<section id="baseline-summary" class="lab-baseline-panel" aria-label="Preserved original assessment"></section>
   <div class="lab-workbench">
-    <form id="scenario-form" class="lab-scenario-panel" action="stability.html" method="post" autocomplete="off" aria-labelledby="scenario-heading">
+    <!-- Income/DTI controls declare which existing-debt assumption is used; FastAPI computes all financial results. -->
+<form id="scenario-form" class="lab-scenario-panel" action="stability.html" method="post" autocomplete="off" aria-labelledby="scenario-heading">
       <div class="lab-panel-heading"><p class="small-label">02 / HYPOTHETICAL INPUTS</p><h2 id="scenario-heading">Change the assumptions.</h2><p>Only loan amount, annual income and existing-obligation DTI may change. Bureau and category features stay exactly as assessed.</p></div>
       <div id="scenario-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
       <div class="field-grid">
@@ -73,7 +82,8 @@
     </form>
     <aside class="lab-assumptions aside-card" aria-labelledby="lab-assumptions-heading"><p class="small-label">ONE CASE AT A TIME</p><h2 id="lab-assumptions-heading">An estimate,<br>not a promise.</h2><ul class="text-list"><li>Each comparison requests a real result from the same frozen model.</li><li>36 months. 12% nominal annual APR, reducing balance. Fees excluded.</li><li>Illustrative eligibility is evaluated separately from historical risk.</li><li>Changes are model sensitivity, not evidence of a causal effect.</li></ul><p class="lab-small-note">Controls stay on this page and reset to the original baseline on refresh. A completed comparison may remain for up to 15 minutes in the volatile report workspace when supported; no durable browser storage is used.</p></aside>
   </div>
-  <section id="comparison-content" class="lab-comparison" tabindex="-1" aria-label="Original versus hypothetical comparison" hidden><div id="comparison-body"></div></section>
+  <!-- Validated API differences are rendered here with dollar and percentage-point units, including WITHHELD states. -->
+<section id="comparison-content" class="lab-comparison" tabindex="-1" aria-label="Original versus hypothetical comparison" hidden><div id="comparison-body"></div></section>
 </div>
       </main>
       <footer class="page-footer"><span>Research, with its limits in view.</span><span>REVIVE <span aria-hidden="true">/</span> Fictional educational use</span></footer>

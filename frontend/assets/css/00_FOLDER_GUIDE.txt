@@ -1,0 +1,13 @@
+REVIVE FOLDER GUIDE — frontend/assets/css
+
+The approved colors, layout, responsive rules and print appearance.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- print.css — Readable report print layout, with app navigation/buttons hidden.
+- styles.css — Page layout, controls, responsive navigation, focus and reduced-motion rules.
+- tokens.css — Approved five-color palette, type and shared visual tokens.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

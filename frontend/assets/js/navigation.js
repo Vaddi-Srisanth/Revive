@@ -1,4 +1,9 @@
+/**
+ * Shared navigation for all six pages: mobile menu, current-page marking and workspace reset.
+ * These handlers change navigation state only; applicant data remains in the separate volatile workspace.
+ */
 export function initNavigation({onReset} = {}) {
+  // A browser back/forward cache entry must not resurrect an old financial display.
   window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
   const toggle = document.querySelector('[data-nav-toggle]');
   const navigation = document.querySelector('[data-workspace-navigation]');
@@ -8,6 +13,7 @@ export function initNavigation({onReset} = {}) {
     toggle.setAttribute('aria-expanded', String(open));
     if (open) navigation?.setAttribute('data-open', 'true'); else navigation?.removeAttribute('data-open');
   });
+  // Escape closes the mobile menu and returns keyboard focus to its toggle.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); }
   });
@@ -16,6 +22,7 @@ export function initNavigation({onReset} = {}) {
     if (new URL(link.href).pathname.split('/').pop() === current) link.setAttribute('aria-current', 'page');
     link.addEventListener('click', close);
   }
+  // Each page supplies its own reset so its inputs, request and volatile outputs clear together.
   document.getElementById('clear-workspace')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     button.disabled = true;

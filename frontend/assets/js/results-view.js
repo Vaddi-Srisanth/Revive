@@ -1,5 +1,9 @@
-import {featureLabel} from './contract.js';
-import {validateAssessmentResponse} from './api.js';
+/**
+ * DOM rendering for genuine assessment outputs and the same-page manual-result fallback.
+ * Historical risk, illustrative policy and affordability stay separate; null risk is displayed as withheld.
+ */
+import {featureLabel} from './loan-contract.js';
+import {validateAssessmentResponse} from './api-client.js';
 
 const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 2});
 export const formatMoney = (value) => value === null || value === undefined ? 'Not available' : money.format(value);
@@ -18,6 +22,7 @@ const REASONS = {
   REQUIRED_EVIDENCE_MISSING: 'Required evidence is missing.',
   UNFAMILIAR_CATEGORY: 'A category is outside the development vocabulary.',
 };
+// Translate the validated API contract into display labels; WITHHELD remains unavailable rather than zero risk.
 export function assessmentView(response) {
   validateAssessmentResponse(response);
   const available = response.risk.status === 'AVAILABLE';
@@ -32,6 +37,7 @@ export function assessmentView(response) {
 }
 function find(root, id) { return root.querySelector(`#${id}`); }
 function set(root, id, value) { const node = find(root, id); if (node) node.textContent = value; }
+// API and applicant values enter textContent, which cannot execute returned markup.
 function element(root, tag, value, className) {
   const node = (root.ownerDocument || root).createElement(tag);
   if (value !== undefined) node.textContent = value;
@@ -84,6 +90,7 @@ export function renderResultsState(root, name, {notice = '', focus = false} = {}
   if (focus) find(root, `results-${name}`)?.focus({preventScroll: false});
 }
 
+// Fill the separate risk, policy, finance and evidence regions from the same recorded response.
 export function renderAssessment(root, assessment) {
   const {request, response, createdAt, isDemo} = assessment;
   const view = assessmentView(response);
@@ -124,6 +131,7 @@ export function renderAssessment(root, assessment) {
 }
 
 /** A complete, structured result stays on the page when volatile handoff is unavailable. */
+// Render the same substantive result on Assessment when manual cross-page transfer is unavailable.
 export function renderInlineAssessment(container, assessment) {
   const {response, createdAt, isDemo} = assessment;
   const view = assessmentView(response);

@@ -1,6 +1,10 @@
+/**
+ * Connect page controllers to the volatile workspace and handle unsupported worker recovery honestly.
+ * Only an opaque token and the exact labelled fictional demo may enter sessionStorage; manual profiles never do.
+ */
 import {assessmentKey} from "./report-state.js";
-import {FICTIONAL_APPLICANT, isExactFictionalApplicant} from "./contract.js";
-import {validateAssessmentResponse} from "./api.js";
+import {FICTIONAL_APPLICANT, isExactFictionalApplicant} from "./loan-contract.js";
+import {validateAssessmentResponse} from "./api-client.js";
 import {WorkspaceStore, emptyState, validToken, WORKSPACE_TTL_MS} from "./workspace-worker.js";
 
 export const TOKEN_STORAGE_KEY = "revive.s4.workspace.v1";
@@ -16,6 +20,7 @@ function randomToken(cryptoImpl) {
   return [...cryptoImpl.getRandomValues(new Uint8Array(32))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// The only financial persistence exception is the exact public fictional fixture with its original short expiry.
 function readDemo(storage, token, now) {
   try {
     const record = JSON.parse(storageGet(storage, DEMO_STORAGE_KEY));
@@ -28,6 +33,7 @@ function readDemo(storage, token, now) {
   } catch { storageRemove(storage, DEMO_STORAGE_KEY); return null; }
 }
 
+// Request/response IDs and a short timeout keep a missing worker from hanging page actions.
 function connectWorker(WorkerImpl, token, timeoutMs) {
   if (!WorkerImpl) return null;
   // Basic SharedWorker presence does not promise survival across full HTML navigation.
@@ -74,6 +80,7 @@ function connectWorker(WorkerImpl, token, timeoutMs) {
 }
 
 /** Only an opaque token and an exact, labelled fictional demo may enter sessionStorage. */
+// Open the tab-owned volatile workspace and fall back honestly when cross-page memory is unavailable.
 export async function createWorkspace({storage = getStorage(), SharedWorkerImpl = globalThis.SharedWorker,
   cryptoImpl = globalThis.crypto, now = () => Date.now(), timeoutMs = 1500, fresh = Boolean(globalThis.opener)} = {}) {
   let token = storageGet(storage, TOKEN_STORAGE_KEY);
@@ -102,6 +109,7 @@ export async function createWorkspace({storage = getStorage(), SharedWorkerImpl 
     }
   } catch { transport?.close(); transport = null; }
   const forgetDemo = () => storageRemove(storage, DEMO_STORAGE_KEY);
+  // If worker transport dies, continue in page memory without serializing a manual profile.
   async function call(command, payload) {
     if (closed) throw new Error("This workspace is closed.");
     if (transport) {
@@ -131,9 +139,9 @@ export async function createWorkspace({storage = getStorage(), SharedWorkerImpl 
     get available() { return Boolean(transport); },
     get storageMode() { return transport ? "shared-worker" : readDemo(storage, token, now()) ? "fictional-session" : "page-memory"; },
     async get() { return clone(demoState(await call("get"))); },
-    async read() { return this.get(); },
     async saveDraft(draft, {isDemo = false} = {}) { mutationEpoch++; forgetDemo(); return call("saveDraft", {draft, isDemo}); },
     async beginRequest(requestId) { mutationEpoch++; forgetDemo(); return call("beginRequest", {requestId}); },
+    // The response must match the current request and model before it can become the recorded original.
     async saveAssessment(request, response, {isDemo = false, revision, requestId} = {}) {
       const epoch = mutationEpoch;
       validateAssessmentResponse(response, {expectedModelVersion: state.modelVersion});

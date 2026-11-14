@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/contract.js';
-import {TARGET_DEFINITION} from '../../frontend/assets/js/api.js';
+import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/loan-contract.js';
+import {TARGET_DEFINITION} from '../../frontend/assets/js/api-client.js';
 import {assessmentKey, validateSection, buildReportSnapshot, validateReportSnapshot} from '../../frontend/assets/js/report-state.js';
 import {WorkspaceStore, WORKSPACE_TTL_MS} from '../../frontend/assets/js/workspace-worker.js';
 import {createWorkspace, DEMO_STORAGE_KEY} from '../../frontend/assets/js/workspace.js';

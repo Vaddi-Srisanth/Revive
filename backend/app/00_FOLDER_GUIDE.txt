@@ -1,0 +1,35 @@
+REVIVE FOLDER GUIDE — backend/app
+
+The actual FastAPI server, frozen model loading, finance and decision-support rules.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+HOD ASKS: Where are predictions, EMI and evidence handled?
+Start with api_routes.py; follow its imports into model_loading.py,
+loan_affordability.py, eligibility_policy.py and evidence_priority.py.
+
+IMMEDIATE CONTENTS
+- __init__.py — Python package marker; business calculations and workflows live in the named modules.
+- api_routes.py — Registers health, metadata, assessment, evidence and alternatives HTTP routes.
+  Key functions/classes: register_api_routes; checked_prediction.
+- eligibility_policy.py — Illustrative PASS/REVIEW/FAIL policy, kept separate from model risk.
+  Key functions/classes: assess_affordability.
+- evidence_priority.py — Deterministic missing-evidence and review findings; not learned importance.
+  Key functions/classes: review_evidence.
+- input_validation.py — Prepares evidence, reconciles DTI/debt inputs and checks observed model support.
+  Key functions/classes: prepare_evidence; support_checks.
+- loan_affordability.py — Precise monthly EMI, DTI, combined burden, repayment and interest formulas.
+  Key functions/classes: monthly_emi; model_dti_pct; combined_burden_pct; total_interest.
+- loan_alternatives.py — Supported smaller-loan amounts and finance-only comparisons; no new candidate risk.
+  Key functions/classes: candidate_amounts; compare_amounts.
+- main.py — Creates FastAPI and verifies model readiness once during startup.
+  Key functions/classes: create_app.
+- model_loading.py — Checks trusted model/manifest/audit hashes and runtime before loading the frozen pipeline.
+  Key functions/classes: load_bundle; verified_bytes; compatible_runtime_environment; ModelBundle.
+- schemas.py — Strict input and output types; this is the API contract.
+  Key functions/classes: AssessmentRequest; AssessmentResponse; EvidenceReviewRequest; AmountComparisonRequest.
+- web_app.py — Serves the approved HTML/assets, readiness and safe headers without exposing private folders.
+  Key functions/classes: create_web_app; public_file; WebSecurityHeaders.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

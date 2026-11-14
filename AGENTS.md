@@ -61,7 +61,7 @@ Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-
 ## 6. API, code and architecture rules
 
 - API v1 endpoints (exact): `GET /health`; `GET /api/v1/metadata`; `POST /api/v1/assess`; `POST /api/v1/stability`; `POST /api/v1/evidence/priority`; `POST /api/v1/alternatives`. Implement only endpoints in active slice; do not return mock 200 success for incomplete future modules.
-- Put Pydantic contracts and normalisation in `backend/app/schemas.py` and `validation.py`. Centralise model calls in `inference.py`, policies/finance in `policies.py` and `finance.py`; no duplication in browser frontend.
+- Put Pydantic contracts and normalisation in `backend/app/schemas.py` and `input_validation.py`. Centralise model calls in `model_loading.py`, policies/finance in `eligibility_policy.py` and `loan_affordability.py`; no duplication in browser frontend.
 - API must return `risk.status=AVAILABLE|WITHHELD`, real probability or `null`, `eligibility.status=PASS|REVIEW|FAIL`, explicit next action, support warnings, target/model/policy version. HTTP 422 invalid typed input; 503 missing model; 200 permitted evidence-null draft with score withheld.
 - Frontend reads `/metadata`, sends typed requests to backend, handles unavailable/timeout/422, clears stale results on edit. No model training, API keys or invented risk numbers on frontend.
 - Use descriptive functions, type hints, pure math where practical, fixed seed for experiments, docstrings for non-obvious financial semantics, and small testable modules. No unnecessary DB, complex Docker/Kubernetes, React migration, LLM prompts or auth.
@@ -116,3 +116,36 @@ When blocked, document **symptom → evidence → proposed options → recommend
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
 Follow the faculty submission gates in IMPLEMENTATION_PLAN.md. Publication and deployment require separate approval.
+
+
+## Current academic application entry point — November 14, 2026
+
+The owner-approved cleanup uses `python scripts/run_app.py` on loopback port
+8000, with root `requirements.txt` aggregating the unchanged backend/ML pins.
+One `backend.app.web_app:create_web_app` application serves the six approved
+HTML pages/seven experiences and the existing API. `main.py` owns startup;
+`api_routes.py` owns route registration. Current shared browser modules are
+`api-client.js`, `loan-contract.js` and `ui-components.js`.
+
+Follow the active root slice/status. Historical S0 duplicates live in
+`docs/archive/planning-s0/` and are not current instructions. The original S8
+runbook is archived; cloud/container/runtime-switch instructions do not define
+default startup. Isolated S9 research remains outside inference and may not alter
+production artifacts or reopen the consumed holdout. See
+[code walkthrough](docs/CODE_WALKTHROUGH.md). Stop before committing or any
+external action unless the owner separately authorizes it.
+
+
+## Manual source navigation and latest source-only publication scope
+
+Every source folder has exactly one `00_FOLDER_GUIDE.txt` for Finder/File Explorer
+navigation and HOD explanation. Keep these guides synchronized with immediate
+files and real function names. Existing license/source TXT files are not duplicate
+guides. Do not create guides inside `.git`, virtual environments, caches, ignored
+data/artifacts or private approval directories. Source comments explain purpose,
+inputs/outputs and scientific/privacy limits without changing behavior.
+
+The latest owner instruction authorizes a reviewed commit/push only to the
+existing Revive origin on `codex/academic-cleanup` after verification. Preserve
+all history/default branch/visibility and keep model data/credentials private.
+No merge, release, public deployment, payment or Kaggle publication is authorized.

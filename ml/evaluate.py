@@ -1,4 +1,8 @@
-"""Evaluate a trusted frozen S2 model on its sealed synthetic input."""
+"""Guarded historical S2 evaluation and synthetic regression-test support.
+
+The real 2014 evaluation authorization is consumed. Keep its saved results;
+normal application work must not rerun the real holdout evaluation command.
+"""
 
 import argparse
 import hashlib
@@ -40,10 +44,12 @@ from ml.train_model import (
 
 
 def evaluate(manifest_path, manifest_sha256, test_path):
+    """Evaluate a trusted synthetic fixture through the guarded evaluation preparation path."""
     return prepare(manifest_path, manifest_sha256, test_path)()
 
 
 def prepare(manifest_path, manifest_sha256, test_path, *, grant=None):
+    """Check the frozen manifest and companion hashes before returning an evaluation action."""
     reject_holdout_alias(manifest_path)
     manifest_bytes = manifest_path.read_bytes()
     if hashlib.sha256(manifest_bytes).hexdigest() != manifest_sha256:
@@ -81,6 +87,7 @@ def prepare(manifest_path, manifest_sha256, test_path, *, grant=None):
         test_path = synthetic_input(test_path)
     artifact_path = manifest_path.parent / ARTIFACT
     reject_holdout_alias(artifact_path)
+    # Verify trusted model bytes before the returned action can deserialize them.
     artifact = artifact_path.read_bytes()
     if hashlib.sha256(artifact).hexdigest() != manifest.get("artifact_sha256"):
         raise ValueError("artifact hash mismatch")
@@ -108,6 +115,7 @@ def prepare(manifest_path, manifest_sha256, test_path, *, grant=None):
 
 
 def publish_metrics(output, report):
+    """Publish complete metrics atomically and refuse to overwrite an existing final report."""
     with TemporaryDirectory(prefix=".metrics-", dir=output.parent) as directory:
         pending = Path(directory) / output.name
         with pending.open("x", encoding="utf-8") as handle:
@@ -120,6 +128,7 @@ def publish_metrics(output, report):
 
 
 def main():
+    """Use explicit evaluation approval and its single-use register; the real 2014 attempt is consumed."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--manifest-sha256", required=True)
@@ -151,6 +160,7 @@ def main():
     if register.parent.resolve() != register.parent or register.resolve() != register:
         raise ValueError("unexpected evaluation register path")
     register.parent.mkdir(parents=True, exist_ok=True)
+    # A started attempt consumes the grant even if interrupted, preventing holdout reuse.
     evaluate_once(register, grant, publish)
 
 

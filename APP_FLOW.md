@@ -8,6 +8,16 @@
 
 The app is one clear decision workflow, **not** a collection of disconnected AI feature cards. User understands **(a)** what inputs the system knows, **(b)** whether enough evidence exists to assess a historically funded US loan, **(c)** what model estimated, **(d)** what demo affordability policy says, and **(e)** what additional data or different loan terms change. Terms: **risk estimate**, **illustrative eligibility**, **evidence priority**, **what-if scenario**, **loan alternative**. Forbidden: guaranteed approval, real-world causal improvement, RBI-approved threshold, real Indian credit score, certain future outcome.
 
+### Academic local startup
+
+Run `python scripts/run_app.py` and open `http://127.0.0.1:8000`. One local
+FastAPI application serves the six HTML files/seven experiences and the existing
+API; there is no mode-selector screen, text switch, separate frontend server or
+cloud prerequisite. Preserve the approved visual identity and all genuine
+assessment/evidence/sensitivity/finance/report semantics. Research comparisons
+remain offline and never become applicant results or live model options.
+A separately published Kaggle URL supplies provenance only, not inference.
+
 ## 2. Visual information architecture
 
 **Desktop:** shared product bar/sidebar and model/cohort status. Accepted S4–S7 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability → Evidence & Alternatives → Decision Report`. S8 preserves these six pages while preparing the same-origin production server and HOD demonstration; it does not redesign the journey. **Mobile:** stacked sections with accessible controls and readable financial tables. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty or missing-section state when recovery is unavailable; restoring a demo clears stale results.

@@ -1,11 +1,15 @@
-"""Fit and freeze the S2 protocol on synthetic inputs."""
+"""Offline S2 fitting and selection, retained for reproducibility and synthetic tests.
+
+The running application uses the already frozen model; it does not call these
+training commands. Real fitting requires the existing private authorization.
+"""
 
 import argparse
 import json
 import platform
 import re
 from decimal import Decimal
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -28,7 +32,6 @@ from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_sp
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
-from xgboost import XGBClassifier
 
 from ml.audit_raw import CATEGORIES, FEATURES, LABELS, NUMERIC, sha256
 from ml.authorization import output_path, reject_holdout_alias, training_inputs
@@ -60,11 +63,21 @@ UNITS = dict(zip(FEATURES, [
 
 
 def environment():
-    packages = ("numpy", "pandas", "scipy", "scikit-learn", "joblib", "xgboost-cpu", "threadpoolctl")
+    """Record exact Python and package versions required by the frozen serving contract."""
+    # The CPU distribution has no official macOS wheel; record the installed name honestly.
+    xgboost_package = "xgboost-cpu"
+    try:
+        version(xgboost_package)
+    except PackageNotFoundError:
+        if platform.system() != "Darwin":
+            raise
+        xgboost_package = "xgboost"
+    packages = ("numpy", "pandas", "scipy", "scikit-learn", "joblib", xgboost_package, "threadpoolctl")
     return {"python": platform.python_version(), **{name: version(name) for name in packages}}
 
 
 def synthetic_input(path: Path) -> Path:
+    """Reject real-data paths and known split fingerprints in synthetic fixture mode."""
     path = path.resolve()
     reject_holdout_alias(path)
     real_data = (Path(__file__).resolve().parents[1] / "data").resolve()
@@ -76,6 +89,7 @@ def synthetic_input(path: Path) -> Path:
 
 
 def load_data(path: Path, *, authorized=False):
+    """Load the exact feature whitelist and binary target after the caller passes the data gate."""
     frame = pd.read_csv(
         path if authorized else synthetic_input(path), keep_default_na=False,
         na_values={name: [""] for name in (*NUMERIC, *CATEGORIES)},
@@ -94,16 +108,21 @@ def load_data(path: Path, *, authorized=False):
 
 
 def partition(labels):
+    """Create reproducible, disjoint calibration and selection row positions within validation."""
     return train_test_split(
         np.arange(len(labels)), test_size=0.5, stratify=labels, random_state=SEED
     )
 
 
 def pipeline(candidate):
+    """Keep preprocessing and the estimator together so each training fold learns its own transforms."""
     if candidate == "logistic":
         estimator = LogisticRegression(max_iter=1000, random_state=SEED)
         numeric = StandardScaler()
     else:
+        # Only historical XGBoost research needs its native OpenMP library, not the live Logistic demo.
+        from xgboost import XGBClassifier
+
         estimator = XGBClassifier(tree_method="hist", device="cpu", n_jobs=1, random_state=SEED)
         numeric = "passthrough"
     features = ColumnTransformer([
@@ -116,6 +135,7 @@ def pipeline(candidate):
 
 
 def probabilities(model, features):
+    """Return the actual class-1 scores and reject unexpected classes or nonfinite outputs."""
     classes = list(model.classes_)
     if len(classes) != 2 or set(classes) != {0, 1}:
         raise ValueError("unexpected model classes")
@@ -126,6 +146,7 @@ def probabilities(model, features):
 
 
 def metrics(labels, scores):
+    """Measure discrimination, probabilistic error and calibration counts from genuine scores."""
     observed, predicted = calibration_curve(labels, scores, n_bins=10, strategy="uniform")
     counts = np.bincount(np.maximum(np.ceil(scores * 10).astype(int) - 1, 0), minlength=10)
     return {
@@ -142,6 +163,7 @@ def metrics(labels, scores):
 
 
 def select_model(results):
+    """Apply the declared Brier/AP margins; never choose a model using the final holdout."""
     baseline = results["dummy"]
 
     def eligible(name):
@@ -163,20 +185,24 @@ def select_model(results):
 
 
 def write_json(path, value):
+    """Save reproducible JSON evidence while rejecting NaN and infinite values."""
     path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n",
                     encoding="utf-8")
 
 
 def train(development, validation, test_sha256, output):
+    """Fit only explicitly synthetic inputs through the existing frozen S2 research protocol."""
     return _train(development, validation, test_sha256, output)
 
 
 def train_authorized(grant, output):
+    """Use the approved development/validation paths; keep the final test file sealed."""
     development, validation, hashes = training_inputs(grant)
     return _train(development, validation, hashes['test'], output, approved_hashes=hashes)
 
 
 def _train(development, validation, test_sha256, output, *, approved_hashes=None):
+    """Fit, calibrate and freeze an offline research run without opening the final-test CSV."""
     if not HASH.fullmatch(test_sha256):
         raise ValueError("expected a SHA-256 digest for the sealed synthetic test input")
     authorized = approved_hashes is not None
@@ -194,6 +220,7 @@ def _train(development, validation, test_sha256, output, *, approved_hashes=None
     validation_x, validation_y = load_data(validation, authorized=authorized)
     if sha256(development) != hashes["development"] or sha256(validation) != hashes["validation"]:
         raise ValueError("development or validation input changed during loading")
+    # Calibration labels and selection labels are disjoint, even though both are from 2013.
     calibration, selection = partition(validation_y)
     selection_x, selection_y = validation_x.iloc[selection], validation_y.iloc[selection]
 
@@ -206,6 +233,7 @@ def _train(development, validation, test_sha256, output, *, approved_hashes=None
                 pipeline(name), grid, scoring="neg_brier_score", n_jobs=1,
                 cv=StratifiedKFold(FOLDS, shuffle=True, random_state=SEED), error_score="raise",
             )
+            # Full pipelines are fitted inside development folds to avoid preprocessing leakage.
             search.fit(train_x, train_y)
             base = search.best_estimator_
             calibrated = CalibratedClassifierCV(FrozenEstimator(base), method="sigmoid", n_jobs=1)
@@ -217,6 +245,7 @@ def _train(development, validation, test_sha256, output, *, approved_hashes=None
                 "calibrated": metrics(selection_y, probabilities(calibrated, selection_x)),
             }
 
+    # Use the declared validation rule; this command never opens the sealed 2014 CSV.
     winner = select_model(results)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
@@ -252,6 +281,7 @@ def _train(development, validation, test_sha256, output, *, approved_hashes=None
 
 
 def main():
+    """Dispatch an explicitly requested offline training command; serving does not call this CLI."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--development", type=Path)
     parser.add_argument("--validation", type=Path)

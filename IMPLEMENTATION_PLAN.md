@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** S0–S7 accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are active on `feature/s8-deployment`; stop for owner review before commit/push/merge or public deployment. S9 remains planned. No live HTTPS or Kaggle publication is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S8 accepted through local commit `68979427f12d96189f8e894b8e326def08057633`. Owner-approved academic cleanup is active on `codex/academic-cleanup`; stop after local verification before commit, push, merge, publication or deployment. Isolated S9 research remains preserved; the abandoned runtime-switch draft is not a current product requirement. No live HTTPS or Kaggle publication is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -32,7 +32,7 @@
 | S6 | Evidence Priority | Backend + frontend + integration | S5 | Exact deterministic impact-policy tests, real fictional API/UI examples and honest method/affected-output explanations |
 | S7 | Finance-only alternatives + printable decision report | Backend + frontend | S6 | Supported smaller amounts meeting stated need, shared finance/policy parity, genuine report sections and verified print preview |
 | S8 | Local production readiness, release audit and HOD demonstration; approved public release is a later gate | All | S7 | Verified local package/runbook/demo and explicit build/host/browser limits; public URLs only after separate approval/external checks |
-| S9 | Selection Bias Observatory / 24-60 EMI-only | Optional | S8 | Separately tested, truthful addition |
+| S9 research + academic cleanup | Isolated experimental comparison, clear source organization and one local entry point | Integration + backend/frontend + ML | Approved S8 local commit | Preserved scientific results, genuine local integration, full regression/privacy/hash checks and code walkthrough |
 
 ### Why the plan is sequenced this way
 
@@ -40,7 +40,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 2. S0 — Project setup and contract checkpoint (completed slice definition)
 
-**Goal:** establish shared API vocabulary and reproducible development before manipulating 1.3M outcome labels. **Inputs:** planning pack, professor's teaching example, audited CSV reports. **Implementation changes:** create repository tree, `.gitignore`, `.env.example`, `README.md`, `backend/app/schemas.py`, package initialisation, `backend/app/finance.py` tests, CI skeleton, `samples/applicant_a.json` containing **fictional** values. Basic Pydantic models compile; no actual `/predict` or scored user interface yet.
+**Goal:** establish shared API vocabulary and reproducible development before manipulating 1.3M outcome labels. **Inputs:** planning pack, professor's teaching example, audited CSV reports. **Implementation changes:** create repository tree, `.gitignore`, `.env.example`, `README.md`, `backend/app/schemas.py`, package initialisation, `backend/app/loan_affordability.py` tests, CI skeleton, `samples/applicant_a.json` containing **fictional** values. Basic Pydantic models compile; no actual `/predict` or scored user interface yet.
 
 **Runtime:** Python 3.13.3. **Decisions to verify:** package lock choice; whether `term_months` must equal 36 at risk stage; schema supports `null` evidence; DTI and monthly debt relationship; API namespace `/api/v1`; output enums; 12% monthly amortisation. In `ML_RESEARCH.md`, confirm how selected 11 fields map to Pydantic types and features; avoid importing a model in schema tests.
 
@@ -80,7 +80,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 5. S3 — API and real model-backed assess service
 
-**Code:** `backend/app/main.py`, `schemas.py`, `validation.py`, `inference.py`, `policies.py`, `finance.py`, `support.py` and tests. **Routes:** `/health`, `/api/v1/metadata`, `/api/v1/assess`; local `/docs` and `/openapi.json` require `REVIVE_DEV_DOCS=1` and default to disabled. Other endpoints should return 404 until their actual slices exist, not fake placeholders claiming completion.
+**Current code locations:** `backend/app/main.py`, `api_routes.py`, `schemas.py`, `input_validation.py`, `model_loading.py`, `eligibility_policy.py`, `loan_affordability.py` and tests. Support checks are in `input_validation.py`. **Routes:** `/health`, `/api/v1/metadata`, `/api/v1/assess`; local `/docs` and `/openapi.json` require `REVIVE_DEV_DOCS=1` and default to disabled. Other endpoints should return 404 until their actual slices exist, not fake placeholders claiming completion.
 
 **Tasks:** load trusted artifact once; check manifest/version/schema/SHA; map exact 11 inputs, verify category normalization and DTI derivation; withhold score on missing core evidence; use allowed `emp_length` unknown and `revol_util` imputation only with explanation; compute EMI and combined burden in USD; return rule checks independent of model probability; return valid `model_version`, `policy_version`, `target_definition`, `support`. Use explicit 422/503 paths.
 
@@ -259,7 +259,12 @@ deployment remain excluded.
 
 ## 10. S8 — Release and demo verification
 
-**Active authorization:** local readiness only on `feature/s8-deployment` from the
+**Completed and accepted locally at `68979427f12d96189f8e894b8e326def08057633`.**
+The exact completed specification is archived in `docs/slice-spec-s8.md`. The
+28-file source commit did not authorize or perform a push or public deployment.
+The following implementation gate is preserved as the S8 checkpoint.
+
+**Original authorization:** local readiness only on `feature/s8-deployment` from the
 approved S7 baseline. Archive S7, preserve all functional/scientific contracts,
 and prepare one exact-Python production ASGI/container package serving frontend
 and API on one origin. Keep the trusted model/manifest/audit private in runtime
@@ -275,7 +280,7 @@ evaluation. Use stored metrics and exact hash comparisons. The S6 masked-data
 benchmark remains deferred / NOT RUN, not a release deliverable disguised as
 completed research. Record unavailable coverage honestly.
 
-**Deliverables:** [deployment runbook](docs/s8-deployment.md), provider price/
+**Deliverables:** [deployment runbook](docs/FUTURE_HOSTING.md), provider price/
 capacity/cold-start/private-provisioning assessment from official sources,
 [HOD guide and submission checklist](docs/hod-demonstration.md), current docs,
 actual test/runtime evidence and limitations. Separate owner approval is required
@@ -284,9 +289,32 @@ publication and S8 commit/push/merge. Only after approved external checks may
 the live HTTPS frontend/API URL be claimed. The Kaggle Models URL/version is a
 distinct near-November-21 publication gate; visibility/licensing remain pending.
 
-## 11. S9 — Optional enhancements only if gates pass
+## 11. Isolated S9 research and academic cleanup
 
-A selection-bias explorer for rejected vs funded file distributions (date/field compatibility caveats; no inferred repayment on rejected). Separate 24-/60-month **EMI-only** illustrations with a null model-risk output. SHAP only if correctly tested, performance acceptable and proper output scale documented. Do not start formal causal inference, LSTMs or multimodal verification during P0/P1 work.
+The owner subsequently approved academic cleanup on `codex/academic-cleanup`
+from the accepted S8 source baseline. Preserve the completed isolated S9
+experimental workflow/results and all frozen production science. Remove the
+uncommitted runtime-mode switch and unnecessary cloud/container launch machinery
+from default application operation. The private backup records the earlier draft.
+
+**Application:** use root `requirements.txt` and one
+`python scripts/run_app.py` process at `http://127.0.0.1:8000`. Serve all six HTML
+files/seven experiences and unchanged business APIs on that origin. Use clearer
+backend/frontend module names and imports without changing calculations, schemas,
+privacy or model behavior. Provide an exact feature-to-function code walkthrough.
+Archive redundant S0 planning copies and the full S8 runbook, preserving history
+and working links; retain a short optional hosting guide.
+
+**Research remains isolated:** approved 2011–2012 development and disjoint 2013
+calibration/selection, fixed protocol and fold-local preprocessing. The actual
+Logistic/Random Forest/stacking/PCA comparison is exploratory reused-validation
+evidence, not a new independent test or a reason to replace production. No new
+training, holdout access, live selector or publication belongs to cleanup.
+
+**Exit:** complete Python/JavaScript regression, lint/dependencies, genuine
+fictional one-process API/browser checks, static/private-path denial, integrity
+and link/Git hygiene. Record exact final files and actual results in status.
+Stop before committing, pushing, merging, cloud deployment or Kaggle publication.
 
 ## 12. Parallel workflow, branch strategy and conflict prevention
 
@@ -327,4 +355,4 @@ A slice is never complete solely because an AI coding agent says “done.” See
 
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
-S3.5A prepares the academic brief, local private Kaggle package and hosting handoff independently of publication. Kaggle publication is deferred until closer to November 21, 2026 and requires separate owner approval; public visibility and Apache-2.0 licensing are pending decisions. No account-side visibility has been verified by this work. S4 completes Overview, Loan Assessment and Results against the unchanged local FastAPI backend. Continue with S5 Decision Stability, S6 Evidence Priority, S7 Alternatives/Decision Report and S8 release rehearsal. Planning targets are S3.5A by Nov 15, local S4 by Nov 17, S5–S7 by Nov 19 and release checks on Nov 20; publication and deployment retain their separate approval gates. Defer Random Forest, stacking and PCA.
+S3.5A prepares the academic brief, local private Kaggle package and hosting handoff independently of publication. Kaggle publication is deferred until closer to November 21, 2026 and requires separate owner approval; public visibility and Apache-2.0 licensing are pending decisions. No account-side visibility has been verified by this work. S4 completes Overview, Loan Assessment and Results against the unchanged local FastAPI backend. Continue with S5 Decision Stability, S6 Evidence Priority, S7 Alternatives/Decision Report and S8 release rehearsal. Planning targets are S3.5A by Nov 15, local S4 by Nov 17, S5–S7 by Nov 19 and release checks on Nov 20; publication and deployment retain their separate approval gates. That earlier critical-path deferral is historical: the owner now authorizes isolated S9 Random Forest, justified stacking and controlled optional PCA research, without changing the frozen production release.

@@ -52,7 +52,7 @@ come from metadata; observed numeric support ranges generate warnings rather
 than replacing schema validation. Keep missing values distinct from zero.
 
 The proposed structure is `frontend/{index,assessment,results}.html`,
-`frontend/assets/css/{tokens,styles}.css`, shared `api.js`, `navigation.js` and
+`frontend/assets/css/{tokens,styles}.css`, shared `api-client.js`, `navigation.js` and
 `workspace.js` with a volatile `workspace-worker.js`, plus one script per page
 under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
 That completed S4 boundary excluded later pages. S5 `stability.html` is now

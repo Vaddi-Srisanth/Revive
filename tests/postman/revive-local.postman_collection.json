@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "REVIVE local application — fictional API checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "model_version",
+      "value": ""
+    },
+    {
+      "key": "policy_version",
+      "value": ""
+    },
+    {
+      "key": "assessment_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().model_loaded).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Model readiness",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/readyz"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Trusted model ready', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ready'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metadata",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/metadata"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().supported_term_months).to.eql([36]); });",
+              "pm.collectionVariables.set('model_version', pm.response.json().model_version);",
+              "pm.collectionVariables.set('policy_version', pm.response.json().policy_version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete fictional assessment",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/assess",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term_months\": 36,\n  \"loan_amnt\": 15000,\n  \"annual_inc\": 60000,\n  \"dti\": 20,\n  \"existing_monthly_debt_usd\": 1000,\n  \"emp_length\": \"5 years\",\n  \"home_ownership\": \"RENT\",\n  \"purpose\": \"debt_consolidation\",\n  \"fico_range_low\": 680,\n  \"delinq_2yrs\": 0,\n  \"revol_util\": 35,\n  \"inq_last_6mths\": 1,\n  \"open_acc\": 6\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().risk.status).to.eql('AVAILABLE'); });",
+              "pm.collectionVariables.set('assessment_id', pm.response.json().assessment_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stability — fictional income scenario",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/assess",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term_months\": 36,\n  \"loan_amnt\": 15000,\n  \"annual_inc\": 54000,\n  \"dti\": null,\n  \"existing_monthly_debt_usd\": 1000,\n  \"emp_length\": \"5 years\",\n  \"home_ownership\": \"RENT\",\n  \"purpose\": \"debt_consolidation\",\n  \"fico_range_low\": 680,\n  \"delinq_2yrs\": 0,\n  \"revol_util\": 35,\n  \"inq_last_6mths\": 1,\n  \"open_acc\": 6\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Genuine hypothetical assessment', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().risk.status).to.eql('AVAILABLE'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing FICO",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/assess",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term_months\": 36,\n  \"loan_amnt\": 15000,\n  \"annual_inc\": 60000,\n  \"dti\": 20,\n  \"existing_monthly_debt_usd\": 1000,\n  \"emp_length\": \"5 years\",\n  \"home_ownership\": \"RENT\",\n  \"purpose\": \"debt_consolidation\",\n  \"fico_range_low\": null,\n  \"delinq_2yrs\": 0,\n  \"revol_util\": 35,\n  \"inq_last_6mths\": 1,\n  \"open_acc\": 6\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().risk.predicted_chargeoff_probability).to.eql(null); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsupported term",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/assess",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term_months\": 60,\n  \"loan_amnt\": 15000,\n  \"annual_inc\": 60000,\n  \"dti\": 20,\n  \"existing_monthly_debt_usd\": 1000,\n  \"emp_length\": \"5 years\",\n  \"home_ownership\": \"RENT\",\n  \"purpose\": \"debt_consolidation\",\n  \"fico_range_low\": 680,\n  \"delinq_2yrs\": 0,\n  \"revol_util\": 35,\n  \"inq_last_6mths\": 1,\n  \"open_acc\": 6\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(422);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inconsistent debt",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/assess",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"term_months\": 36,\n  \"loan_amnt\": 15000,\n  \"annual_inc\": 60000,\n  \"dti\": 21,\n  \"existing_monthly_debt_usd\": 1000,\n  \"emp_length\": \"5 years\",\n  \"home_ownership\": \"RENT\",\n  \"purpose\": \"debt_consolidation\",\n  \"fico_range_low\": 680,\n  \"delinq_2yrs\": 0,\n  \"revol_util\": 35,\n  \"inq_last_6mths\": 1,\n  \"open_acc\": 6\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP and response contract', function () { pm.response.to.have.status(422);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evidence Priority — original fictional applicant",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/evidence/priority",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"application\": {\n    \"term_months\": 36,\n    \"loan_amnt\": 15000,\n    \"annual_inc\": 60000,\n    \"dti\": 20,\n    \"existing_monthly_debt_usd\": 1000,\n    \"emp_length\": \"5 years\",\n    \"home_ownership\": \"RENT\",\n    \"purpose\": \"debt_consolidation\",\n    \"fico_range_low\": 680,\n    \"delinq_2yrs\": 0,\n    \"revol_util\": 35,\n    \"inq_last_6mths\": 1,\n    \"open_acc\": 6\n  },\n  \"assessment_id\": \"{{assessment_id}}\",\n  \"expected_model_version\": \"{{model_version}}\",\n  \"expected_policy_version\": \"{{policy_version}}\",\n  \"request_id\": \"postman-evidence\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Evidence without new inference', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().prediction_not_run).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Responsible Alternatives — USD 10000 minimum need",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/alternatives",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"application\": {\n    \"term_months\": 36,\n    \"loan_amnt\": 15000,\n    \"annual_inc\": 60000,\n    \"dti\": 20,\n    \"existing_monthly_debt_usd\": 1000,\n    \"emp_length\": \"5 years\",\n    \"home_ownership\": \"RENT\",\n    \"purpose\": \"debt_consolidation\",\n    \"fico_range_low\": 680,\n    \"delinq_2yrs\": 0,\n    \"revol_util\": 35,\n    \"inq_last_6mths\": 1,\n    \"open_acc\": 6\n  },\n  \"assessment_id\": \"{{assessment_id}}\",\n  \"expected_model_version\": \"{{model_version}}\",\n  \"expected_policy_version\": \"{{policy_version}}\",\n  \"request_id\": \"postman-alternatives\",\n  \"minimum_financing_need_usd\": 10000,\n  \"max_candidates\": 3\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Finance-only alternatives', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().risk_comparison_status).to.eql('NOT_COMPUTED'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

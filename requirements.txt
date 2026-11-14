@@ -1,0 +1,3 @@
+# One installation command; preserve the frozen model's exact existing pins.
+-r backend/requirements.txt
+-r ml/requirements.txt

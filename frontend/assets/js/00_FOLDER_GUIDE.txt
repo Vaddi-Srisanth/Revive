@@ -1,0 +1,53 @@
+REVIVE FOLDER GUIDE — frontend/assets/js
+
+Vanilla JavaScript for forms, real API calls, results, comparisons and private temporary state.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+HOD ASKS: Where is browser behavior?
+Start with assessment.js + api-client.js, then stability-model.js.
+Evidence/Alternatives use their *-api.js and *-view.js files.
+Report state and rendering are in report-state.js and report-view.js.
+
+IMMEDIATE CONTENTS
+- alternatives-api.js — Builds/validates the bounded alternatives contract and current context.
+  Key functions/classes: validateAlternativesResponse; buildAlternativesRequest; getAlternatives.
+- alternatives-view.js — Renders genuine smaller-amount costs, burdens and tradeoffs.
+  Key functions/classes: signedComparisonMoney; signedComparisonPp; renderAlternativesBaseline; createAlternativesTable.
+- alternatives.js — Handles explicit minimum need and finance-only comparison requests.
+  Key functions/classes: initAlternatives.
+- api-client.js — Shared same-origin Fetch, response validation, timeout and cancellation.
+  Key functions/classes: ApiError; validateAssessmentResponse; validateHealth; validateMetadata.
+- assessment.js — Form events, field errors, fictional demo loading and genuine assessment submission.
+- evidence-api.js — Builds and validates context-bound evidence API requests/responses.
+  Key functions/classes: validateEvidenceResponse; evidenceSignature; evidenceSource; buildEvidenceRequest.
+- evidence-view.js — Renders actual ranked findings, reasons and correction links safely.
+  Key functions/classes: renderEvidence; clearEvidence.
+- evidence.js — Handles the current original/draft evidence review workflow.
+- loan-contract.js — Typed request construction, exact model feature names and fictional fixture recognition.
+  Key functions/classes: serializeApplication; isExactFictionalApplicant.
+- navigation.js — Shared navigation controls and clear-workspace action.
+  Key functions/classes: initNavigation.
+- overview.js — Overview readiness and fictional-demo navigation.
+- report-state.js — Assembles a report only from matching, current, genuinely available sections.
+  Key functions/classes: assessmentKey; validateSection; buildReportSnapshot; validateReportSnapshot.
+- report-view.js — Safely renders the report, assumptions and missing sections.
+  Key functions/classes: renderReport; clearReport.
+- report.js — Loads/verifies report state and handles user-initiated Print / Save as PDF.
+- results-view.js — Renders actual assessment risk, policy, finance and caveats.
+  Key functions/classes: formatAssessmentTime; assessmentView; renderResultsState; renderAssessment.
+- results.js — Loads a current assessment or shows an honest empty/error state.
+- stability-model.js — Constructs financially consistent hypothetical inputs and display differences.
+  Key functions/classes: baselineControls; buildScenario; compareAssessments.
+- stability-view.js — Renders original/scenario values, honest comparison charts and limitations.
+  Key functions/classes: renderBaseline; renderComparison; clearComparison.
+- stability.js — Handles scenario controls, real requests, reset and stale response protection.
+- ui-components.js — Shared safe text, status, readiness and error rendering.
+  Key functions/classes: text; show; list; metadataStatus.
+- workspace-worker.js — Temporary in-memory applicant/analysis state, expiry and tab ownership.
+  Key functions/classes: emptyState; WorkspaceStore; WorkspaceConnections.
+- workspace.js — Browser connection to the bounded temporary workspace, including honest recovery limits.
+  Key functions/classes: createWorkspace.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

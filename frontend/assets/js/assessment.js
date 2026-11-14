@@ -1,9 +1,13 @@
-import {assessApplication} from './api.js';
-import {MODEL_FEATURES, featureLabel, serializeApplication} from './contract.js';
+/**
+ * Loan Assessment controller: collect form values, validate them, call FastAPI and display its genuine result.
+ * Editing cancels the old request. Manual financial details are kept only in volatile browser memory.
+ */
+import {assessApplication} from './api-client.js';
+import {MODEL_FEATURES, featureLabel, serializeApplication} from './loan-contract.js';
 import {createWorkspace} from './workspace.js';
 import {initNavigation} from './navigation.js';
 import {renderInlineAssessment} from './results-view.js';
-import {byId, text, show, metadataStatus, readReadiness, demoDraft, workspaceLabel, readableError} from './ui.js';
+import {byId, text, show, metadataStatus, readReadiness, demoDraft, workspaceLabel, readableError} from './ui-components.js';
 let controller = null, pageActive = true;
 const demoIntent = location.hash === '#fictional-demo';
 if (demoIntent) history.replaceState(null, '', location.pathname + location.search);
@@ -30,6 +34,7 @@ function clearErrors() {
   byId('form-errors').replaceChildren(); show('form-errors', false);
   for (const field of fields) { byId(field)?.removeAttribute('aria-invalid'); text(`error-${field}`, ''); }
 }
+// Link each field error to its control and focus the summary so keyboard and screen-reader users can recover.
 function errors(items) {
   clearErrors();
   const summary = byId('form-errors'); const title = document.createElement('p');
@@ -46,6 +51,7 @@ function errors(items) {
   }
   show('form-errors'); summary.tabIndex = -1; summary.focus();
 }
+// Enable the selected existing-obligation source and ignore hidden stale values during serialization.
 function debtMode() {
   const mode = byId('debt-mode').value;
   show('debt-field', mode !== 'dti'); show('dti-field', mode !== 'debt');
@@ -64,6 +70,7 @@ function writeDraft(draft) {
   }
   byId('debt-mode').value = draft.debtMode || 'debt'; debtMode();
 }
+// Changing inputs invalidates both the active network request and any displayed inline result.
 function cancel() { formRevision++; controller?.abort(); controller = null; submitting(false); show('inline-results', false); text('inline-results-announcement', ''); }
 async function changed() {
   cancel(); isDemo = false; workspaceLabel(false); clearErrors(); feedback('Inputs changed. Assess again to obtain a current API result.', 'neutral');
@@ -88,6 +95,7 @@ async function loadDemo() {
   } catch (error) { if (pageActive && revision === formRevision) feedback(readableError(error)); }
 }
 byId('load-demo').addEventListener('click', loadDemo);
+// Supported categories come from the actual model metadata; unknown values are never silently substituted.
 async function refreshMetadata() {
   const generation = ++metadataGeneration;
   try {
@@ -115,6 +123,7 @@ async function refreshMetadata() {
   }
 }
 byId('retry-metadata')?.addEventListener('click', refreshMetadata);
+// Submission flow: collect and validate inputs, claim the newest request, then accept only its genuine API response.
 form.addEventListener('submit', async (event) => {
   event.preventDefault(); clearErrors(); feedback();
   const serialized = serializeApplication(values(), debtMode());
@@ -132,6 +141,7 @@ form.addEventListener('submit', async (event) => {
     const saved = await workspace.saveAssessment(request, response, {isDemo, ...job});
     if (!current()) return;
     if (!saved) { feedback('The inputs changed while assessing. Please assess again.', 'neutral'); return; }
+    // Some browsers cannot transfer manual data across pages; keep that result here instead of persisting it.
     if (!workspace.available && !isDemo) {
       const assessment = (await workspace.get()).assessment;
       if (!current()) return;

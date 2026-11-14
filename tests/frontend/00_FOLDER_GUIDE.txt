@@ -1,0 +1,29 @@
+REVIVE FOLDER GUIDE — tests/frontend
+
+JavaScript and Python checks for browser contracts, privacy, stale requests and page structure.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- alternatives-api.test.mjs — Automated regression checks for alternatives api.
+- alternatives-view.test.mjs — Automated regression checks for alternatives view.
+- controller.test.mjs — Automated regression checks for controller.
+- core.test.mjs — Automated regression checks for core.
+- evidence-api.test.mjs — Automated regression checks for evidence api.
+- evidence-controller.test.mjs — Automated regression checks for evidence controller.
+- evidence-view.test.mjs — Automated regression checks for evidence view.
+- report-state.test.mjs — Automated regression checks for report state.
+- report-view.test.mjs — Automated regression checks for report view.
+- s7-controller.test.mjs — Automated regression checks for s7 controller.
+- stability-controller.test.mjs — Automated regression checks for stability controller.
+- stability-model.test.mjs — Automated regression checks for stability model.
+- stability-view.test.mjs — Automated regression checks for stability view.
+- test_markup.py — Automated regression checks for markup.
+- test_readiness.py — Automated regression checks for readiness.
+- test_run_app.py — Automated regression checks for run app.
+- view.test.mjs — Automated regression checks for view.
+
+- test_setup_local.py — Checks native environment creation, bounded trusted ZIP import, hash-before-write behavior and safe setup failures.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

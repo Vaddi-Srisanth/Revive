@@ -26,6 +26,7 @@ HASH = re.compile(r"[a-f0-9]{64}")
 
 
 def output_path(path):
+    """Keep research outputs inside the ignored artifacts directory and reject path escapes."""
     root = ARTIFACTS.parent.resolve() / ARTIFACTS.name
     absolute = path.absolute()
     resolved = absolute.resolve()
@@ -36,6 +37,7 @@ def output_path(path):
 
 
 def grant_record(path, purpose, required):
+    """Read only the expected private approval file and validate its declared purpose."""
     expected = APPROVALS / GRANT_NAMES[purpose]
     if path.absolute() != expected or expected.resolve() != expected:
         raise ValueError("unexpected approval path")
@@ -49,6 +51,7 @@ def grant_record(path, purpose, required):
 
 
 def reject_holdout_alias(path):
+    """Reject the sealed test path and filesystem aliases before a training input is read."""
     holdout = S1_DIRECTORY / "test.csv"
     if path.resolve() == holdout.resolve() or (
         holdout.is_file() and path.is_file() and path.samefile(holdout)
@@ -57,6 +60,7 @@ def reject_holdout_alias(path):
 
 
 def training_inputs(grant):
+    """Authorize only the canonical development and validation files using their audit hashes."""
     record = grant_record(grant, "local-educational-training", ("use_basis", "audit_sha256", "decision_date"))
     if (record.get("source") != SOURCE or record.get("scope") != "retrospective-educational"
         or not HASH.fullmatch(record["audit_sha256"])):
@@ -77,6 +81,7 @@ def training_inputs(grant):
         raise ValueError("approved split hashes do not match S1 audit")
     if any(not HASH.fullmatch(value) for value in hashes.values()) or len(set(hashes.values())) != 3:
         raise ValueError("invalid S1 split hashes")
+    # Only these two paths are returned to training; the test digest is metadata, not input rows.
     development, validation = (directory / f"{role}.csv" for role in ("development", "validation"))
     for role, path in (("development", development), ("validation", validation)):
         reject_holdout_alias(path)

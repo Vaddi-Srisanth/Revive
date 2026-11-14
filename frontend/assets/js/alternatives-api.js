@@ -1,6 +1,10 @@
+/**
+ * Responsible Alternatives request/response boundary for bounded smaller loan amounts.
+ * FastAPI computes EMI and policy; this module checks returned values, deltas and their original-assessment context.
+ */
 /** S7 amount-comparison transport. Financial calculations and selection stay on FastAPI. */
-import {ApiError, fetchJSON, validateAssessmentResponse} from './api.js';
-import {MODEL_FEATURES, serializeApplication} from './contract.js';
+import {ApiError, fetchJSON, validateAssessmentResponse} from './api-client.js';
+import {MODEL_FEATURES, serializeApplication} from './loan-contract.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -31,6 +35,7 @@ const close = (a, b) => a === null || b === null ? a === b
 const malformed = () => new ApiError('The backend returned an unsupported alternatives response. Retry or check the local server.', {code: 'MALFORMED_ALTERNATIVES'});
 const changed = () => new ApiError('The alternatives belong to a different original or request. Refresh the comparison.', {code: 'ALTERNATIVES_CONTEXT_CHANGED'});
 
+// Every comparison row must preserve units, known/null financial values and illustrative policy structure.
 function option(value) {
   if (!keys(value, optionKeys) || !optionIds.has(value.option_id) || !text(value.label)
       || !nullable(value.loan_amnt, positive) || value.term_months !== 36 || value.illustrative_apr !== 0.12
@@ -61,6 +66,7 @@ function option(value) {
 }
 
 /** Validate returned values and display deltas, never independently compute EMI or policy. */
+// Check returned deltas and ordering; never recompute EMI or generate alternative risk in the browser.
 export function validateAlternativesResponse(value, {request, assessment, metadata} = {}) {
   if (!keys(value, topKeys) || value.schema_version !== '1.0.0' || value.method !== 'bounded-smaller-amounts-v1'
       || value.alternatives_policy_version !== 'amount-comparison-v1' || value.prediction_not_run !== true
@@ -136,6 +142,7 @@ export function validateAlternativesResponse(value, {request, assessment, metada
 }
 
 /** Bind an unchanged typed original to one explicit minimum-need comparison. */
+// An unchanged typed original and an explicit positive minimum need are required before requesting alternatives.
 export function buildAlternativesRequest(assessment, metadata, minimumNeed, requestId) {
   if (!assessment?.request || !object(assessment.request) || assessment.request.term_months !== 36
       || Object.keys(assessment.request).some(field => !applicationFields.has(field))) {
@@ -168,6 +175,7 @@ export function buildAlternativesRequest(assessment, metadata, minimumNeed, requ
     expected_policy_version: metadata.policy_version, request_id: requestId};
 }
 
+// Only the real alternatives endpoint supplies these financial rows; model-version conflicts stay explicit errors.
 export async function getAlternatives(request, {assessment, metadata, ...options} = {}) {
   let response;
   try { response = await fetchJSON('/api/v1/alternatives', {...options, method: 'POST', body: request}); }

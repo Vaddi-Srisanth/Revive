@@ -1,6 +1,10 @@
+/**
+ * Build one hypothetical request and compare two genuine API responses for the Stability Lab.
+ * The name model here means a browser comparison helper, not an ML estimator or a causal explanation.
+ */
 /** Deterministic scenario requests and display deltas; inference and finance stay on FastAPI. */
-import {MODEL_FEATURES, featureLabel} from './contract.js';
-import {ApiError, validateAssessmentResponse} from './api.js';
+import {MODEL_FEATURES, featureLabel} from './loan-contract.js';
+import {ApiError, validateAssessmentResponse} from './api-client.js';
 
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
@@ -65,6 +69,7 @@ const originalAccountingNote = 'No income or DTI change: the original DTI/debt s
 const fixedDebtNote = 'Existing monthly debt is held fixed at the baseline API amount. FastAPI derives DTI from the scenario income; proposed EMI is excluded from model DTI.';
 const explicitDtiNote = 'The entered DTI replaces the existing-obligation assumption. FastAPI derives hypothetical debt from scenario income and DTI; it does not add that debt to the original obligations.';
 
+// Copy the baseline first, change only the permitted controls and leave debt normalization to FastAPI.
 export function buildScenario(baselineAssessment, controls = {}, {requestId} = {}) {
   const baseline = verified(baselineAssessment);
   const input = {...baselineControls(baseline), ...controls};
@@ -83,6 +88,7 @@ export function buildScenario(baselineAssessment, controls = {}, {requestId} = {
   const incomeUnchanged = income === baseline.request.annual_inc;
   const dtiUnchanged = mode === 'fixed-debt' || dti === accountingDti(baseline);
   let assumptions;
+  // Preserve a tolerated original DTI/debt pair exactly when no financial source changed.
   if (incomeUnchanged && dtiUnchanged) {
     // Recomputing an accepted DTI/debt pair could change an otherwise identical model input.
     assumptions = [originalAccountingNote];
@@ -108,6 +114,7 @@ export function buildScenario(baselineAssessment, controls = {}, {requestId} = {
   return {request, errors, assumptions};
 }
 
+// Differences are display arithmetic on genuine results: dollars for money and percentage points for percentages.
 export function compareAssessments(baselineAssessment, scenarioAssessment, {debtMode = 'fixed-debt'} = {}) {
   const baseline = verified(baselineAssessment), scenario = verified(scenarioAssessment);
   if (baseline.response.risk.model_version !== scenario.response.risk.model_version) {

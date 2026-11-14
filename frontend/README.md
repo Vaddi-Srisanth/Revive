@@ -1,4 +1,4 @@
-# REVIVE browser frontend — accepted S4–S7, S8 local readiness
+# REVIVE browser frontend — academic local application
 
 Six real HTML pages use the existing assessment/evidence services and additive
 S7 finance-only comparison route:
@@ -17,28 +17,29 @@ S7 finance-only comparison route:
 
 ## Run locally
 
-S8 adds a one-process production preview serving the same six pages and real
-API on one origin. See [the deployment runbook](../docs/s8-deployment.md) for
-exact Python/private-mount/launcher commands and honest container/hosting limits.
-The two-terminal development workflow below remains available. Public HTTPS
-deployment and Kaggle publication are not performed by local preview.
+Use normal Python **3.13.3**. Copy the owner's private `REVIVE_PRIVATE_MODEL.zip`
+beside the root README, then run `scripts/setup_local.py` and
+`scripts/run_app.py`. On macOS prefix those commands with `python3.13`; on
+Windows use `py -3.13`. The [root README](../README.md) has exact copy/setup/run
+steps. Setup creates native `.venv-revive`; the app launcher uses it automatically.
+A source pull alone cannot predict without the separately supplied private bundle.
 
-Use the native Python 3.13.3 environment with both existing requirement files.
-Do not reuse a copied Windows virtual environment on macOS. No npm install or
-frontend build is required. From the repository root, use two terminals:
+Open [REVIVE](http://127.0.0.1:8000/). One process serves these six pages and all
+existing APIs on the same origin. There is no mode file, separate frontend
+server or frontend build. The web app serves an explicit page/asset allowlist;
+source code, private model files and datasets are not public routes. Do not use
+file:// HTML loading. Missing or invalid private model evidence produces honest
+unavailable states and never fallback predictions.
 
-```bash
-# Terminal 1: assessment/evidence/finance comparison; no financial access logging
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
-
-# Terminal 2: frontend-only static root + implemented local API route proxy
-python scripts/serve_frontend.py --port 8080 --api-url http://127.0.0.1:8000
-```
-
-Open [the local Overview](http://127.0.0.1:8080/). Serve over HTTP rather than
-opening HTML with file://. The helper binds only to loopback, prevents repository
-exposure/path escapes, forwards only health/metadata/assess/evidence-priority/alternatives and uses no-store
-responses. This helper is for local educational review, not public deployment.
+The shared Fetch client is `assets/js/api-client.js`; `loan-contract.js` handles
+typed fictional request construction and `ui-components.js` shared DOM/status
+helpers. The [code walkthrough](../docs/CODE_WALKTHROUGH.md) maps each feature to
+its actual module/functions. Every source folder has a `00_FOLDER_GUIDE.txt` for
+manual Finder/File Explorer navigation. Use the
+[local Postman collection](../tests/postman/revive-local.postman_collection.json)
+in order with `base_url=http://127.0.0.1:8000`; its fictional metadata/assessment
+requests establish the model/policy/context used by later comparisons.
+Public HTTPS hosting and Kaggle publication remain separate owner gates.
 
 ## Privacy and cross-page behavior
 
@@ -200,26 +201,21 @@ transmission is used; review captures or saved PDFs stay outside tracked files.
 
 ## Verification
 
-```bash
-python -m pytest backend/tests ml tests/frontend -q
-python -m ruff check backend ml scripts tests/frontend
-python -m pip check
-node --test tests/frontend/*.test.mjs
-```
-
-Use native macOS arm64 Python 3.13.3 and Node 26 with the pinned specifications;
-actual executed versions/results belong in status.md. Tests use synthetic
-fixtures only. Real browser-to-model verification uses the trusted
-hash-verified frozen artifact and the fictional example; it is not a new model
-evaluation and does not reopen the 2014 holdout.
+Use the platform-specific `.venv-revive` commands in
+[root TESTING](../TESTING.md). Node runs JavaScript tests but is not required to
+use the browser application. Actual Python/library/OS versions and executed
+results belong in status.md. Synthetic tests verify implementation; real
+browser-to-model checks use only the trusted hash-verified frozen artifact and
+fictional case. They are not new scientific evaluation and do not reopen 2014.
 
 The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
 navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
 are part of the review. No formal assistive-technology audit or broad browser
-certification is claimed. S0–S7 are accepted through
-`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and
-the [HOD guide](../docs/hod-demonstration.md) are active; see status.md for actual
-executed checks, fictional comparisons, browser/print observations and unavailable
-coverage. S8 commit/push/merge, public hosting and Kaggle publication require
-separate owner review/approval.
+certification is claimed. S0–S8 are accepted through local commit
+`68979427f12d96189f8e894b8e326def08057633`. The current academic cleanup preserves
+these behaviors with one local entry point and clearer source files. Isolated
+research remains separate from the application; no new experiment is run by
+cleanup. See status.md for actual verification and remaining coverage. The
+[HOD guide](../docs/hod-demonstration.md) remains the demonstration reference.
+Commit/push/merge, public hosting and Kaggle publication require separate approval.

@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {MODEL_FEATURES, FICTIONAL_APPLICANT, serializeApplication, isExactFictionalApplicant} from "../../frontend/assets/js/contract.js";
-import {ApiError, fetchJSON, getHealth, getMetadata, assessApplication, validateAssessmentResponse, TARGET_DEFINITION} from "../../frontend/assets/js/api.js";
+import {MODEL_FEATURES, FICTIONAL_APPLICANT, serializeApplication, isExactFictionalApplicant} from "../../frontend/assets/js/loan-contract.js";
+import {ApiError, fetchJSON, getHealth, getMetadata, assessApplication, validateAssessmentResponse, TARGET_DEFINITION} from "../../frontend/assets/js/api-client.js";
 import {WorkspaceStore, WorkspaceConnections, WORKSPACE_TTL_MS} from "../../frontend/assets/js/workspace-worker.js";
 import {createWorkspace, TOKEN_STORAGE_KEY, DEMO_STORAGE_KEY} from "../../frontend/assets/js/workspace.js";
-import {readReadiness} from "../../frontend/assets/js/ui.js";
+import {readReadiness} from "../../frontend/assets/js/ui-components.js";
 
 // Synthetic transport fixtures belong only to tests; production always calls the real API.
 const response = () => ({

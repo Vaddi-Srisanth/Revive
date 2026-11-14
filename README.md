@@ -1,61 +1,139 @@
 # REVIVE
 
-REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S7 are completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`, with full prior history preserved in the owner-selected [Revive source repository](https://github.com/Vaddi-Srisanth/Revive). That repository is verified private; evaluator access is an owner decision. S8 local production readiness and the HOD demonstration are active on `feature/s8-deployment`. No live HTTPS app/API URL or Kaggle publication is claimed. S8 commit/push/merge, paid host creation and public deployment/publication require separate owner review. Use fictional requests under `samples/`; see [status.md](status.md) for actual checks and limitations.
+REVIVE is an SDC academic demonstration of historical US loan charge-off risk
+and illustrative loan affordability. A vanilla JavaScript frontend calls FastAPI,
+which uses one trusted frozen Logistic Regression model. It is not a lending
+service, an approval guarantee or a model validated for Indian applicants.
 
-## Local production readiness and HOD review
+## Get it running on macOS or Windows
 
-S8 packages one same-origin production ASGI server for the six frontend pages
-and existing APIs, with exact Python 3.13.3, a truthful `/readyz`, unchanged
-trusted frozen-model loading and three private runtime files. Private model
-bytes, datasets, credentials and review artifacts are excluded from source and
-the default-deny container build context. No model retraining or holdout access
-is part of deployment preparation.
+1. Install the normal 64-bit **Python 3.13.3** release from
+   [Python.org](https://www.python.org/downloads/release/python-3133/).
+   The frozen model expects this exact patch version. Do not copy another
+   computer's virtual environment.
+2. Get the reviewed source branch, then open its folder in Terminal/PowerShell:
 
-- [Deployment runbook](docs/s8-deployment.md): native/container commands,
-  private provisioning, current provider price/capacity research, recovery and
-  separate public release gates.
-- [HOD demonstration and submission checklist](docs/hod-demonstration.md):
-  problem, stakeholders, exact inputs, stored metrics, three differentiators,
-  fictional walkthrough and distinct live-URL/Kaggle deliverables.
-- [Frontend guide](frontend/README.md): development setup, six-page behavior,
-  financial accounting and volatile manual-data/privacy limitations.
+   ```bash
+   git clone --branch codex/academic-cleanup https://github.com/Vaddi-Srisanth/Revive.git
+   cd Revive
+   ```
 
-## Windows setup
+   This repository is private; GitHub access must be granted by its owner.
+3. Ask the owner for **`REVIVE_PRIVATE_MODEL.zip`** and copy that ZIP beside this
+   README. It contains only the trusted private serving bundle. It is ignored
+   by Git and must not be uploaded with the source. **A source pull alone cannot
+   make real predictions without this separately supplied model.**
+4. Run the two commands for your computer; no environment activation is needed.
 
-Use Python **3.13.3**. Run these commands from the project root in PowerShell.
+**macOS:**
 
-```powershell
-python --version
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r ml/requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest backend/tests ml tests/frontend -q
-.\.venv\Scripts\python.exe -m ruff check backend ml scripts tests/frontend
+```bash
+python3.13 scripts/setup_local.py
+python3.13 scripts/run_app.py
 ```
 
-## Native macOS verification
+**Windows PowerShell:**
 
-Use a separate native Python **3.13.3** environment outside this checkout; do not reuse a copied Windows `.venv`. Install both pinned requirement files unchanged. The recovery verification used arm64 macOS and a native source build of `xgboost-cpu==3.2.0`; see [status.md](status.md) for the executed checks. No runtime or dependency pins were changed.
+```powershell
+py -3.13 scripts/setup_local.py
+py -3.13 scripts/run_app.py
+```
 
-## Reading an application
+If your exact Python 3.13.3 installation is already named `python`, that command
+also works. Setup creates a fresh native **`.venv-revive`**, installs the project's
+pinned versions and checks/imports only the approved three private serving files.
+It does not reuse a copied `.venv`, train a model or publish anything. The app
+launcher automatically uses the prepared environment.
 
-- `annual_inc=60000` means $60,000 per year. `existing_monthly_debt_usd=1000` means $1,000 per month of qualifying existing obligations.
-- `dti=20` means 20% of monthly income goes to existing obligations. Combined burden also includes the proposed monthly payment.
-- `term_months=36` is request metadata for the intended 36-month Lending Club model.
-- A JSON `null` represents unknown evidence. Zero is a valid value for fields such as existing debt and delinquency count.
-- The finance examples use a 12% nominal annual rate with monthly reducing-balance payments and exclude fees. The 40% combined-burden guideline is illustrative.
+Open **[REVIVE locally](http://127.0.0.1:8000/)**. One process serves HTML, CSS,
+JavaScript and FastAPI. No separate frontend server, mode switch, Docker, Render
+or Node installation is required to use the app. Missing/invalid model files
+produce an honest unavailable state; there is no substitute prediction.
 
-## Planning documents
+To keep the private ZIP elsewhere, use `scripts/setup_local.py --bundle PATH`.
+To check an already prepared environment/model without installing anything, use
+`scripts/setup_local.py --check` with the same Python prefix shown above. Do not
+send the ZIP to Kaggle or GitHub as part of setup.
 
-The root `AGENTS.md` is the authoritative agent instruction file. The other eight root planning documents are authoritative for their respective areas. The `docs/` copies are the S0 planning snapshot. Apply future contract and status updates to the root documents.
+The normal frozen Logistic demonstration does not import optional XGBoost training
+code, so it needs no Homebrew/OpenMP setup step. macOS installs XGBoost 3.2.0's
+macOS package; Windows/Linux install its CPU package at the same version. Extra
+native-library prerequisites apply only when running the optional historical
+research tests; see [TESTING.md](TESTING.md). Frozen model bytes and core version
+checks remain strict. Actual tested OS coverage is recorded in status.md; no
+error-free guarantee is made for every PC.
 
-Provisional roles are integration, backend, ML and frontend. Integration owns closeout and any activation of the next slice.
+Use fictional inputs only. Start with **Load fictional demo applicant**, submit
+Assessment, then explore the three differentiators:
 
-## Archived S0 contract details
+1. **Decision Stability:** actual model sensitivity to a hypothetical amount,
+   income or existing-DTI assumption; USD and percentage-point differences.
+2. **Evidence Priority:** deterministic operational findings, reasons and next
+   evidence actions; not learned feature importance or value of information.
+3. **Responsible Alternatives:** real finance-only smaller-amount comparisons,
+   then a printable Decision Report with genuine current available sections.
 
-The notes below record the S0 checkpoint. S3 now owns normalization, metadata and assessment behavior; use the current root TRD and backend schemas for integration. They do not describe current implementation gaps.
+Six HTML files provide seven experiences; Evidence Priority and Alternatives
+share `explore.html`. Manual financial inputs remain in bounded volatile browser
+memory. Only the exact labelled fictional original has its existing expiring
+session fallback. Lost or stale analysis is shown honestly.
 
-- Request schemas preserve supplied DTI and debt. A pure helper calculates a derived value separately when the caller provides its inputs. HTTP normalization and derivation provenance belong to S3.
-- S0 checks the structure of category strings. Historical category lists and supported numeric ranges depend on the audited data and model manifest.
-- TRD sections 6.4–6.7 and 11 leave version placement and some response field types open. S0 uses the section 6 response shapes, a nullable numeric evidence sensitivity metric, text-list requirements and tradeoffs, and nullable model/support fields where evidence can be unavailable. Review these choices before wiring routes.
-- The APP_FLOW screen labels are screen identifiers. The landing screen is implemented in the later UI slice.
+## Postman and API
+
+Set a Postman environment variable `base_url` to `http://127.0.0.1:8000`.
+Import [the local collection](tests/postman/revive-local.postman_collection.json)
+and run its ten fictional cases in order; metadata/assessment capture the context
+used by later sensitivity, evidence and alternative requests.
+
+| Method | URL | Purpose |
+|---|---|---|
+| GET | `{{base_url}}/health` | Model/service status |
+| GET | `{{base_url}}/readyz` | Ready only after trusted startup succeeds |
+| GET | `{{base_url}}/api/v1/metadata` | Exact inputs, units, support and versions |
+| POST | `{{base_url}}/api/v1/assess` | Genuine risk, separate policy and affordability |
+| POST | `{{base_url}}/api/v1/evidence/priority` | Deterministic evidence review |
+| POST | `{{base_url}}/api/v1/alternatives` | Bounded finance-only comparisons |
+
+For the assessment POST, choose **Body → raw → JSON** and use the fictional
+[sample request](samples/applicant_a.json). Missing FICO must yield WITHHELD/null,
+not zero risk; negative or contradictory financial inputs give validation errors.
+See [the technical contract](TRD.md) for exact evidence/alternatives bodies.
+Development API documentation is optional local configuration, not a dependency
+for Postman. No Kaggle URL is used for inference.
+
+## Find files without an IDE
+
+Open [00_FOLDER_GUIDE.txt](00_FOLDER_GUIDE.txt) in the project folder. Every source
+folder has one guide with simple file descriptions and HOD quick paths. In Finder
+or File Explorer, right-click a `.py` or `.js` file and choose a text editor to
+read it; you do not need to run the file or install an IDE. Existing font-license
+text files remain with the fonts.
+
+## Where to read the code
+
+- [Code walkthrough](docs/CODE_WALKTHROUGH.md): feature-to-function map, data flow
+  and a three-minute HOD explanation.
+- [HOD demonstration](docs/hod-demonstration.md): exact fictional case, actual
+  stored scientific metrics and limitations.
+- [Frontend guide](frontend/README.md): navigation, privacy and financial semantics.
+- [Research workflow](ml/s9_research/README.md): isolated experimental comparison;
+  its estimators are never selectable in the application.
+- [Optional future hosting](docs/FUTURE_HOSTING.md): separate approval gates;
+  public deployment and Kaggle publication have not happened.
+
+The root `AGENTS.md`, `PRD.md`, `TRD.md`, `ML_RESEARCH.md`, `APP_FLOW.md`,
+`IMPLEMENTATION_PLAN.md`, `slice-spec.md`, `TESTING.md` and `status.md` are current
+authoritative documents. Older S0 snapshots and the full S8 hosting runbook live
+under `docs/archive/`; completed slice specifications remain in `docs/`.
+
+## Checks and scientific limits
+
+Use [TESTING.md](TESTING.md) for full Python/JavaScript, lint and dependency
+commands. Use the prepared `.venv-revive` Python for those checks; Node is needed
+for JavaScript tests, not for running the app. Actual executed results and
+unavailable OS/browser coverage belong in [status.md](status.md).
+
+The frozen S2 model, saved metrics and consumed 2014 holdout are preserved.
+The app uses USD/FICO, a fixed 36-month term and illustrative 12% nominal annual
+reducing-balance APR with fees excluded. The 40% combined-burden guideline and
+policy PASS/REVIEW are educational illustrations, never actual approval.

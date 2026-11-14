@@ -1,4 +1,8 @@
-import {MODEL_FEATURES, featureLabel} from './contract.js';
+/**
+ * Render validated Evidence Priority findings in the exact order returned by FastAPI.
+ * Safe text nodes, correction links and explicit affected outputs explain a rule-based review without inventing risk.
+ */
+import {MODEL_FEATURES, featureLabel} from './loan-contract.js';
 import {validateEvidenceResponse} from './evidence-api.js';
 import {formatAssessmentTime} from './results-view.js';
 
@@ -52,6 +56,7 @@ function inputLabel(field) {
   return field === 'debt-mode' ? 'existing obligations' : featureLabel(field).toLowerCase();
 }
 
+// Evidence presence, model-scoring readiness and affordability completeness answer different questions.
 function renderSummary(doc, response, {assessment, draft, checkedAt}) {
   const host = find(doc, 'evidence-summary'); if (!host) return;
   host.replaceChildren();
@@ -78,6 +83,7 @@ function renderSummary(doc, response, {assessment, draft, checkedAt}) {
   host.append(element(doc, 'p', 'Checked ' + formatAssessmentTime(checkedAt) + ' · rule-based decision impact', 'evidence-summary-copy'));
 }
 
+// Each finding explains its priority, affected outputs, source and a safe link to the relevant input.
 function renderItem(doc, item, index) {
   const li = element(doc, 'li');
   const card = element(doc, 'article', undefined, 'evidence-card');
@@ -105,6 +111,7 @@ function renderItem(doc, item, index) {
   next.append(link); card.append(next); li.append(card); return li;
 }
 
+// Keep the rule-based method and research limits discoverable beside the ranked findings.
 function renderContext(doc, response, {assessment, draft, checkedAt}) {
   const host = find(doc, 'evidence-context'); if (!host) return;
   host.replaceChildren(element(doc, 'p', '03 / WHY THIS ORDER', 'small-label'), element(doc, 'h2', 'Rule-based decision impact.'));
@@ -148,6 +155,7 @@ export function renderEvidence(doc, response, {assessment = null, draft = false,
     : 'Evidence checked. No current evidence gaps identified. This is not actual lender approval.';
 }
 
+// Losing or clearing the source must remove the old evidence details and announcement as well.
 export function clearEvidence(doc) {
   for (const id of ['evidence-summary', 'evidence-list', 'evidence-context']) find(doc, id)?.replaceChildren();
   const content = find(doc, 'evidence-content'); if (content) content.hidden = true;

@@ -1,11 +1,15 @@
+/**
+ * Explore page controller for Evidence Priority, sharing its workspace with Responsible Alternatives.
+ * It reads the current original or draft, calls the evidence API and rejects changed or expired input contexts.
+ */
 import {initAlternatives} from './alternatives.js';
 import {buildEvidenceRequest, evidenceSignature, evidenceSource, getEvidencePriority} from './evidence-api.js';
 import {renderEvidence, clearEvidence} from './evidence-view.js';
-import {featureLabel} from './contract.js';
+import {featureLabel} from './loan-contract.js';
 import {createWorkspace} from './workspace.js';
 import {WORKSPACE_TTL_MS} from './workspace-worker.js';
 import {initNavigation} from './navigation.js';
-import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui.js';
+import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui-components.js';
 
 // Original inputs stay unchanged; verified sections may enter bounded volatile report memory.
 const workspace = await createWorkspace();
@@ -44,6 +48,7 @@ function correctionError(message, errors = {}) {
   state('error'); byId('evidence-error').focus();
 }
 function expiryReached() { return fallbackDeadline !== null && Date.now() >= fallbackDeadline; }
+// Expire displayed findings when their original input lease ends, including fictional recovery.
 function scheduleLease(saved, generation) {
   clearTimeout(leaseTimer);
   if (!source || !Number.isFinite(saved.updatedAt)) return;
@@ -56,6 +61,7 @@ function scheduleLease(saved, generation) {
     }
   }, Math.max(1, deadline - Date.now()));
 }
+// Re-read the source after asynchronous work; a changed profile must not accept an old ranking.
 async function stillCurrent(generation) {
   if (!pageActive || generation !== epoch || !source) return false;
   if (expiryReached()) { empty('The fictional original expired. Assess again before reviewing evidence.'); return false; }
@@ -67,6 +73,7 @@ async function stillCurrent(generation) {
   }
   sourceState = saved; return true;
 }
+// Recover typed inputs, obtain current metadata and ask FastAPI to apply its documented evidence policy.
 async function displayEvidence() {
   const generation = ++epoch;
   await workspace.clearSection?.('evidence');
@@ -131,6 +138,7 @@ initNavigation({onReset: async () => {
 }});
 byId('retry-evidence').addEventListener('click', displayEvidence);
 byId('refresh-evidence').addEventListener('click', displayEvidence);
+// Release shared state and cancel pending work before full-page navigation.
 window.addEventListener('pagehide', () => {
   pageActive = false; epoch++; alternatives.close(); cancel(); clearEvidence(document); source = null; sourceState = null; workspace.close();
 }, {once: true});

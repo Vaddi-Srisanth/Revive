@@ -1,3 +1,5 @@
+"""API regression tests using fictional applicants, injected bundles and temporary files."""
+
 import json
 from pathlib import Path
 
@@ -80,7 +82,7 @@ def test_degraded():
 def test_bundle_rejects_tampering_before_deserialization(tmp_path, monkeypatch):
     import hashlib
 
-    from backend.app import inference
+    from backend.app import model_loading
     from backend.app.schemas import MODEL_FEATURES
 
     def write(name, value):
@@ -90,22 +92,22 @@ def test_bundle_rejects_tampering_before_deserialization(tmp_path, monkeypatch):
 
     audit = write("audit.json", {"output_sha256": {"development.csv": "development"}})
     manifest = {
-        "schema_version": 1, "features": list(MODEL_FEATURES), "units": inference.UNITS,
-        "label_map": inference.LABELS, "positive_class": 1, "term_months": 36,
+        "schema_version": 1, "features": list(MODEL_FEATURES), "units": model_loading.UNITS,
+        "label_map": model_loading.LABELS, "positive_class": 1, "term_months": 36,
         "protocol": "revive-s2-v1", "scope": "authorized-local", "frozen": True,
-        "model": "logistic", "calibration": "sigmoid", "environment": inference.environment(),
+        "model": "logistic", "calibration": "sigmoid", "environment": model_loading.environment(),
         "artifact": "revive_risk_pipeline.joblib", "artifact_sha256": "0" * 64,
         "input_sha256": {"development": "development"},
     }
-    monkeypatch.setattr(inference, "AUDIT_HASH", audit)
-    monkeypatch.setattr(inference, "MANIFEST_HASH", write("model_manifest.json", manifest))
+    monkeypatch.setattr(model_loading, "AUDIT_HASH", audit)
+    monkeypatch.setattr(model_loading, "MANIFEST_HASH", write("model_manifest.json", manifest))
     (tmp_path / manifest["artifact"]).write_bytes(b"invalid")
-    monkeypatch.setattr(inference.joblib, "load", lambda *_: pytest.fail("unverified load"))
+    monkeypatch.setattr(model_loading.joblib, "load", lambda *_: pytest.fail("unverified load"))
     with pytest.raises(ValueError, match="digest"):
-        inference.load_bundle(tmp_path, tmp_path / "audit.json")
+        model_loading.load_bundle(tmp_path, tmp_path / "audit.json")
     (tmp_path / "model_manifest.json").write_text("{}")
     with pytest.raises(ValueError, match="digest"):
-        inference.load_bundle(tmp_path, tmp_path / "audit.json")
+        model_loading.load_bundle(tmp_path, tmp_path / "audit.json")
 
 
 def test_startup_and_scoring_errors_are_sanitized(caplog):

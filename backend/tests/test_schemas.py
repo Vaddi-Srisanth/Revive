@@ -1,3 +1,5 @@
+"""Contract tests for typed requests, missing evidence and internally consistent responses."""
+
 import json
 from pathlib import Path
 

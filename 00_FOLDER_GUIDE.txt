@@ -1,0 +1,59 @@
+REVIVE FOLDER GUIDE — project root
+
+Start here: how to run REVIVE and find the part your HOD asks about.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+HOW TO READ FILES WITHOUT AN IDE
+Mac: right-click a source file, choose Open With, then a text editor.
+Windows: right-click a source file, choose Open with, then Notepad or another text editor.
+Read .py and .js files as text; do not double-click them just to inspect the code.
+On Mac, Command+Shift+Period shows hidden folders such as .github when needed.
+
+FAST HOD NAVIGATION
+- How do I run it? Open README.md, then scripts/setup_local.py and scripts/run_app.py.
+- Where does risk come from? backend/app/model_loading.py and api_routes.py.
+- Where is EMI calculated? backend/app/loan_affordability.py.
+- Where are the three differentiators? stability-model.js; evidence_priority.py; loan_alternatives.py.
+- Where is the complete explanation? docs/CODE_WALKTHROUGH.md.
+- Where are historical metrics? ML_RESEARCH.md and ml/model_card.md.
+- Where are experiments? ml/s9_research/; these never select the live model.
+
+PRIVATE LOCAL FOLDERS
+data/ holds locally approved data/approval records; artifacts/ holds private trained outputs.
+They are intentionally excluded from Git and this guide does not inspect their contents.
+A source-code pull alone cannot supply the private frozen model. Follow README setup instructions.
+Never upload private model/data/approval files with the source.
+
+OLD NAME TO CURRENT NAME
+finance.py -> loan_affordability.py; inference.py -> model_loading.py.
+validation.py -> input_validation.py; policies.py -> eligibility_policy.py.
+evidence.py -> evidence_priority.py; alternatives.py -> loan_alternatives.py.
+production.py -> web_app.py; api.js -> api-client.js.
+contract.js -> loan-contract.js; ui.js -> ui-components.js.
+
+IMMEDIATE CONTENTS
+- AGENTS.md — Current rules for code changes, protected science, privacy and approval boundaries.
+- APP_FLOW.md — How screens, navigation, loading, error and empty states should behave.
+- backend/ — The Python server and its automated checks.
+- docs/ — Current walkthrough, design, demonstration and saved slice specifications.
+- frontend/ — The six HTML pages. Evidence Priority and Alternatives share one page, so there are seven experiences.
+- IMPLEMENTATION_PLAN.md — Slice history, dependencies and the current academic cleanup scope.
+- ml/ — Original audit/training research code and frozen-model methodology. This is not live request handling.
+- ML_RESEARCH.md — Scientific methodology, frozen historical metrics and clearly separated experimental results.
+- PRD.md — What REVIVE does, who uses it and which claims are out of scope.
+- pyproject.toml — Python version and project/test/lint settings.
+- README.md — Install, run and orient yourself; read this before opening many source files.
+- requirements.txt — Installs the two existing pinned dependency lists together.
+- samples/ — Clearly fictional applicant input used for demonstration and startup readiness.
+- scripts/ — Human-friendly local startup, setup and readiness commands.
+- slice-spec.md — The current permitted work and its stop boundary.
+- status.md — What actually ran, measured results and remaining checks/owner decisions.
+- TESTING.md — What must be tested and how unavailable coverage must be reported.
+- tests/ — Browser-side and Postman regression checks.
+- TRD.md — Exact API inputs/outputs, units, architecture and financial conventions.
+- .github/ — Files used by GitHub to check source changes. They do not run the application.
+- .gitignore — Keeps private data, model files, credentials and generated local output out of Git.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

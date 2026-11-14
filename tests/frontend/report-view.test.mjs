@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TARGET_DEFINITION} from '../../frontend/assets/js/api.js';
-import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/contract.js';
+import {TARGET_DEFINITION} from '../../frontend/assets/js/api-client.js';
+import {FICTIONAL_APPLICANT} from '../../frontend/assets/js/loan-contract.js';
 import {compareAssessments} from '../../frontend/assets/js/stability-model.js';
 import {clearReport, renderReport} from '../../frontend/assets/js/report-view.js';
 

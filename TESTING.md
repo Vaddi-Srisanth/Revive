@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-QA-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Status:** test design, **not test results**.  
-**Current slice:** S8 local production readiness; actual commands, coverage and
+**Current slice:** owner-approved academic cleanup and preserved isolated research; actual commands, coverage and
 unavailable checks belong in status.md. Public deployment remains a separate gate.
 **Owners:** QA/integration coordinates; ML owner certifies scientific claims; backend/frontend owners supply automated coverage.  
 **Source of truth:** [TRD.md](TRD.md) API, [ML_RESEARCH.md](ML_RESEARCH.md) methodology, [APP_FLOW.md](APP_FLOW.md) UX; active [slice-spec.md](slice-spec.md).
@@ -210,8 +210,8 @@ to separately authorized S8 release work.
 | SEC-03 | Logging/errors | No full financial profiles logged; no debug stacktrace to client |
 | DEP-05 | S8 one-origin production server | All six exact pages/assets and existing APIs function; unknown/private/source/traversal/symlink paths denied; no repository-root static mount |
 | DEP-06 | Missing/invalid private runtime bundle | Readiness 503 or launcher fails closed; original loader and exact Python/version/hash gates preserved; no fallback score |
-| DEP-07 | Container image and runtime | Exact Python 3.13.3 pins, nonroot one-worker execution and private read-only bundle; private bytes absent from build context/layers; unavailable engine explicitly NOT RUN |
-| DEP-08 | Render text-secret adapter | Exactly three hash-verified files; bounded strict base64 decode only at runtime; no model deserialization during export/verification; no secret bytes in env/source/logs |
+| DEP-07 | Historical S8 container evidence | Preserve dated evidence in the archived S8 runbook; container machinery is not required by current local startup |
+| DEP-08 | Future private hosted provisioning | Separate review/approval required; retain SHA-before-deserialization and no model bytes in source/static/logs; do not assume arbitrary Joblib fits provider text-secret limits |
 | DEP-09 | Startup/resource/provider assessment | Separate measured local startup/RSS from published host capacity; report Linux-build, cold-start and paid-plan limits rather than assuming parity |
 | SEC-04 | Production headers/cache/limits | CSP permits real module worker/fonts/Fetch/print without broad allowances; API/page/worker no-store, safe asset caching, sanitized failures and bounded concurrency |
 | ETH-01 | UI/report | US historical funded-loan cohort; no actual lender approval |
@@ -221,23 +221,77 @@ to separately authorized S8 release work.
 
 ## 11. Test commands and environments
 
-Current local S4–S8 verification commands are below. Their presence is not a
+Current academic cleanup and preserved S4–S9 verification commands are below. Their presence is not a
 claim of execution; record actual results and environment in status.md.
-Use the unchanged pinned specifications with native Python 3.13.3, and the
+Use the reviewed pinned specifications with native Python 3.13.3, and the
 local same-origin setup in frontend/README.md.
 
+After `setup_local.py`, use the prepared environment rather than a copied one.
+Node is required for JavaScript tests, not for running the application.
+
+The normal frozen Logistic demonstration does not require XGBoost native-library
+setup. The complete suite also exercises optional historical XGBoost training:
+on macOS that test coverage needs OpenMP (`brew install libomp` when using
+Homebrew); on Windows it may need the matching official
+[Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+if absent. CI installs the macOS research-test prerequisite. These are research/
+full-suite prerequisites, not required steps for the ordinary demo setup/run.
+
+
+macOS/Linux:
+
 ```bash
-python -m pytest backend/tests ml tests/frontend -q
+.venv-revive/bin/python -m pytest backend/tests ml tests/frontend -q
 node --test tests/frontend/*.test.mjs
-python -m ruff check backend ml scripts tests/frontend
-python -m pip check
+.venv-revive/bin/python -m ruff check backend ml scripts tests/frontend
+.venv-revive/bin/python -m pip check
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv-revive\Scripts\python.exe -m pytest backend/tests ml tests/frontend -q
+node --test tests/frontend/*.test.mjs
+.\.venv-revive\Scripts\python.exe -m ruff check backend ml scripts tests/frontend
+.\.venv-revive\Scripts\python.exe -m pip check
 ```
 
 Use synthetic fixtures for the automated suite. Separately verify fictional
 browser/API/direct-model parity only with the trusted hash-verified frozen
-artifact. Do not reopen the 2014 holdout for S5–S7 functional checks.
+artifact. Do not reopen the consumed 2014 holdout for functional checks or S9 research.
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
+
+### Academic cleanup and preserved research verification
+
+| ID | Check | Expected |
+|---|---|---|
+| CLEAN-01 | One local startup | `python scripts/run_app.py` serves six pages/seven experiences and FastAPI on loopback port 8000 |
+| CLEAN-02 | Browser/Postman integration | Relative same-origin calls, genuine frozen inference, unchanged validation/WITHHELD/finance/error semantics |
+| CLEAN-03 | Static/privacy boundary | Explicit pages/assets only; model/data/source/private paths denied; no financial access logs or durable manual profiles |
+| CLEAN-04 | Clear source organization | Updated imports and feature/function walkthrough; no stale current launch/runtime configuration |
+| CLEAN-05 | Documentation/archive | Nine root authorities retained; historical snapshots preserved with working links; no obsolete active nested AGENTS |
+| CLEAN-06 | Integrity/regression | Exact dependency pins, frozen model/artifact hashes and consumed holdout preserved; full suites/lint/dependency/Git checks |
+| GUIDE-01 | Finder/File Explorer navigation | Exactly one plain UTF-8 00_FOLDER_GUIDE.txt per source folder; accurate immediate entries/key functions; no private/generated-folder traversal |
+| GUIDE-02 | Source comments | Purpose and financial/privacy constraints explained without changing calculations, API shapes or frozen-model behavior |
+| SETUP-01 | Native setup | Exact Python 3.13.3, pinned dependencies and clear macOS/Windows commands; actual OS coverage reported separately |
+| SETUP-02 | Private bundle import | Only independently hash-approved frozen serving bytes accepted before deserialization; no untrusted download, path escape or private-file commit |
+| SETUP-03 | Source-only pull | Honest unavailable guidance until the owner supplies the private bundle; no fallback model or fabricated score |
+| RES-01 | Research data boundary | Only approved development/validation inputs; no holdout read or evaluation-register mutation |
+| RES-02 | Preprocessing/calibration/stacking | Development-only base/meta fitting and fold preprocessing; disjoint 2013 calibration/selection; shuffled stratified OOF not labelled chronological |
+| RES-03 | Reproducibility and metrics | Fixed protocol/environment/input hashes; measured ROC-AUC/AP/Brier/calibration; reused-selection limitations |
+| RES-04 | Isolation | Experimental output ignored/private; frozen application estimator unchanged and no new cleanup training |
+
+Use clearly labelled synthetic fixtures for automated workflow tests. The prior
+real S9 comparison remains dated exploratory evidence, not a new cleanup
+experiment or independent final test. Record unavailable coverage as NOT RUN;
+never alter frozen pins to make optional work appear successful.
+
+Current cleanup acceptance separates API and live-browser evidence. Actual
+one-process HTTP/Postman and automated UI results belong in status.md. If browser
+navigation permission is declined or unavailable, direct HTTP page loads are not
+live visual, refresh/navigation or print-preview coverage; mark those NOT RUN.
+No screenshot claim may substitute for an unperformed browser check.
 
 ## 12. Performance goals and recorded local measurements
 
@@ -253,7 +307,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 S8 executed 30 fictional requests per endpoint at concurrency four in the local
 512MiB/0.5-CPU Linux amd64 container under emulation. Median/P95 and startup/memory
 observations are recorded in [status.md](status.md) and
-[docs/s8-deployment.md](docs/s8-deployment.md). All three measured local P95 goals
+[docs/s8-deployment.md](docs/FUTURE_HOSTING.md). All three measured local P95 goals
 passed. This does not establish a hosted SLA, sustained-load certification or
 public cold-start performance; those checks remain NOT RUN until deployment
 approval and actual on-host verification.
@@ -269,6 +323,8 @@ approval and actual on-host verification.
 - **S6:** explicitly labelled deterministic decision-impact policy, exact bounded ordering/dependency tests and genuine fictional API/UI findings with reasons, sources, affected outputs and correction actions; honest readiness/withheld/support/error/privacy states. No empirical sensitivity-acquisition or value-of-information claim.
 - **S7:** explicit minimum need, deterministic supported smaller 36-month finance-only comparisons with shared-helper parity, honest partial/no-valid states and tradeoffs; genuine current-source report sections or explicit availability limits, volatile privacy/context guards and verified browser print preview/action.
 - **S8 local readiness:** concrete production package/private provisioning, full regression/security/privacy checks, actual fictional production browser/API and HOD/print rehearsal, provider capacity/cost assessment and explicit unavailable build/host coverage. Public deployment and external URL checks require separate owner approval; do not claim them complete from local results.
+
+- **Academic cleanup / S9 research preservation:** one local entry point, clearer source organization, genuine fictional integration, complete regression, unchanged protected artifacts, preserved exploratory results and honest hosting limitations. Stop for owner review.
 
 ## 14. Recorded test-run template
 

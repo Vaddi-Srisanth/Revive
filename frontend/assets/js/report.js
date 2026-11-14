@@ -1,10 +1,14 @@
+/**
+ * Decision Report controller: load current verified sections and invoke the browser print dialog.
+ * It rechecks source identity and expiry before printing; no PDF service or report database receives applicant data.
+ */
 /** Read-only, local printable report. No applicant/report persistence or transmission. */
 import {createWorkspace} from './workspace.js';
 import {assessmentKey, buildReportSnapshot} from './report-state.js';
 import {WORKSPACE_TTL_MS} from './workspace-worker.js';
 import {renderReport, clearReport} from './report-view.js';
 import {initNavigation} from './navigation.js';
-import {byId, text, show, readReadiness, readableError, workspaceLabel, metadataStatus} from './ui.js';
+import {byId, text, show, readReadiness, readableError, workspaceLabel, metadataStatus} from './ui-components.js';
 
 const workspace = await createWorkspace();
 let active = true, epoch = 0, snapshot = null, timer = null;
@@ -13,6 +17,7 @@ function empty(message = 'No current original assessment is available. Start on 
   snapshot = null; clearTimeout(timer); clearReport(document); byId('print-report').disabled = true;
   state('empty'); workspaceLabel(false); text('report-announcement', message);
 }
+// The earliest original/section expiry invalidates the report, including while the page sits idle.
 function schedule(saved) {
   clearTimeout(timer);
   const sectionDeadlines = Object.values(snapshot?.sections ?? {}).filter(section => section.status === 'AVAILABLE')
@@ -21,6 +26,7 @@ function schedule(saved) {
     saved.assessment?.isDemo ? saved.assessment.createdAt + WORKSPACE_TTL_MS : Infinity, ...sectionDeadlines);
   timer = setTimeout(() => verify().catch(() => empty()), Math.max(1, deadline - Date.now()));
 }
+// Recheck source identity before printing or returning to a previously open report.
 async function verify() {
   const generation = epoch, key = assessmentKey(snapshot?.assessment), saved = await workspace.get();
   if (!active || !snapshot || generation !== epoch) return false;
@@ -30,6 +36,7 @@ async function verify() {
   }
   snapshot = latest; renderReport(document, snapshot); schedule(saved); return true;
 }
+// Recover the original and its valid optional sections; an outage must be labelled as previously verified data.
 async function load() {
   const generation = ++epoch; clearTimeout(timer); snapshot = null; clearReport(document); state('loading'); byId('print-report').disabled = true;
   try {
@@ -61,6 +68,7 @@ async function load() {
 initNavigation({onReset: async () => { epoch++; empty('Workspace cleared. No assessment is retained in this report.'); await workspace.clear(); }});
 byId('refresh-report').addEventListener('click', load);
 byId('retry-report').addEventListener('click', load);
+// Printing is an explicit browser action after verification; no external PDF service receives the profile.
 byId('print-report').addEventListener('click', async () => {
   try { if (await verify()) window.print(); }
   catch { empty('The original assessment could not be verified. Reassess before printing.'); }

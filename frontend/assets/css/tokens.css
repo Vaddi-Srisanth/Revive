@@ -1,3 +1,8 @@
+/*
+ * Shared design settings: local Instrument fonts, the approved five-color palette, spacing and sizing.
+ * Other styles reference these variables so the six pages keep one visual identity.
+ */
+/* Local font files avoid a third-party font request while fallbacks keep content readable during loading. */
 @font-face {
   font-family: "Instrument Sans";
   src: url("../fonts/InstrumentSans.ttf") format("truetype");
@@ -19,6 +24,7 @@
   font-weight: 400;
   font-display: swap;
 }
+/* Approved colors and shared dimensions are presentation tokens, not risk thresholds or financial rules. */
 :root {
   color-scheme: light;
   --champagne: #EACEAA;

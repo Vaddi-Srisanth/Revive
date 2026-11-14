@@ -1,6 +1,8 @@
+"""Pure USD finance tests: EMI, debt ratios, repayment totals and invalid numeric inputs."""
+
 import pytest
 
-from backend.app.finance import (
+from backend.app.loan_affordability import (
     combined_burden_pct,
     existing_monthly_debt_from_dti,
     model_dti_pct,

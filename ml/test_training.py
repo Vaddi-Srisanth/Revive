@@ -1,3 +1,5 @@
+"""Synthetic training and authorization tests; no frozen production model or real holdout is refitted."""
+
 import json
 from pathlib import Path
 
@@ -19,6 +21,45 @@ def fixture(path: Path, seed: int, size: int = 80) -> Path:
         ])
     pd.DataFrame(rows, columns=[*FEATURES, "target"]).to_csv(path, index=False)
     return path
+
+
+@pytest.mark.parametrize("system,cpu_present,expected", [
+    ("Darwin", True, "xgboost-cpu"),
+    ("Darwin", False, "xgboost"),
+    ("Linux", True, "xgboost-cpu"),
+    ("Windows", True, "xgboost-cpu"),
+])
+def test_environment_records_the_actual_installed_distribution(monkeypatch, system, cpu_present,
+                                                              expected):
+    from importlib.metadata import PackageNotFoundError
+
+    from ml import train_model
+
+    def installed_version(name):
+        if name == "xgboost-cpu" and not cpu_present:
+            raise PackageNotFoundError(name)
+        return "3.2.0" if name in {"xgboost", "xgboost-cpu"} else "synthetic-version"
+
+    monkeypatch.setattr(train_model.platform, "system", lambda: system)
+    monkeypatch.setattr(train_model, "version", installed_version)
+    actual = train_model.environment()
+    assert actual[expected] == "3.2.0"
+    assert ({"xgboost", "xgboost-cpu"} - {expected}).isdisjoint(actual)
+
+
+@pytest.mark.parametrize("system", ["Linux", "Windows"])
+def test_missing_cpu_distribution_outside_macos_is_not_silently_substituted(monkeypatch, system):
+    from importlib.metadata import PackageNotFoundError
+
+    from ml import train_model
+
+    def missing_distribution(_name):
+        raise PackageNotFoundError("synthetic-missing-package")
+
+    monkeypatch.setattr(train_model.platform, "system", lambda: system)
+    monkeypatch.setattr(train_model, "version", missing_distribution)
+    with pytest.raises(PackageNotFoundError):
+        train_model.environment()
 
 
 def test_partition_is_disjoint_and_reproducible():

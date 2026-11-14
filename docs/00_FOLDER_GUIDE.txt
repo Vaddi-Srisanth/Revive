@@ -1,0 +1,24 @@
+REVIVE FOLDER GUIDE — docs
+
+Current walkthrough, design, demonstration and saved slice specifications.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- archive/ — Older planning and hosting records. These are history, not current startup instructions.
+- CODE_WALKTHROUGH.md — Feature-to-file/function map, data-flow diagram and short HOD explanation.
+- FUTURE_HOSTING.md — Optional later hosting/private provisioning gates; not required to run locally.
+- hod-demonstration.md — The exact fictional walkthrough, dated actual outputs and saved scientific metrics.
+- s3.5-academic.md — Academic submission and separate Kaggle publication decisions.
+- s3.5-hosting.md — Historical local/hosting handoff; use the current root README for startup.
+- s4-design.md — The approved light visual identity, controls, navigation and privacy behavior.
+- slice-spec-s2.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s3.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s4.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s5.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s6.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s7.md — Archived completed slice specification; retained as dated history.
+- slice-spec-s8.md — Archived completed slice specification; retained as dated history.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

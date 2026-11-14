@@ -49,6 +49,7 @@ class AuditError(ValueError):
 
 
 def sha256(path: Path) -> str:
+    """Return a file fingerprint without parsing its rows or executing stored objects."""
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
@@ -120,6 +121,7 @@ def cli_output_path(output: Path) -> Path:
 
 
 def normalize_feature(field: str, raw: str, quality: Counter) -> tuple[str, float | None]:
+    """Normalize one source value and record missingness or invalid-value counts."""
     value = raw.strip()
     if value != raw:
         quality[f"{field}:whitespace"] += 1
@@ -298,11 +300,13 @@ def audit(archive: Path, member: str, *, sink: RowSink | None = None,
 
 
 def write_report(path: Path, report: dict) -> None:
+    """Write aggregate audit evidence as JSON, not row-level borrower records."""
     path.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",
                     encoding="utf-8")
 
 
 def main():
+    """Run the historical offline audit CLI only when explicitly authorized."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--member", required=True)

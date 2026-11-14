@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Overview: introduces the fictional educational workflow and displays actual model metadata.
+  overview.js loads live backend status; choosing the demo only prepares inputs, not a prediction.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,6 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
   <title>Overview · REVIVE</title>
+  <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="assets/js/overview.js"></script>
@@ -14,6 +19,7 @@
 <body data-page="overview">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="app-shell">
+    <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
     <aside class="workspace-rail" aria-label="Workspace sidebar">
       <div class="rail-top">
         <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark" aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
@@ -42,6 +48,7 @@
         <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Overview</strong></div>
         <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
       </header>
+      <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
       <main id="main-content" class="page-content" tabindex="-1">
         <noscript><div class="notice notice-error" role="alert">JavaScript is required to load metadata and run an actual assessment. Enable JavaScript to use this workspace.</div></noscript>
 
@@ -49,11 +56,13 @@
   <div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A MORE CONSIDERED REVIEW</p><h1 id="page-title">A clearer view of<br>every loan.</h1></div>
   <p class="heading-intro">Bring evidence, historical risk and affordability into one thoughtful review. Understand each answer—and the limits behind it.</p>
 </section>
+<!-- Start a blank form or load the exact labelled fictional sample; assessment happens on the next page. -->
 <section class="overview-start" aria-labelledby="start-title">
   <div class="start-copy"><p class="small-label">THE ASSESSMENT WORKSPACE</p><h2 id="start-title">Start with the facts.<br>See the full picture.</h2><p>Explore a fictional 36-month US loan application with the existing research model. Keep a historical risk estimate separate from illustrative product checks.</p><div class="button-row"><a class="button button-primary" href="assessment.html">Start an assessment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button id="load-demo" class="button button-secondary" type="button">Load fictional demo</button></div><p class="microcopy">Fictional educational inputs only. No names, documents or account details.</p></div>
   <div class="review-path" aria-label="The review process"><div class="path-heading"><span class="small-label">THREE VIEWS. ONE REVIEW.</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg></div><div class="path-item"><span class="path-number">01</span><div><h3>Establish the evidence</h3><p>Enter the facts you know. Leave unverified evidence unknown.</p></div></div><div class="path-item"><span class="path-number">02</span><div><h3>Read each result separately</h3><p>Historical model risk, policy checks and payment affordability.</p></div></div><div class="path-item"><span class="path-number">03</span><div><h3>Keep the context in view</h3><p>Review missing evidence, model support and research limitations.</p></div></div></div>
 </section>
 <section class="section-block" aria-labelledby="questions-title"><div class="section-heading"><h2 id="questions-title">Different questions. Clearer answers.</h2><span class="section-caption">WHAT YOUR ASSESSMENT COVERS</span></div><div class="question-grid"><article class="question-card"><div class="card-topline"><span class="small-label">01 / MODEL</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Historical repayment risk</h3><p>A genuine charge-off probability from the frozen model, when the evidence supports a score.</p><span class="card-footnote">An association, never a guarantee.</span></article><article class="question-card"><div class="card-topline"><span class="small-label">02 / POLICY</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Illustrative eligibility</h3><p>Transparent demonstration rules, assessed independently of the model’s risk estimate.</p><span class="card-footnote">A policy check is not lender approval.</span></article><article class="question-card"><div class="card-topline"><span class="small-label">03 / FINANCE</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg></div><h3>Payment affordability</h3><p>Monthly payment and combined debt burden, calculated by the backend with explicit assumptions.</p><span class="card-footnote">Reducing balance. Fees excluded.</span></article></div></section>
+<!-- These placeholders are filled only after actual backend metadata succeeds; limits remain discoverable here. -->
 <section class="section-block metadata-panel" aria-labelledby="model-context-title"><div class="section-heading"><div><p class="small-label">FROM THE LOCAL BACKEND</p><h2 id="model-context-title">Know the model you’re using.</h2></div><button id="retry-metadata" class="button button-small button-secondary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1.5L20 8M4 16l2.3 2.5A7 7 0 0 0 17.9 17"/></svg> Refresh status</button></div><p id="meta-cohort" class="context-copy">The model’s cohort and availability will appear when the backend responds.</p><dl class="metadata-grid"><div><dt>Model version</dt><dd id="meta-model" class="mono-value">Not yet available</dd></div><div><dt>Supported term</dt><dd id="meta-term">Not yet available</dd></div><div><dt>Currency</dt><dd id="meta-currency">Not yet available</dd></div><div><dt>Illustrative APR</dt><dd id="meta-apr">Not yet available</dd></div><div><dt>Burden review guideline</dt><dd id="meta-burden">Not yet available</dd></div></dl><details class="context-details"><summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg> Research scope &amp; limitations</summary><ul id="meta-limitations" class="text-list"><li>US historical funded, resolved loans. This model is not validated for present-day applicants, rejected applicants or Indian credit decisions.</li></ul></details></section>
 <div class="closing-note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><p><strong>Built for understanding.</strong> REVIVE supports fictional educational review. It does not offer loans, make lender decisions or promise future repayment outcomes.</p></div>
 

@@ -1,4 +1,8 @@
-import {MODEL_FEATURES, featureLabel} from './contract.js';
+/**
+ * Render a validated decision report using inert DOM text, semantic headings and financial tables.
+ * This file explains recorded outputs; it performs no fresh inference and does not certify a lending decision.
+ */
+import {MODEL_FEATURES, featureLabel} from './loan-contract.js';
 import {assessmentView, formatMoney} from './results-view.js';
 import {validateReportSnapshot} from './report-state.js';
 import {createAlternativesTable, signedComparisonMoney, signedComparisonPp} from './alternatives-view.js';
@@ -12,6 +16,7 @@ const effectLabels = {WITHHELD: 'withheld', UNAVAILABLE: 'unavailable', REVIEW: 
 const sourceLabels = {'evidence-completeness': 'Evidence completeness rule', 'model-support': 'Model support check', 'affordability-policy': 'Illustrative affordability policy'};
 const states = {MISSING: 'Not available', STALE: 'Stale · excluded', UNAVAILABLE: 'Unavailable'};
 const find = (doc, id) => doc.querySelector('#' + id);
+// All report text is inert DOM text, so applicant/API strings cannot become executable HTML.
 function element(doc, tag, value, className) {
   const node = doc.createElement(tag);
   if (value !== undefined) node.textContent = value;
@@ -44,6 +49,7 @@ function inputValue(field, value, response) {
   if (field === 'dti' || field === 'revol_util') return percent(value);
   return String(value).replaceAll('_', ' ');
 }
+// Missing or stale sections get an explanation and recovery link instead of fabricated content.
 function unavailable(doc, node, entry, href, action) {
   if (entry.status === 'AVAILABLE') return false;
   node.append(element(doc, 'span', states[entry.status] || 'Unavailable', 'report-state-label'),
@@ -64,6 +70,7 @@ function renderHeader(doc, host, snapshot) {
   if (snapshot.backend.status === 'UNAVAILABLE') header.append(element(doc, 'p', snapshot.backend.message || 'The local backend is unavailable. These are previously verified results from the recorded original assessment; no fresh prediction is claimed.', 'report-disclaimer'));
   host.append(header);
 }
+// Keep the original inputs, historical risk, illustrative eligibility and payment calculations visibly distinct.
 function renderOriginal(doc, host, snapshot) {
   const a = snapshot.assessment, response = a.response, view = assessmentView(response);
   const requested = section(doc, 'inputs', '01 / Original submitted details');
@@ -108,6 +115,7 @@ function renderEvidenceSection(doc, host, snapshot) {
   }
   host.append(node);
 }
+// Include a completed genuine sensitivity comparison only when its section passed source/expiry validation.
 function renderStabilitySection(doc, host, snapshot) {
   const node = section(doc, 'stability', '06 / Decision Stability observations'), entry = snapshot.sections.stability;
   if (!unavailable(doc, node, entry, 'stability.html', 'Open Decision Stability')) {
@@ -138,6 +146,7 @@ function renderStabilitySection(doc, host, snapshot) {
   }
   host.append(node);
 }
+// Candidate historical risk stays not computed; these are genuine finance-only comparisons.
 function renderAlternativesSection(doc, host, snapshot) {
   const node = section(doc, 'alternatives', '07 / Responsible financial comparisons'), entry = snapshot.sections.alternatives;
   if (!unavailable(doc, node, entry, 'explore.html#responsible-alternatives', 'Compare smaller loan amounts')) {
@@ -156,6 +165,7 @@ function renderAlternativesSection(doc, host, snapshot) {
 }
 
 /** A report is a validated snapshot of actual results, never a fresh prediction. */
+// Render a read-only snapshot and preserve historical limitations in the printable document.
 export function renderReport(doc, snapshot) {
   validateReportSnapshot(snapshot);
   const host = find(doc, 'report-document'); if (!host) return;

@@ -1,17 +1,23 @@
+/**
+ * Validate and assemble a report snapshot from the original assessment and optional computed sections.
+ * Section identity, timestamps and expiry prevent missing or stale results being presented as current evidence.
+ */
 /** Bounded, volatile report sections bound to an unchanged genuine assessment. */
-import {validateAssessmentResponse} from './api.js';
+import {validateAssessmentResponse} from './api-client.js';
 import {validateEvidenceResponse} from './evidence-api.js';
 import {validateAlternativesResponse} from './alternatives-api.js';
 import {compareAssessments} from './stability-model.js';
-import {MODEL_FEATURES} from './contract.js';
+import {MODEL_FEATURES} from './loan-contract.js';
 
 export const SECTION_KINDS = Object.freeze(['evidence', 'stability', 'alternatives']);
 const TTL = 15 * 60 * 1000;
 const finite = value => typeof value === 'number' && Number.isFinite(value);
+// Bind optional sections to the entire original record, including response identity and calculation time.
 export function assessmentKey(assessment) {
   if (!assessment?.request || !assessment?.response) return null;
   return JSON.stringify([assessment.request, assessment.response, assessment.createdAt, Boolean(assessment.isDemo)]);
 }
+// A section must satisfy its own contract and remain within the bounded volatile report size.
 export function validateSection(kind, data, assessment) {
   if (!SECTION_KINDS.includes(kind) || !assessmentKey(assessment) || new TextEncoder().encode(JSON.stringify(data)).length > 64 * 1024) throw new Error('Invalid report section.');
   validateAssessmentResponse(assessment.response);
@@ -31,6 +37,7 @@ export function validateSection(kind, data, assessment) {
   }
   return data;
 }
+// Assemble only current recorded results; missing, stale and unverifiable sections retain honest statuses.
 export function buildReportSnapshot(state, {now = Date.now(), backend = {status: 'UNAVAILABLE', message: 'Backend status has not been verified.'}} = {}) {
   const assessment = state?.assessment;
   if (!assessment || state.pending || !finite(assessment.createdAt) || assessment.createdAt > now
@@ -55,6 +62,7 @@ export function buildReportSnapshot(state, {now = Date.now(), backend = {status:
   }
   return {assessment: structuredClone(assessment), generatedAt: now, backend, sections};
 }
+// Validate the full report again at the rendering boundary, even when it came from worker memory.
 export function validateReportSnapshot(value) {
   if (!value || !finite(value.generatedAt) || !['CURRENT', 'UNAVAILABLE'].includes(value.backend?.status)
       || typeof value.backend.message !== 'string') throw new Error('Invalid report context.');

@@ -1,6 +1,10 @@
+/**
+ * Evidence Priority request/response boundary. It checks the server contract and binds findings to the correct inputs.
+ * Priority rules run on FastAPI; the browser does not learn rankings or guess missing evidence.
+ */
 /** S6 transport and contract checks. Priority and financial rules stay on FastAPI. */
-import {ApiError, fetchJSON, validateAssessmentResponse} from './api.js';
-import {MODEL_FEATURES, serializeApplication} from './contract.js';
+import {ApiError, fetchJSON, validateAssessmentResponse} from './api-client.js';
+import {MODEL_FEATURES, serializeApplication} from './loan-contract.js';
 
 const fields = new Set([...MODEL_FEATURES, 'existing_monthly_debt_usd']);
 const correctionFields = new Set([...fields, 'debt-mode']);
@@ -15,6 +19,7 @@ const strings = value => Array.isArray(value) && value.length <= 32 && value.eve
 const unique = values => new Set(values).size === values.length;
 const malformed = () => new ApiError('The backend returned an unsupported evidence response. Refresh evidence or check the local server.', {code: 'MALFORMED_EVIDENCE'});
 
+// Check method, ordering, missing fields and affected outputs before accepting the server policy result.
 export function validateEvidenceResponse(value, {expectedRequestId, expectedAssessmentId, expectedModelVersion, expectedPolicyVersion} = {}) {
   if (!object(value) || value.schema_version !== '1.0.0' || value.method !== 'decision-impact-policy-v1'
       || value.evidence_policy_version !== 'evidence-impact-v1' || value.prediction_not_run !== true
@@ -86,6 +91,7 @@ export function evidenceSource(state) {
     signature: evidenceSignature(state)};
 }
 
+// Bind the request to the original assessment and expected model/policy versions.
 export function buildEvidenceRequest(source, metadata, requestId) {
   if (!source || Object.keys(source.errors).length) throw new ApiError('Correct the original inputs before requesting evidence priority.', {code: 'INVALID_DRAFT', fieldErrors: source?.errors});
   if (typeof requestId !== 'string' || !/^[a-zA-Z0-9-]{8,128}$/.test(requestId)) {
@@ -102,6 +108,7 @@ export function buildEvidenceRequest(source, metadata, requestId) {
     expected_model_version: metadata.model_version, expected_policy_version: metadata.policy_version, request_id: requestId};
 }
 
+// Reuse the shared JSON transport; this endpoint returns evidence findings, not a new risk estimate.
 export async function getEvidencePriority(request, options = {}) {
   let response;
   try { response = await fetchJSON('/api/v1/evidence/priority', {...options, method: 'POST', body: request}); }

@@ -1,7 +1,11 @@
+/**
+ * Assessment Results controller: open the current verified response from the volatile workspace.
+ * A backend outage may display a clearly labelled earlier response, but never creates a fallback prediction.
+ */
 import {createWorkspace} from './workspace.js';
 import {initNavigation} from './navigation.js';
 import {renderAssessment, renderResultsState, formatAssessmentTime} from './results-view.js';
-import {byId, text, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui.js';
+import {byId, text, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui-components.js';
 
 const workspace = await createWorkspace();
 let displayEpoch = 0, disposed = false;
@@ -11,6 +15,7 @@ const state = (name, options) => renderResultsState(document, name, options);
 initNavigation({onReset: async () => {
   displayEpoch++; workspaceLabel(false); state('empty', {focus: true}); await workspace.clear();
 }});
+// First recover the recorded assessment, then check model context before choosing content or a recovery state.
 async function display() {
   const epoch = ++displayEpoch;
   const active = () => !disposed && epoch === displayEpoch;
@@ -23,6 +28,7 @@ async function display() {
       readReadiness(workspace).catch((error) => { if (active() && error.code !== 'STALE_READINESS') metadataStatus(readableError(error), 'unavailable'); });
       return;
     }
+    // A recorded response can remain readable during an outage only with an explicit earlier-result notice.
     let offline = null;
     try { await readReadiness(workspace); }
     catch (error) {

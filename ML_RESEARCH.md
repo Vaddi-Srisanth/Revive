@@ -277,3 +277,83 @@ illustrative affordability policy are deployment assumptions. See
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
 Publish only the approved frozen sigmoid-calibrated Logistic Regression release after separate approval. Its Kaggle Models URL and version are publication evidence. Random Forest, stacking and PCA are optional exploratory research outside the submission critical path. The existing evaluation and model remain frozen.
+
+
+## S9 isolated experimental research boundary — November 14, 2026
+
+The owner now authorizes separate experimental comparisons of a Logistic
+Regression baseline, Random Forest, justified/feasible stacking and optional
+controlled PCA. Earlier deferrals describe the submission critical path, not a
+production model change. The frozen S2 protocol, manifest, original measured
+results above and consumed 2014 final holdout remain unchanged.
+
+Use only approved, hash-verified 2011–2012 development and 2013 validation data,
+with the exact eleven features/target and documented source-use authorization.
+Lock experiment parameters/seeds before results. Fit imputers, encoders, scaling,
+PCA and estimators only on their permitted training partitions. All base/meta
+fitting remains in 2011–2012; the existing seed-42 stratified halves of 2013
+provide disjoint sigmoid calibration and selection evaluation. These halves
+are not claimed to be chronological within 2013. Stacking uses genuine
+out-of-fold predictions from three shuffled stratified development-only folds,
+with preprocessing refit inside each fold; it does not fit the meta-model on
+self-fitted base probabilities. This preserves the development-versus-validation
+year boundary, not chronological OOF within development, whose feature-only
+split files do not retain dates. Repeated use of the
+already studied 2013 cohort makes these exploratory validation comparisons,
+not a new independent final-test claim or proof of population improvement.
+
+Record ROC-AUC, average precision, Brier and calibration with sample counts,
+parameters, seeds, input hashes, runtime versions and limitations. PCA is an
+explicit optional experiment rather than an assumed improvement; do not conflate
+it with feature importance. Report unavailable data or infeasible experiments
+honestly. Details and actual run artifacts belong to the isolated
+[research workflow](ml/s9_research/README.md) and status.md.
+
+Experimental estimators/artifacts remain private, separate from serving bundles
+and disconnected from the live frontend/API. S9 never retrains, replaces or makes
+selectable the frozen production Logistic Regression model. No experiment may
+read/reopen the 2014 holdout, change audit/approval/evaluation records, modify
+saved S2 metrics or publish model bytes. Kaggle publication remains a separately
+approved provenance deliverable; it is not an inference service.
+
+
+### S9 measured exploratory validation comparison — 2026-11-14
+
+The isolated fixed-protocol run used 57,571 development rows from 2011–2012
+and the existing 2013 partition of 100,422 rows. Its disjoint seed-42 calibration
+and selection halves each contain 50,211 rows. Base/meta estimators and all
+preprocessing/PCA fit only on development; sigmoid calibration used only the
+calibration half. The selection half was already studied in S2, so these results
+are exploratory reused-validation comparisons. The consumed 2014 holdout was
+not opened. The one-thread Python 3.13.3 run completed in about 12.1 seconds.
+
+| Experimental candidate, sigmoid calibrated | ROC-AUC | Average precision | Brier | ECE10 |
+|---|---:|---:|---:|---:|
+| Fresh Logistic S2 recipe | 0.646458789 | 0.196548694 | 0.104909741 | 0.002094400 |
+| Random Forest | 0.644638906 | 0.191799423 | 0.105144026 | 0.006306945 |
+| Logistic + Forest stacking | 0.648863027 | 0.197448866 | 0.104933936 | 0.006245151 |
+| Matched scaled-numeric Logistic control | 0.646420319 | 0.196602828 | 0.104910799 | 0.002028044 |
+| Matched numeric PCA6 Logistic | 0.629334656 | 0.185516401 | 0.105576153 | 0.000612417 |
+
+ECE10 is an equal-width ten-bin absolute calibration diagnostic on the probability
+scale, with bin counts/rates retained in the private aggregate record. It is
+sensitive to binning and does not alone establish better calibration. Both raw
+and calibrated metrics, log loss, fixed hyperparameters/seeds, package versions,
+input hashes and workflow digest are recorded in ignored
+`artifacts/s9-research/2026-11-14-fixed-v1/comparison.json` and its companion
+protocol/partition records. No row-level predictions or model binaries are saved.
+
+These are actual exploratory reused-validation measurements, not independent
+final-test evidence. Stacking improved ROC-AUC/AP in this run but had worse Brier
+and ECE10 than the fresh Logistic baseline. Random Forest was worse on all four
+reported measures. Numeric PCA6 had worse discrimination and Brier than its
+matched control despite a smaller binned ECE10; ECE alone is not evidence of an
+overall improvement. No candidate establishes an overall production improvement,
+and none is promoted or made selectable. No uncertainty interval or significance
+test was computed; small differences must not be described as significant.
+
+The archived frozen S2 selection reference remains separate: ROC-AUC
+0.646596615, AP 0.196684996, Brier 0.104903533. The fresh experimental recipe
+refit is not exact reproduction parity with that archived result; the reason for
+the small difference has not been established. It does not modify or invalidate
+the verified frozen serving artifact, and no 2014 evaluation was repeated.

@@ -1,7 +1,7 @@
 # REVIVE — Product Requirements Document (PRD)
 
 **Document ID:** REVIVE-PRD-001  
-**Status:** S0–S7 completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are active on `feature/s8-deployment`. Public deployment, model publication and S8 commit/push/merge remain separate owner gates. See status.md for actual checks; scientific limitations remain explicit.
+**Status:** S0–S8 accepted through local commit `68979427f12d96189f8e894b8e326def08057633`. Owner-approved academic cleanup is active on `codex/academic-cleanup`: simple local startup, clearer source organization and preserved isolated research. No commit, push, publication or deployment is authorized. See status.md for actual checks; scientific limitations remain explicit.
 **Version:** 1.0 | **Date:** 2026-11-11  
 **Product name:** REVIVE — Explainable Loan Eligibility & Repayment Risk Intelligence  
 **Ownership:** Four-person hackathon team; designate a product/integration owner before code starts.  
@@ -110,6 +110,21 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 **Explicitly out of scope:** chatbot/RAG assistant; psychometric credit profiling; GRU/Transformer as product requirement; causal effect guarantees; stochastic multi-agent borrower twin; climate scoring; Indian CIBIL/INR inference from US-trained FICO/USD data; real bank integration; handling live sensitive documents; automatic final credit decisions; identity verification; application fee collection; interest-rate prediction; retraining in production; unreviewed multi-model voting; loan terms outside validated ML support.
 
 **Allowed as future independent research:** UCI credit-card sequential benchmark, controlled causal simulations, advanced fairness study, proper reject inference, document consistency check, 60-month model. These must **never block** P0 or P1 features.
+
+### Academic cleanup and research boundary — November 14, 2026
+
+Use one local entry point, `python scripts/run_app.py`, to serve the same six
+HTML pages/seven experiences and FastAPI on `http://127.0.0.1:8000`. No runtime
+mode file, cloud configuration or model selector is required. Existing API,
+finance, privacy and frozen-model behavior remain unchanged; clearer file names
+and a code walkthrough support academic explanation.
+
+The separately authorized Logistic Regression/Random Forest/stacking/optional
+PCA experiments remain offline research only, using approved development and
+validation partitions. No experimental estimator is selectable in the app or
+supplies new applicant predictions. The production S2 model, eleven-feature
+contract, saved metrics and consumed 2014 holdout remain protected. Actual
+exploratory results and their limitations remain in ML_RESEARCH and status.
 
 ## 8. Product success / failure measures
 

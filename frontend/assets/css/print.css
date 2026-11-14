@@ -1,5 +1,10 @@
+/*
+ * Print-only layout for the Decision Report after the user chooses Print / Save as PDF.
+ * Keep the verified financial/evidence content and limitations while removing screen navigation and actions.
+ */
 /* Browser printing only. No report content is sent to a PDF service. */
 @page { size: auto; margin: 14mm 12mm; }
+/* Printing uses the already-verified DOM snapshot; no new API call or external PDF service is involved. */
 @media print {
   html, body { min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #150C0C !important; font-size: 10pt; line-height: 1.5; }
   .workspace-rail, .masthead, .page-footer, .screen-only, .skip-link, noscript, #report-loading, #report-empty, #report-error, #report-announcement, .report-section-link { display: none !important; }
@@ -25,6 +30,7 @@
   .report-metrics dd { margin-top: 1mm; color: #34150F; font-size: 18pt; }
   .report-section-note { padding: 3mm; margin-top: 3mm; border-color: #85431E; background: #fff; color: #150C0C; font-size: 9pt; }
   .report-state-label { padding: 1mm 2mm; background: #fff; border-color: #85431E; color: #34150F; font-size: 8pt; }
+  /* Repeat table headers and retain row/column semantics so amounts and percentage-point deltas remain interpretable. */
   .report-table { display: table; width: 100%; table-layout: fixed; margin-top: 4mm; font-size: 8pt; }
   .report-table caption { padding-bottom: 3mm; color: #150C0C; font-size: 8pt; }
   .report-table thead { display: table-header-group !important; }
@@ -36,6 +42,7 @@
   .report-table td::before { display: none !important; content: none !important; }
   .report-evidence-list { margin-top: 3mm; padding-left: 5mm; }
   .report-evidence-list > li { break-inside: avoid; page-break-inside: avoid; padding-bottom: 3mm; margin-top: 3mm; border-color: #b5a897; }
+  /* Educational and historical limitations remain on paper, rather than disappearing with screen-only controls. */
   .report-footer-note { padding-top: 4mm; margin-top: 5mm; color: #34150F; border-color: #85431E; font-size: 9pt; break-inside: avoid; page-break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
   p, li, dd { orphans: 3; widows: 3; overflow-wrap: anywhere; }

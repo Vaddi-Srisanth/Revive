@@ -1,0 +1,235 @@
+> Historical S0 planning snapshot, retained for provenance. It is not current agent/application guidance. Follow [root AGENTS](../../../AGENTS.md), [current status](../../../status.md) and [active slice](../../../slice-spec.md).
+
+# REVIVE — Engineering, Scientific and Release Testing Protocol
+
+**Document ID:** REVIVE-QA-001 | **Version:** 1.0 | **Date:** 2026-11-11  
+**Status:** test design, **not test results**.  
+**Owners:** QA/integration coordinates; ML owner certifies scientific claims; backend/frontend owners supply automated coverage.  
+**Source of truth:** [TRD.md](TRD.md) API, [ML_RESEARCH.md](ML_RESEARCH.md) methodology, [APP_FLOW.md](APP_FLOW.md) UX; active [slice-spec.md](slice-spec.md).
+
+## 1. Test philosophy
+
+“App runs” is not equivalent to “credit-risk predictions are valid.” A release requires evidence at **four independent layers**: (1) dataset/cohort and leakage research; (2) saved model reliability and calibration; (3) API / finance / user-interface functional correctness; and (4) public deployment usability/security. No fake scores, invented evaluation results, silent replacement of an unavailable model, or test-set tuning.
+
+**Test types:** unit, property/boundary, API contract, model serialization parity, scientific evaluation, component, integrated E2E, deployment smoke, ethics/claim checks, basic performance and data-handling review. Use **fictional applicant data** for automated API/E2E tests; use historical funded rows only in authorised offline research with usage terms respected.
+
+**Evidence states:** `PASS` (executed with verifiable result), `FAIL` (executed and failed), `BLOCKED` (dependency absent), `NOT_RUN` (not executed), `NOT_APPLICABLE` (why). A passing mock test is not proof that deployed inference works.
+
+## 2. Traceability matrix
+
+| Requirement | Test IDs | Applies to slice |
+|---|---|---|
+| P-01 inputs and semantics | VAL-01…VAL-08, UI-01 | S0–S4 |
+| P-02 invalid request handling | API-04…API-09 | S0/S3 |
+| P-03 real model result | SCI-05, API-01, SER-02 | S2/S3 |
+| P-04 policy/risk separation | FIN-07, API-03, UI-02 | S3/S4 |
+| P-05 disclosure and uncertainty | ETH-01…ETH-04 | S4/S8 |
+| P-06 public URL | DEP-01…DEP-04 | S4/S8 |
+| P-07 evidence coverage | CI-01, complete gate | All |
+| P-08 stability | STAB-01…STAB-09 | S5 |
+| P-09 evidence priority | EVID-01…EVID-08 | S6 |
+| P-10 alternatives | ALT-01…ALT-10 | S7 |
+| P-11 explainability | EXPL-01…EXPL-03 if added | P1/P2 |
+| P-12 report | REP-01…REP-06 | S7 |
+| P-13 model report | SCI-01…SCI-12 | S1/S2 |
+| P-14 rejected selection note | SCI-11, ETH-03 | P2 |
+
+## 3. Scientific and dataset gates — never waive for a real-model demo
+
+| ID | Test | Required proof |
+|---|---|---|
+| SCI-01 | Raw source identity and licence | Dataset URL/version, archive SHA-256, usage decision, file schema |
+| SCI-02 | Exact cohort | `term=36`, origination year 2011–2014 and statuses Fully Paid/Charged Off => expected 320,563 **before extra cleaning**, or documented reconciled difference |
+| SCI-03 | Label class counts | Fully Paid=278,468; Charged Off=42,095 in audited precleaned cohort; class map `0/1` saved |
+| SCI-04 | Leakage whitelist | Feature list exactly 11; no `loan_status`, `int_rate`, `grade`, payment/recovery fields; split-only `issue_d` not entered as predictor |
+| SCI-05 | Temporal isolation | 2011–12 train/development, 2013 validation/calibration, 2014 untouched test, with transforms fitted only to allowed data |
+| SCI-06 | Missingness | Employment missing → Unknown; utilisation missing → train-fold median plus indicator; required blank FICO does not become a fake valid score |
+| SCI-07 | Outliers and categories | Evidence of selected-cohort quantile/vocab/sentinel/duplicate checks, reasoned decisions about exclusion/capping and model support |
+| SCI-08 | Model comparison | Constant/prevalence, logistic and XGBoost (unless explicitly blocked); comparable split, target, features and metrics |
+| SCI-09 | True evaluation | ROC-AUC, AP, Brier, log loss, reliability plot, class counts, threshold confusion matrix; confidence intervals if calculated; no invented “95% accuracy” |
+| SCI-10 | Calibration integrity | Calibrator fit without using 2014; no misuse of 2013 calibrator-fit metrics as unbiased test; final test once after freeze |
+| SCI-11 | Generalisation limitations | Funded/resolved only; rejected outcomes unknown; US USD and 2011–2014; model maturity/censoring caveat; no India claim |
+| SCI-12 | Reproducibility | Environment/dependency versions, random seeds, manifest feature order/class mapping, model SHA, saved results rerunnable on approved data |
+
+**Scientific stop condition:** if exact source/year counts change, post-decision predictor found, or calibration invalid, block scientific release. Do not “repair” by deleting the discrepancy from documentation.
+
+## 4. Finance and feature-validation tests
+
+| ID | Input / operation | Expected result |
+|---|---|---|
+| FIN-01 | P=$15,000, nominal APR=12%, 36 months | EMI approximately **$498.214647**, round to $498.21 for display only |
+| FIN-02 | P=$15,000, r=0, 36 months | EMI = $416.666…, total interest = 0 |
+| FIN-03 | P=$15,000, annual income=$60,000, existing debt=$1,000/mo | `dti=20` percentage points, not 0.20 |
+| FIN-04 | FIN-01 + FIN-03 | combined burden ≈ 29.9643%; proposed EMI excluded from model DTI |
+| FIN-05 | Income shock -10%, fixed existing debt | annual=$54k, monthly=$4,500, DTI≈22.2222%; same 36-month EMI |
+| FIN-06 | Same rate/term, amount increased | EMI increases; total interest nonnegative, total payment = EMI × n |
+| FIN-07 | Combined burden >40% | Policy REVIEW as demonstration guideline; no forced real loan rejection |
+| FIN-08 | P=0 or negative, term=0, APR<0, NaN/Inf | Explicit errors; never zeroed silently |
+| FIN-09 | DTI=20, annual=$60k, existing debt=$800 | Cross-field inconsistency >0.5 percentage point gives 422; no automatic overwrite |
+| FIN-10 | DTI absent and existing debt present | Server derives equivalent percentage-point DTI; records derivation source |
+
+| ID | Validator | Expected result |
+|---|---|---|
+| VAL-01 | `term_months=60` for primary model | 422 or policy-defined unsupported response; **no 36-month risk** |
+| VAL-02 | Missing `fico_range_low` | Draft accepted; risk WITHHELD, not 0% or assumed 680 |
+| VAL-03 | Missing `emp_length` | Explicit Unknown handling with caveat; not “0 years” |
+| VAL-04 | Missing `revol_util` | Train-only median/flag path with caveat; no frontend default |
+| VAL-05 | `delinq_2yrs=0` | Valid zero, not treated as missing |
+| VAL-06 | `annual_inc=-1` or malformed numeric string | 422 typed/semantic validation |
+| VAL-07 | FICO outside 300–850 | Reject as invalid; no clipping to limit |
+| VAL-08 | DTI percentage points vs fraction | UI/API explicitly represent `20` as 20%; no accidental ×100 conversion |
+
+Exact product amount bounds are **pending development-cohort support audit**. Tests derive them from the manifest, not guesses.
+
+## 5. API and integration tests
+
+| ID | Request / setup | Expected |
+|---|---|---|
+| API-01 | Complete fictional applicant + real loaded model, POST `/api/v1/assess` | 200, `risk.AVAILABLE`, actual finite score in [0,1], correct class/model version |
+| API-02 | Missing FICO | 200, `risk.WITHHELD`, probability null, evidence request |
+| API-03 | Any real risk output | Eligibility checks independent of classifier `Approve` threshold |
+| API-04 | Negative income | 422 with actionable field error |
+| API-05 | DTI/debt mismatch | 422; deterministic cross-field message |
+| API-06 | Unknown/novel category and valid missing employment | Documented safe handling; no silent mapping to a known class |
+| API-07 | Model missing or manifest SHA mismatch | Health signals unavailable; score endpoints 503 |
+| API-08 | Excess scenarios or malformed JSON | 422, or 413 if oversized; never crash |
+| API-09 | `GET /api/v1/metadata` | Exact feature order, 36-month term, USD, 12% APR, 40% guideline, versions, support ranges |
+| API-10 | Concurrent valid requests | No shared mutable applicant state or request mixing |
+| API-11 | Postman local smoke | Health, metadata, valid and invalid assess hit real Uvicorn process |
+| API-12 | Response contract snapshot | Names and enums match `TRD.md`, frontend, OpenAPI |
+
+Until model training, API-01 is **BLOCKED** rather than satisfied by mock predictions. Unit mocks are allowed but must be labelled and tested separately from actual E2E.
+
+## 6. Stability Lab tests
+
+| ID | Scenario | Expected |
+|---|---|---|
+| STAB-01 | Zero change to valid baseline | Same p and policy (deterministic tolerance), no flip |
+| STAB-02 | Income -10%, existing debt fixed | DTI and income recomputed as FIN-05; bureau unchanged |
+| STAB-03 | Amount reduced within support | Real model re-scoring and EMI; no assumption risk decreases |
+| STAB-04 | Model p changes | `delta_pp = 100*(scenario_p-baseline_p)`; correct sign and units |
+| STAB-05 | Policy crosses burden guideline | `policy_flip` reflects actual changed status |
+| STAB-06 | Scenario out of support | Warning/refusal, no unsupported normal score |
+| STAB-07 | More than 12 scenarios | 422 |
+| STAB-08 | Missing critical baseline evidence | WITHHELD/no invented scenario probability |
+| STAB-09 | Held-out scenario evaluation | Report flip rate and risk changes with denominator and assumptions |
+
+## 7. Evidence Priority: algorithm and benchmark
+
+| ID | Test | Expected |
+|---|---|---|
+| EVID-01 | No missing evidence | `SUFFICIENT`, no invented ranking |
+| EVID-02 | Missing FICO + employment | Only actually missing fields returned |
+| EVID-03 | Missing required field | Assessment risk WITHHELD unless scientifically approved missing-input pathway |
+| EVID-04 | No fitted reference distribution | `UNAVAILABLE` or explicitly named rules fallback; **not** `sensitivity-ranked-v1` |
+| EVID-05 | Same request/model/seed | Stable result and bounded compute |
+| EVID-06 | Candidate generation | Plausible conditional training support; assumptions disclosed |
+| EVID-07 | Masked-held-out benchmark | Compare random, common-missing, global importance and priority strategy on coverage/error and fields acquired |
+| EVID-08 | Fictional field “verified” in UI | Reassessment uses entered value; no claim external document was authenticated |
+
+**Strong novelty gate:** a list of missing required fields is **not** proof of value-of-information superiority. If the ranked algorithm or masked-data benchmark cannot be completed, ship an honest required-evidence checklist, not “intelligent evidence optimisation.”
+
+## 8. Loan alternatives and report tests
+
+| ID | Test | Expected |
+|---|---|---|
+| ALT-01 | Requested $15k, minimum need $9k | Candidates 36-month, $9k..$15k, positive, within support |
+| ALT-02 | Candidate unsupported by product/model | Skip or warn, no silent extrapolation |
+| ALT-03 | Combined burden above 40% | REVIEW, not “bank denied” |
+| ALT-04 | No feasible candidate | `no_feasible_option=true` and explanation; no $0 trick |
+| ALT-05 | Same APR/term, larger principal | Monotonically higher EMI, nonnegative interest |
+| ALT-06 | Real ML score increases as amount decreases | Display actual result, never override with monotone rule |
+| ALT-07 | 24/60-month EMI-only case | Model risk null and conspicuous label |
+| ALT-08 | Excess candidates / invalid minimum | 422 |
+| ALT-09 | Missing FICO | Affordability calculation may continue, risk withheld |
+| ALT-10 | Tie in ranking | Deterministic order and explicit objectives |
+| REP-01 | Export latest response | Same real API fields and versions |
+| REP-02 | Inputs edited after assessment | Report invalidated or marked stale |
+| REP-03 | Missing evidence | Report says risk withheld, lists follow-up |
+| REP-04 | Scenario result | Correct percentage-point calculation, noncausal caveat |
+| REP-05 | Export | Historical US/USD/36m and illustrative APR disclosed |
+| REP-06 | Export | Anonymous synthetic case only; no real identity |
+
+## 9. Explainability checks (only if feature implemented)
+
+- **EXPL-01:** Real selected model and compatible explanation library; correct mapped encoded feature names and log-odds/probability scale.
+- **EXPL-02:** Model attribution corresponds to **exact same input/model version** as displayed score, no static decorative charts.
+- **EXPL-03:** Explanation describes association/model contribution, not causal reason or lender policy denial. If SHAP is unavailable, accurately display policy reasons only.
+
+## 10. UX, deployment, security and ethical gate
+
+| ID | Check | Expected |
+|---|---|---|
+| UI-01 | Complete application | USD/year, USD/month, DTI percentage points, FICO explained |
+| UI-02 | Assessment | Policy vs model risk vs affordability visibly distinct |
+| UI-03 | Missing input | WITHHELD, actionable field label, no 0% fallback |
+| UI-04 | Change scenario | Previous scenario result cleared/marked stale |
+| UI-05 | Mobile/keyboard | Usable inputs; visual chart textual equivalent |
+| UI-06 | Timeout/503 | Retry action and no fake result |
+| DEP-01 | Backend public URLs | `/health`, `/docs` and model status tested externally |
+| DEP-02 | Frontend public URL | Loads externally and calls actual public API |
+| DEP-03 | Fictional E2E case | UI result matches independent direct API response |
+| DEP-04 | Cold-start test | UI explains wake-up delay rather than using placeholder scores |
+| SEC-01 | Repository secrets scan | No real borrower rows, `.env`, API tokens or IDs |
+| SEC-02 | Artifact check | SHA/manifest valid; no untrusted pickle loading |
+| SEC-03 | Logging/errors | No full financial profiles logged; no debug stacktrace to client |
+| ETH-01 | UI/report | US historical funded-loan cohort; no actual lender approval |
+| ETH-02 | Finance | 12% illustrative nominal annual reducing-balance, fees excluded |
+| ETH-03 | Selection | Rejected != default; no naive approval rate from archive counts |
+| ETH-04 | Causal wording | “model sensitivity” not “proven risk reduction” |
+
+## 11. Test commands and environments
+
+The commands below are **future commands**, not records of execution:
+
+```bash
+python -m pytest backend/tests -q
+python -m pytest ml/test_science.py -q
+python -m pytest tests -q
+ruff check backend ml frontend tests
+uvicorn backend.app.main:app --reload
+streamlit run frontend/app.py
+```
+
+Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
+
+## 12. Performance goals (not measured)
+
+| Endpoint | Warm P95 goal | Conditions |
+|---|---|---|
+| `/api/v1/assess` | Under 3 seconds | Real model loaded, excludes host cold start |
+| `/api/v1/stability` | Under 5 seconds | Up to 12 scenarios, preferably batched |
+| `/api/v1/evidence/priority` | Under 8 seconds | Capped candidate draws |
+| `/api/v1/alternatives` | Under 5 seconds | Up to 8 candidates |
+
+Collect at least 30 warm requests per endpoint in a consistent environment, report median/P95 and hosting details. Cold-start latency is separately visible.
+
+## 13. Required slice exit criteria
+
+- **S0:** contracts, finance functions, synthetic fixtures and CI green; no fake model.
+- **S1:** reconciled source/counts, outlier/duplicates, feature-timing audit.
+- **S2:** real trained model/calibration or honest block, manifest, untouched 2014 metrics.
+- **S3:** real `/assess`, health/metadata, Postman and API tests.
+- **S4:** public working Streamlit form→risk/policy display, 503/422 handling.
+- **S5:** true Stability Lab with correct DTI dependencies.
+- **S6:** benchmarked evidence ranker **or** clearly described required-fields fallback.
+- **S7:** constrained 36m alternatives and faithful report.
+- **S8:** independent public-URL test, security/ethics and complete demo.
+
+## 14. Recorded test-run template
+
+```text
+TEST RUN: YYYY-MM-DD HH:MM UTC
+Commit / branch:
+OS / Python / library versions:
+Model hash and dataset source (if applicable):
+Command actually executed:
+PASS: __   FAIL: __   SKIP: __
+Console/CI evidence link:
+Measured scientific metrics (if relevant):
+Public URLs tested (if relevant):
+Defects and follow-up:
+Gate owner / approval:
+```
+
+**Do not turn this planning table green merely because an agent reports success.** Evidence belongs in `status.md`, committed logs, or recorded CI results.

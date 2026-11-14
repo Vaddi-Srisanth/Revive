@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Decision Report: printable summary of the verified original and whichever analysis sections are available.
+  report.js rechecks identity and expiry before browser printing; this is not a credit approval letter.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,6 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
   <title>Decision Report · REVIVE</title>
+  <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -15,6 +20,7 @@
 <body data-page="report">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="app-shell">
+    <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
     <aside class="workspace-rail" aria-label="Workspace sidebar">
       <div class="rail-top">
         <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark" aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
@@ -43,15 +49,18 @@
         <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Decision Report</strong></div>
         <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
       </header>
+      <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
       <main id="main-content" class="page-content report-page" tabindex="-1">
         <noscript><div class="notice notice-error" role="alert">JavaScript is required to open the actual assessment and completed analysis. No report is invented when its source is unavailable.</div></noscript>
-        <section class="page-heading compact-heading screen-only" aria-labelledby="page-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> DECISION REPORT</p><h1 id="page-title">The review,<br>in one record.</h1><p class="page-description">Read the actual assessment, its assumptions and any completed analysis. Missing sections remain clearly identified.</p></div><div class="report-actions"><button id="refresh-report" class="button button-secondary" type="button">Refresh report</button><button id="print-report" class="button button-primary" type="button" disabled>Print / Save as PDF</button></div></section>
+        <section class="page-heading compact-heading screen-only" aria-labelledby="page-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> DECISION REPORT</p><h1 id="page-title">The review,<br>in one record.</h1><p class="page-description">Read the actual assessment, its assumptions and any completed analysis. Missing sections remain clearly identified.</p></div><div class="report-actions"><button id="refresh-report" class="button button-secondary" type="button">Refresh report</button><!-- Printing stays disabled until JavaScript verifies the current original and report sections. -->
+<button id="print-report" class="button button-primary" type="button" disabled>Print / Save as PDF</button></div></section>
         <p id="report-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         <div id="report-feedback" class="notice screen-only" role="status" aria-live="polite" tabindex="-1" hidden></div>
         <section id="report-loading" class="state-panel" aria-labelledby="report-loading-title" aria-busy="true"><p class="small-label">YOUR CURRENT ASSESSMENT</p><h2 id="report-loading-title">Opening the record…</h2><p>Checking the original assessment and any genuinely available analysis.</p></section>
         <section id="report-empty" class="state-panel" tabindex="-1" aria-labelledby="report-empty-title" hidden><p class="small-label">NO CURRENT ASSESSMENT</p><h2 id="report-empty-title">A report starts with an assessment.</h2><p>No current assessment can be recovered. Start a fictional assessment to produce an actual record; a draft alone is not a completed report.</p><div class="button-row"><a class="button button-primary" href="assessment.html">Start an assessment</a><a class="button button-secondary" href="assessment.html#fictional-demo">Assess the fictional demo</a></div><p class="microcopy">Manual profiles and completed analysis use volatile memory. If the handoff expires or is unavailable, those sections cannot be restored. Only the exact fictional demo has its existing limited fallback.</p></section>
         <section id="report-error" class="state-panel error-state" tabindex="-1" aria-labelledby="report-error-title" role="alert" hidden><p class="small-label">REPORT UNAVAILABLE</p><h2 id="report-error-title">We couldn’t open this record.</h2><p id="report-error-message">Check the original assessment and try again. No source or missing result is assumed.</p><div class="button-row"><button id="retry-report" class="button button-primary" type="button">Try again</button><a class="button button-secondary" href="assessment.html">Return to Assessment</a></div></section>
-        <div id="report-content" tabindex="-1" hidden><article id="report-document" class="report-paper" aria-label="REVIVE demonstration assessment report"></article></div>
+        <div id="report-content" tabindex="-1" hidden><!-- Safe DOM rendering inserts genuine results and explicit missing-section notices into this printable article. -->
+<article id="report-document" class="report-paper" aria-label="REVIVE demonstration assessment report"></article></div>
       </main>
       <footer class="page-footer"><span>Research, with its limits in view.</span><span>REVIVE <span aria-hidden="true">/</span> Fictional educational use</span></footer>
     </div>

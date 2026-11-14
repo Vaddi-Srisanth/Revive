@@ -1,0 +1,17 @@
+REVIVE FOLDER GUIDE — scripts
+
+Human-friendly local startup, setup and readiness commands.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- check_readiness.py — Checks a running service with the fictional applicant and real contract expectations.
+  Key functions/classes: NoRedirects; check_origin; smoke; main.
+- run_app.py — One local server command for all six HTML pages and the API.
+  Key functions/classes: local_port; main.
+
+- setup_local.py — Creates native .venv-revive, installs pins and imports the owner-supplied private model ZIP after all three hashes pass; no model is deserialized here.
+  Key functions/classes: main; read_private_zip; verified_bundle; import_private_bundle; check_existing_bundle.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

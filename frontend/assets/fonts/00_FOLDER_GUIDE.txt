@@ -1,0 +1,16 @@
+REVIVE FOLDER GUIDE — frontend/assets/fonts
+
+Locally served Instrument fonts and their required license/source notes.
+
+This guide is for manual navigation in Finder or File Explorer.
+Open the named file in a text editor to read it; use the root README to run the app.
+
+IMMEDIATE CONTENTS
+- InstrumentSans-OFL.txt — Required open-font license for Instrument Sans; keep this file.
+- InstrumentSans.ttf — Instrument Sans font bytes served locally.
+- InstrumentSerif-Italic.ttf — Instrument Serif italic font bytes served locally.
+- InstrumentSerif-OFL.txt — Required open-font license for Instrument Serif; keep this file.
+- InstrumentSerif.ttf — Instrument Serif regular font bytes served locally.
+- SOURCES.txt — Where the approved local fonts came from.
+
+00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.

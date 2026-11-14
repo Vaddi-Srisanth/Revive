@@ -1,11 +1,11 @@
 .venv/
+.venv-revive/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.py[cod]
 .env
 .env.*
-!.env.example
 data/
 artifacts/
 *.csv
@@ -26,7 +26,7 @@ credentials.json
 *.ndjson
 *.rar
 
-# Private S8 runtime provisioning; base64 is model data, not public source.
+# Private model exports and audit files never belong in source control.
 *.joblib.b64
 model_manifest.json
 data_audit.json

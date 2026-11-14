@@ -1,7 +1,7 @@
 # REVIVE — Technical Requirements & Architecture (TRD)
 
 **Document ID:** REVIVE-TRD-001 | **Version:** 1.0 | **Date:** 2026-11-11  
-**Status:** S0–S7 accepted; S8 local production readiness is active, with execution evidence in status.md and deployment gates in [docs/s8-deployment.md](docs/s8-deployment.md). Subject to the unchanged science gates in [ML_RESEARCH.md](ML_RESEARCH.md).
+**Status:** S0–S8 accepted through `68979427f12d96189f8e894b8e326def08057633`; owner-approved academic cleanup is active on `codex/academic-cleanup`. One local entry point and clearer source organization preserve the frozen contracts and isolated research. Evidence belongs in status.md; public hosting remains a separate gate in [future hosting](docs/FUTURE_HOSTING.md).
 **Authoritative boundaries:** [PRD.md](PRD.md) owns product scope; this file owns HTTP contracts and component interfaces; [APP_FLOW.md](APP_FLOW.md) owns screens; [TESTING.md](TESTING.md) owns acceptance tests.
 
 ## 1. Technical objective and hard constraints
@@ -49,7 +49,7 @@ Inference, EMI, combined debt burden and illustrative eligibility are calculated
 | API | FastAPI, Pydantic v2, Uvicorn | OpenAPI `/docs`, typed response models |
 | UI | HTML, CSS, vanilla JavaScript and Fetch | Multi-page browser application |
 | Tests | pytest, FastAPI TestClient, optional Playwright browser smoke, Ruff | Unit, contract, scientific and live checks |
-| Deployment | One production ASGI app serves the exact frontend allowlist and existing FastAPI on one origin; managed HTTPS at an approved host | Exact Python 3.13.3 container; private runtime bundle; public deployment not yet authorized |
+| Local serving / future hosting | One local ASGI app serves exact frontend allowlist and FastAPI on loopback; HTTPS only after separate hosting approval | Exact Python 3.13.3, trusted private bundle; no cloud/container prerequisite |
 | Versions | GitHub PRs, branches, pinned lock/requirements, GitHub Actions | Four-person integration discipline |
 
 Optional SHAP only after tested correct feature attribution and acceptable latency; avoid model import / package conflicts. Avoid database for v1; manually entered applicant state must remain volatile and must not be persisted. Separate HTML page navigation destroys ordinary JavaScript memory; the proposed privacy-aware handoff and direct-load empty state are specified in docs/s4-design.md. No applicant accounts or production data retention.
@@ -57,55 +57,28 @@ Optional SHAP only after tested correct feature attribution and acceptable laten
 ## 4. Repository layout and ownership
 
 ```text
-revive/
-├── docs/
-│   ├── PRD.md  TRD.md  ML_RESEARCH.md  APP_FLOW.md
-│   ├── IMPLEMENTATION_PLAN.md  AGENTS.md  slice-spec.md
-│   ├── TESTING.md  status.md
-│   └── decisions/                 # numbered ADRs if contracts change
-├── backend/
-│   ├── app/
-│   │   ├── main.py               # FastAPI app and routers
-│   │   ├── config.py             # runtime config: no secret defaults
-│   │   ├── schemas.py            # API input/output models
-│   │   ├── validation.py         # unit, category, dependency checks
-│   │   ├── inference.py          # frozen artifact wrapper
-│   │   ├── policies.py           # eligibility / review rules
-│   │   ├── finance.py            # EMI, interest, debt burden
-│   │   ├── support.py            # population support checks
-│   │   ├── stability.py
-│   │   ├── evidence.py
-│   │   ├── alternatives.py
-│   │   └── reports.py
-│   ├── tests/
-│   └── requirements.txt
-├── frontend/
-│   ├── index.html               # S4 Overview
-│   ├── assessment.html          # S4 Loan Assessment
-│   ├── results.html             # S4 Assessment Results
-│   ├── stability.html           # S5 Decision Stability Lab
-│   ├── explore.html             # S6 Evidence + S7 finance-only alternatives
-│   ├── report.html              # S7 printable current-source Decision Report
-│   └── assets/                  # shared CSS and vanilla JavaScript
-├── ml/
-│   ├── audit_raw.py
-│   ├── build_dataset.py
-│   ├── train_model.py
-│   ├── evaluate.py
-│   ├── test_science.py
-│   └── requirements.txt
-├── artifacts/                    # trusted built artifacts, Git ignored unless approved
-│   ├── revive_risk_pipeline.joblib
-│   ├── model_manifest.json
-│   ├── metrics.json
-│   ├── data_audit.json
-│   └── model_card.md
-├── tests/                        # E2E/contract fixtures
-├── samples/                      # explicitly synthetic inputs only
-├── .github/workflows/ci.yml
-├── .gitignore
-├── README.md
-└── .env.example
+REVIVE/
+├── backend/app/
+│   ├── main.py                  # startup and trusted-model readiness
+│   ├── api_routes.py            # health, metadata and business routes
+│   ├── schemas.py               # unchanged strict API contracts
+│   ├── model_loading.py         # verified frozen bundle and class mapping
+│   ├── input_validation.py      # evidence preparation/support checks
+│   ├── loan_affordability.py    # precise EMI, DTI, burden and cost helpers
+│   ├── eligibility_policy.py    # separate illustrative policy
+│   ├── evidence_priority.py     # deterministic operational findings
+│   ├── loan_alternatives.py     # supported smaller-amount comparisons
+│   └── web_app.py               # exact frontend routes and safe headers
+├── backend/tests/
+├── frontend/                    # six HTML pages + CSS/fonts/vanilla JS
+├── ml/                          # frozen S2 methodology + isolated S9 research
+├── scripts/run_app.py           # one local UI/API entry point
+├── samples/applicant_a.json     # fictional readiness/demo request
+├── tests/frontend/              # component and contract regression
+├── tests/postman/revive-local.postman_collection.json
+├── docs/                        # walkthrough, design/HOD/archives
+├── requirements.txt             # includes unchanged backend + ML pins
+└── README.md
 ```
 
 Filename `revive_risk_pipeline.joblib` is canonical; `.pkl` is also a Joblib-compatible extension, but do not maintain two apparently different deployable artifacts. Training artifacts can be packaged securely with deployment when size is acceptable, or downloaded from a **controlled immutable trusted release** on start. Never fetch model bytes from a user-supplied URL.
@@ -512,31 +485,29 @@ print action and preview with fictional input;
 review screenshots/generated PDFs remain outside tracked files. Nothing is
 automatically transmitted to an external service or saved to a report database.
 
-### 6.9 `GET /readyz` — S8 production readiness
+### 6.9 `GET /readyz` and academic local serving
 
-The additive production factory `backend.app.production:create_production_app`
-serves the six exact frontend page routes and approved assets alongside existing
-API routes. It preserves `/health` and S3–S7 response semantics. `GET /readyz`
-returns `200 {"status":"ready"}` only when the trusted startup bundle is loaded,
-otherwise `503 {"status":"unavailable"}`. It does not run applicant inference,
-expose private paths or replace existing health behavior.
+`backend.app.web_app:create_web_app` serves only the six exact HTML pages and
+approved assets alongside the existing FastAPI business routes. It preserves
+`/health` and S3–S7 response semantics. `GET /readyz` returns
+`200 {"status":"ready"}` only after trusted startup loading succeeds, otherwise
+`503 {"status":"unavailable"}`. It does not expose private paths or replace
+existing health behavior.
 
-`scripts/start_production.py` verifies exact Python 3.13.3, the fictional startup
-fixture and exactly three approved private files, then starts one Uvicorn worker
-using the existing verified loader. Generic Docker uses a read-only binary mount
-at `/run/secrets`; `REVIVE_PRIVATE_DIR` selects the absolute private directory.
-Render supplies plaintext `/etc/secrets` with `REVIVE_SECRET_ENCODING=base64`:
-`revive_risk_pipeline.joblib.b64`, `model_manifest.json`, `data_audit.json`.
-The launcher decodes verified bytes only into private ephemeral runtime space.
-Model bytes never enter the source/image context or environment-variable values.
+The single entry point is `python scripts/run_app.py`, defaulting to loopback
+`http://127.0.0.1:8000`. The same origin serves frontend and API; JavaScript uses
+relative allowlisted API paths. There is no deployment-mode text file, dynamic
+hosted-origin configuration, second frontend server or new model loader. Existing
+SHA-256, manifest, runtime and fictional startup checks guard the trusted frozen
+bundle before inference. Private artifacts are never static assets.
 
 Only approved frontend files are routable, with path/symlink escape protection;
-there is no repository-root static mount or permissive SPA fallback. Production
-disables debug docs, applicant access logging and untrusted forwarded headers;
-adds security/cache headers; and bounds concurrency/backlog at 64. Existing
-bounded JSON/body/candidate checks and browser timeout/retry behavior remain.
-See [the deployment runbook](docs/s8-deployment.md) for exact local commands,
-private provisioning, provider specifications, validation limits and approval.
+there is no repository-root static mount. Preserve safe headers/cache behavior,
+quiet access logs and existing bounded JSON/body/candidate checks. Development
+API documentation remains local opt-in, not a public release requirement.
+Optional future HTTPS hosting and publication require separate approval; see
+[future hosting](docs/FUTURE_HOSTING.md). Historical S8 deployment instructions
+remain explicitly archived, not current startup commands.
 
 ## 7. Finance and eligibility engine
 
@@ -568,22 +539,37 @@ private provisioning, provider specifications, validation limits and approval.
 
 **Failures:** 422 invalid fields; 503 model unavailable; timeout/network failure shown by UI with retry, no fabricated score; missing evidence yields 200 with `risk.WITHHELD`; OOD yields structured warnings and possibly withheld score per policy. Tests cover every case.
 
-## 10. Deployment and environment
+## 10. Native local setup and optional hosting
 
-**S8 hosting preparation:** install both unchanged requirement files on exact Python 3.13.3. The minimal Docker image runs the one-worker production launcher; privately mount the three pinned files and use the same verified loader. Render configuration keeps automatic deployment off and the provisional paid tier unapproved. See [docs/s8-deployment.md](docs/s8-deployment.md) for actual commands, provider sources, capacity/cost and separate deployment gates. The S3.5 hosting document preserves its earlier local/reverse-proxy handoff history.
+Use normal Python 3.13.3. On macOS, run
+`python3.13 scripts/setup_local.py`; on Windows, run
+`py -3.13 scripts/setup_local.py`. The owner separately supplies
+`REVIVE_PRIVATE_MODEL.zip`, copied beside README or selected by `--bundle PATH`.
+Setup creates native `.venv-revive`, installs root `requirements.txt`, and imports
+only the approved three serving files after independent pinned SHA-256 checks.
+It does not deserialize supplied bytes, train or upload.
+`--check` verifies existing setup without installation. Pulling source alone does
+not include the private model and must not be represented as prediction-ready.
 
-**Frontend:** the production ASGI app serves only the six approved pages and exact assets; existing relative Fetch paths share its origin. The local two-process development proxy remains available. Public browser configuration contains no secrets.
+`python scripts/run_app.py` remains the single application entry point (use the
+platform Python prefix above when needed). It automatically uses `.venv-revive`
+and serves `http://127.0.0.1:8000/` with the existing API. See README for simple
+copy/setup/run instructions and the ordered local Postman collection. There is
+no frontend build, cloud prerequisite or mode file.
 
-**Local startup (after files exist):**
-```bash
-python -m venv .venv
-# activate venv using OS-specific command
-pip install -r backend/requirements.txt -r ml/requirements.txt
-uvicorn backend.app.main:app --host 127.0.0.1 --reload
-# S4 browser integration requires the same-origin proxy described in docs/s3.5-hosting.md
-```
+Core package versions remain pinned. Because the official CPU distribution does
+not provide a macOS wheel, macOS uses `xgboost==3.2.0`; Windows/Linux use
+`xgboost-cpu==3.2.0`. Runtime metadata reports the actually installed distribution.
+Only this same-version Darwin distribution-name compatibility is accepted; all
+other model/manifest/audit hashes, runtime and feature/class checks remain strict.
+XGBoost itself is imported only by its optional training branch; normal frozen
+Logistic startup does not require its OpenMP/native runtime prerequisites.
 
-**Postman:** use a base URL environment and fictional requests for `/health`, `/api/v1/metadata`, `/api/v1/assess` (including S5 scenarios), S6 `/api/v1/evidence/priority` and S7 `/api/v1/alternatives`. Verify invalid input, context and missing-evidence/finance cases. The existing S3 collection remains historical unless extended; do not claim a future stability-batch or backend report-lookup route works. Any collection under `tests/postman/` must use synthetic-only values.
+Do not place model bytes in frontend assets, source, logs or URL parameters.
+Public HTTPS hosting, private provision transfer, source visibility and Kaggle
+publication remain separate owner gates in [future hosting](docs/FUTURE_HOSTING.md).
+Kaggle is model provenance, not a prediction endpoint. Historical hosting records
+remain in `docs/archive/`; current source-push approval does not approve hosting.
 
 ## 11. Security, ethical scope and scientific boundaries
 

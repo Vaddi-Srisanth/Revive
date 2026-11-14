@@ -1,4 +1,5 @@
 """Privacy regressions for the browser's no-JavaScript/initial-loading path."""
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -38,6 +39,30 @@ def test_pages_load_only_local_scripts_and_styles_without_inline_event_handlers(
                 assert attrs.get("src", "").startswith("assets/js/")
             if tag == "link" and attrs.get("rel") == "stylesheet":
                 assert attrs.get("href", "").startswith("assets/css/")
+
+
+def test_page_and_worker_module_imports_resolve_after_file_renames():
+    """A working entry script must not hide a broken imported or worker module."""
+    pending = []
+    for path in ROOT.glob("*.html"):
+        page = Elements()
+        page.feed(path.read_text())
+        pending.extend(ROOT / attrs["src"] for tag, attrs in page.elements if tag == "script")
+    visited = set()
+    while pending:
+        module = pending.pop().resolve()
+        assert module.is_relative_to(ROOT / "assets" / "js")
+        assert module.is_file(), f"Missing frontend module: {module.name}"
+        if module in visited:
+            continue
+        visited.add(module)
+        source = module.read_text()
+        references = re.findall(r"^\s*import\s+(?:[^'\";\n]*?\bfrom\s*)?['\"]([^'\"]+)['\"]", source, re.MULTILINE)
+        references += re.findall(r"new URL\(['\"]([^'\"]+)['\"],\s*import\.meta\.url\)", source)
+        for reference in references:
+            assert reference.startswith("./"), f"Unexpected external module: {reference}"
+            pending.append(module.parent / reference)
+    assert visited
 
 
 def test_lab_native_form_keeps_hypothetical_values_out_of_get_urls():

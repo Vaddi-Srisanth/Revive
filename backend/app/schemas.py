@@ -1,3 +1,5 @@
+"""Typed API inputs and outputs. Unknown evidence stays null; numeric zero remains valid."""
+
 from fractions import Fraction
 from typing import Annotated, Literal, Self
 
@@ -37,6 +39,7 @@ class VersionedResponse(Contract):
     schema_version: Literal["1.0.0"] = "1.0.0"
 
 
+# All request money is USD, income is USD/year, and DTI is percentage points (20 means 20%).
 class AssessmentRequest(Contract):
     term_months: Term36
     loan_amnt: PositiveNumber | None = None
@@ -116,6 +119,7 @@ class Eligibility(Contract):
     checks: list[PolicyCheck]
 
 
+# AVAILABLE requires an actual probability; WITHHELD requires null, never a fallback zero.
 class Risk(Contract):
     status: RiskStatus
     predicted_chargeoff_probability: Probability | None

@@ -1,6 +1,10 @@
+/**
+ * The bounded in-memory workspace shared between pages when the browser supports its lifetime.
+ * Token ownership isolates tabs, revisions reject late writes and a short lease expires financial state.
+ */
 import {assessmentKey, validateSection, SECTION_KINDS} from "./report-state.js";
-import {isExactFictionalApplicant} from "./contract.js";
-import {validateAssessmentResponse} from "./api.js";
+import {isExactFictionalApplicant} from "./loan-contract.js";
+import {validateAssessmentResponse} from "./api-client.js";
 
 export const WORKSPACE_TTL_MS = 15 * 60 * 1000;
 export const validToken = (token) => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
@@ -14,6 +18,7 @@ export function emptyState(now = Date.now()) {
 export class WorkspaceStore {
   constructor({now = () => Date.now()} = {}) { this.now = now; this.states = new Map(); }
 
+  // A command mutates only the claimed workspace; old request revisions cannot save a newer-looking assessment.
   handle(token, command, payload = {}) {
     if (!validToken(token)) throw new Error("Invalid workspace token.");
     const now = this.now();
@@ -60,6 +65,7 @@ export class WorkspaceStore {
 }
 
 /** A live document must claim its token before any access; cloned tabs fork. */
+// Connection ownership prevents a duplicated tab from reading another live document's financial workspace.
 export class WorkspaceConnections {
   constructor(store = new WorkspaceStore()) { this.store = store; this.owners = new Map(); this.bindings = new Map(); }
 
@@ -81,6 +87,7 @@ export class WorkspaceConnections {
   }
 }
 
+// This adapter runs only inside a SharedWorker; importing the store in tests creates no network or storage.
 if (typeof self !== "undefined" && "onconnect" in self) {
   const connections = new WorkspaceConnections();
   self.onconnect = ({ports}) => {
