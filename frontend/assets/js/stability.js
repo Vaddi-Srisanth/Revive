@@ -8,7 +8,7 @@ import {formatMoney, formatAssessmentTime} from './results-view.js';
 import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui.js';
 
 // The original workflow assessment is read-only here. Hypothetical profiles and
-// responses never enter the workspace, session storage or a navigation URL.
+// responses enter only bounded volatile report memory, never browser storage or a navigation URL.
 const workspace = await createWorkspace();
 let pageActive = true, baseline = null, ready = false, revision = 0, loadEpoch = 0;
 let controller = null, expiryTimer = null, fallbackExpiry = null;
@@ -40,6 +40,7 @@ function busy(value) {
   if (value) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
 }
 function cancel(message = '') {
+  workspace.clearSection?.('stability').catch(() => {});
   revision++; controller?.abort(); controller = null;
   clearComparison(document); show('comparison-content', false);
   text('comparison-announcement', ''); busy(false);
@@ -241,6 +242,8 @@ form.addEventListener('submit', async (event) => {
     const scenario = {request: built.request, response, createdAt: Date.now(), isDemo: false};
     const comparison = compareAssessments(original, scenario, {debtMode: selected.debtMode});
     if (!current()) return;
+    await workspace.saveSection?.('stability', {scenario: built.request, response, comparison, debtMode: selected.debtMode}, original);
+    if (!current() || !(await checkBaseline()) || !current()) return;
     renderComparison(document, original, scenario, comparison);
     show('comparison-content'); show('baseline-warning', false);
     feedback('Actual API comparison ready. Only the stated hypothetical financial inputs changed.');

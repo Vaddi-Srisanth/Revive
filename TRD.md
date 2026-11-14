@@ -29,8 +29,10 @@ flowchart TD
   EVID --> VALID
   EVID --> POLICY
   EVID --> SUPPORT
-  ALT --> ASSESS
-  API --> REPORT[Versioned response/report assembler]
+  ALT --> VALID
+  ALT --> POLICY
+  ALT --> SUPPORT
+  UI --> REPORT[Client report from genuine current available sections]
   TRAIN[Offline CSV → audit → chronological split → training/calibration] -->|versioned build artifact| MODEL
 ```
 
@@ -82,7 +84,8 @@ revive/
 │   ├── assessment.html          # S4 Loan Assessment
 │   ├── results.html             # S4 Assessment Results
 │   ├── stability.html           # S5 Decision Stability Lab
-│   ├── explore.html             # S6 Evidence Priority only; S7 alternatives later
+│   ├── explore.html             # S6 Evidence + S7 finance-only alternatives
+│   ├── report.html              # S7 printable current-source Decision Report
 │   └── assets/                  # shared CSS and vanilla JavaScript
 ├── ml/
 │   ├── audit_raw.py
@@ -234,7 +237,9 @@ superseded client work. There is no background scenario sweep.
 
 The original assessment is an immutable input/response snapshot from the S4
 workflow. Scenario requests have a fresh opaque `request_id`; scenario responses
-remain in the lab page's memory and never replace the original assessment.
+never replace the original assessment. S7 adds only a bounded current-context
+volatile section handoff of a genuine comparison for reporting; controls stay
+page-local and no hypothetical profile/result is durably serialized.
 
 **Financial modes:**
 
@@ -372,25 +377,140 @@ null drafts or scored predictions. Unavailable trusted model/support returns 503
 it is not a successful `UNAVAILABLE` response enum. Stale expected model/policy
 returns 409 `EVIDENCE_CONTEXT_CHANGED`. Interrupted bodies return 400. The route
 stores no applicant data, makes no model calls and samples no candidate values.
+S7 may hand off a genuine current evidence response through bounded volatile
+workspace memory for reporting; it does not broaden durable storage or imply
+that an uncomputed/stale evidence section is available.
 The browser handles timeout/network/malformed/version failures with retry or
 correction guidance and invalidates late work after source/context changes.
 
-### 6.7 `POST /api/v1/alternatives`
+### 6.7 `POST /api/v1/alternatives` — S7 finance-only comparison
 
-**Request:**
+This bounded additive endpoint uses `AmountComparisonRequest`,
+`AmountComparisonDelta`, `AmountComparisonOption` and
+`AmountComparisonResponse`. The original unrouted S0 AlternativesRequest /
+AlternativesResponse proposal is preserved as a placeholder, not the new S7 wire
+contract. Existing S3–S6 request/response semantics remain unchanged.
+
+**Request:** the same strict application plus a required explicit positive
+`minimum_financing_need_usd`, optional `max_candidates` from 1–3 (default 3),
+optional original `assessment_id`, current `expected_model_version` and
+`expected_policy_version`, and a fresh opaque `request_id`. Correlation/version
+reference limits match S6. The declared minimum cannot exceed a known requested
+amount. Unknown original amount is an incomplete comparison, never a guessed
+amount. Context/version and body/type/finite/debt-consistency checks still apply.
+
 ```json
 {
   "application": {"term_months":36,"loan_amnt":15000,"annual_inc":60000,"dti":20,"existing_monthly_debt_usd":1000,"emp_length":"5 years","home_ownership":"RENT","purpose":"debt_consolidation","fico_range_low":680,"delinq_2yrs":0,"revol_util":35,"inq_last_6mths":1,"open_acc":6},
   "minimum_financing_need_usd": 9000,
-  "max_candidates": 5
+  "max_candidates": 3,
+  "assessment_id": null,
+  "expected_model_version": "<current-metadata-model-version>",
+  "expected_policy_version": "demo-policy-v1",
+  "request_id": "opaque-comparison-reference"
 }
 ```
 
-Server generates bounded candidates, e.g. original request and `90%, 80%, 70%, 60%` as eligible after min financing need and support filtering. Do not permit values above original requested amount in v1; cap `max_candidates` 1–8; no $0 candidate. Every returned item has `loan_amnt`, `term_months:36`, `illustrative_apr:0.12`, `emi_usd`, `total_interest_usd`, `total_repaid_usd`, `combined_burden_pct|null`, `eligibility_status`, `model_risk_probability|null`, `risk_status`, `within_model_support`, `tradeoffs`, `warnings`. Include `requested_option` separately, `feasible_candidates`, and `no_feasible_option:bool`. **Feasible** means satisfies configured constraints and minimum need; it does **not** mean actual approval. Risks are merely what-if model outputs, not guaranteed effect of reducing loan amount. 24-/60-month EMI-only examples, if P2 implemented, must be in a **separate** field with `model_risk_probability:null`.
+This JSON is a structural fictional input example, not a prediction or offer.
 
-### 6.8 `GET /api/v1/report/{assessment_id}` (P2 only)
+**Deterministic selection:** generate 90% and 80% of the original requested amount,
+rounding down to cents, plus the greater of declared minimum and observed loan-
+amount minimum rounded up to cents. Remove duplicates; retain only positive,
+cent-denominated amounts inside the trusted observed amount bounds, at/above
+declared need and strictly below the original. Sort largest first and return
+at most the requested bound (never more than 3). If none qualifies, explain why;
+do not return zero or silently lower the stated need. Do not imply this bounded
+comparison set is a financially optimal search or lender-approved product.
 
-Not required for first deployment. V1 reports can be downloaded **client-side from the latest verified assessment response**, avoiding a database and storage of applicant data. Do **not** promise a lookup endpoint without persistent backing store.
+**Response:** schema 1.0.0, method `bounded-smaller-amounts-v1`, alternatives
+policy `amount-comparison-v1`, current model/assessment-policy versions, echoed
+assessment/request references, stated minimum, requested candidate bound, one
+`baseline` original option, up to three `alternatives`, `no_valid_alternatives`
+and bounded `reasons`, `assumptions` and `limitations` (at most 8 each).
+`prediction_not_run:true` and `risk_comparison_status:NOT_COMPUTED` explicitly
+mean no candidate model inference; there are no alternative probability fields.
+Original historical risk, including genuine WITHHELD, stays in the original
+assessment. NOT_COMPUTED is not a fabricated WITHHELD prediction.
+
+Each option includes:
+- Stable `option_id`, descriptive `label`, `loan_amnt`, fixed `term_months:36`
+  and `illustrative_apr:0.12`.
+- Shared-helper `emi_usd`, `existing_monthly_debt_usd`,
+  `combined_burden_pct`, `total_interest_usd` and `total_repaid_usd`, nullable
+  only where their actual financial inputs are unavailable.
+- Full existing `eligibility` status/policy/checks, `loan_amount_supported`,
+  actual `missing_fields`, `support_warnings`, assumptions and tradeoffs.
+- A `delta` object with `loan_amnt_usd`, `emi_usd`,
+  `combined_burden_pp`, `total_interest_usd`, `total_repaid_usd`: scenario
+  minus baseline before display rounding. Payment differences are USD/month;
+  burden differences are percentage points. Unavailable differences remain null.
+- `policy_changed`, computed from actual original/alternative policy statuses;
+  the original has false and zero available deltas against itself.
+
+The baseline retains all original inputs. Generated options change only loan
+amount; original income, DTI/debt source, bureau/category facts, nulls and valid
+zeroes remain unchanged. Use existing preparation, support, affordability and
+precise cost helpers. Add existing required-evidence/support checks consistently;
+no duplicate JavaScript finance or policy rules. The fixed 36 months, 12% nominal
+annual reducing balance, excluded fees and 40% illustrative review guideline are
+not new product prices or guaranteed approval criteria. The APR is an assumption,
+not a lender quotation. Less borrowing supplies less financing, an explicit tradeoff.
+
+**Availability:** `comparison_status` is AVAILABLE when financial evidence is
+complete and at least one smaller supported option exists; INCOMPLETE when
+combined burden is unavailable (even if valid partial EMI/cost rows exist); or
+NO_VALID_ALTERNATIVES for a complete-finance empty comparison set.
+`no_valid_alternatives` exactly reflects an empty alternative list. Missing
+income/debt/amount never becomes zero; partial rows and their REVIEW status are
+clearly nonrecommendations. Missing FICO may withhold the original model score
+while known finance still permits calculations. Numeric/non-amount support
+cautions remain explicit; staying in amount bounds alone does not establish
+full applicability to a current applicant.
+
+**Bounds/failures:** strict one-application JSON, 64KiB input, maximum 3 alternatives,
+fixed context/reference limits and bounded response lists. Invalid types,
+nonfinite/nonpositive need, need above known original amount, debt inconsistency
+or invalid calculation range remain 422. Missing/malformed trusted model support
+is 503; expected model/policy mismatch is 409 `ALTERNATIVES_CONTEXT_CHANGED`.
+Content-type/body/interruption handling follows existing 415/413/400 behavior.
+No route stores applicant data, fits a model or runs candidate predictions.
+
+### 6.8 Decision Report — client assembly and browser printing
+
+`report.html` is a real client page, not a database-backed report lookup service.
+The earlier `GET /api/v1/report/{assessment_id}` proposal remains unimplemented;
+no persistent backend store or lookup URL is promised. S7 uses browser
+Print / Save as PDF and a print stylesheet, not an external exporter or PDF library.
+
+The report uses the actual current original submitted input/assessment, date/model
+identification, original risk or WITHHELD, illustrative policy/checks, EMI/burden,
+and genuinely available current S6 evidence, S5 sensitivity and S7 alternatives.
+Preserve per-section source timestamps/context, assumptions, historical US
+funded/resolved 36-month limitations, noncausal caveats and demo-only scope. No
+new model output, audit certification, loan approval or uncomputed result appears.
+Missing, expired, unavailable or stale sections are explicitly identified.
+
+A bounded volatile worker section handoff may carry genuine computed sections
+across full HTML navigation for the current original/draft and model/policy
+context. Keep only the latest evidence, sensitivity and alternatives section,
+each at most 64KiB, subject to the original 15-minute workspace lease and section
+freshness. Ordinary page variables alone cannot do this. It must not overwrite
+the original, become an unbounded history, leak across workspaces or serialize
+manual/hypothetical sections into durable storage. The exact-fictional session
+fallback remains limited to its original approved workflow data; section loss
+under unsupported/terminated worker recovery is an honest missing state. Source
+edit/replacement/reset/expiry, changed context and stale asynchronous completions
+must invalidate/report unavailable sections rather than claim a successful restore.
+When the backend is offline, genuine previously verified output retains its
+original timestamp and an explicit offline status; it is not newly checked.
+
+Printing is user-initiated through an accessible control. The print stylesheet
+removes navigation/actions and preserves readable original/results/evidence/
+comparison tables, section availability messages, limitations and suitable page
+breaks. Printing rechecks original identity and expiry. Verify the real browser
+print action and preview with fictional input;
+review screenshots/generated PDFs remain outside tracked files. Nothing is
+automatically transmitted to an external service or saved to a report database.
 
 ## 7. Finance and eligibility engine
 
@@ -412,7 +532,7 @@ Not required for first deployment. V1 reports can be downloaded **client-side fr
 
 ## 9. Validation, error handling, performance and observability
 
-**Request limits:** `application/json` only, payload ≤64 KB. S5 submits one scenario through `/assess` at a time and cancels superseded client requests; no batch stability route exists. S6 reviews one validated application with at most 24 findings, no candidate draws and no model calls. A future batch route must cap at 12 scenarios; planned alternatives cap at 8. Return typed errors on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
+**Request limits:** `application/json` only, payload ≤64 KB. S5 submits one scenario through `/assess` at a time and cancels superseded client requests; no batch stability route exists. S6 reviews one validated application with at most 24 findings, no candidate draws and no model calls. S7 compares one original plus at most three supported smaller amounts with no candidate inference. A future batch route must cap at 12 scenarios. Return typed errors on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
 
 **Expected latency budgets (targets, not claims):** `/assess` (including each S5 scenario) median <1 s, P95 <3 s warm; a future `/stability` batch adapter would target P95 <5 s for at most 12 scenarios; S6 evidence rules target P95 <8 s for one bounded request. These are budgets to measure on actual hosting and may be revised. Cold starts reported separately and never hidden.
 
@@ -437,7 +557,7 @@ uvicorn backend.app.main:app --host 127.0.0.1 --reload
 # S4 browser integration requires the same-origin proxy described in docs/s3.5-hosting.md
 ```
 
-**Postman:** use a base URL environment and synthetic requests for `/health`, `/api/v1/metadata`, `/api/v1/assess` (including S5 scenarios) and the additive S6 `/api/v1/evidence/priority` contract. Verify invalid input and missing evidence. The existing S3 collection remains historical unless extended; do not claim future stability-batch or alternative routes work. Any collection under `tests/postman/` must use synthetic-only values.
+**Postman:** use a base URL environment and fictional requests for `/health`, `/api/v1/metadata`, `/api/v1/assess` (including S5 scenarios), S6 `/api/v1/evidence/priority` and S7 `/api/v1/alternatives`. Verify invalid input, context and missing-evidence/finance cases. The existing S3 collection remains historical unless extended; do not claim a future stability-batch or backend report-lookup route works. Any collection under `tests/postman/` must use synthetic-only values.
 
 ## 11. Security, ethical scope and scientific boundaries
 
@@ -465,8 +585,9 @@ uvicorn backend.app.main:app --host 127.0.0.1 --reload
 
 ### S3 local documentation configuration
 
-The three business routes remain GET /health, GET /api/v1/metadata, and
-POST /api/v1/assess. Set REVIVE_DEV_DOCS=1 explicitly for local Swagger UI
+The original S3 business routes are GET /health, GET /api/v1/metadata, and
+POST /api/v1/assess; additive S6/S7 routes are specified above. Set
+REVIVE_DEV_DOCS=1 explicitly for local Swagger UI
 at /docs and the schema at /openapi.json. These auxiliary routes default
 to disabled and must stay disabled for public deployment. This opt-in
 satisfies the local OpenAPI documentation check in section 12.

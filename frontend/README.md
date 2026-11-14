@@ -1,7 +1,7 @@
-# REVIVE browser frontend — S4–S6 local review
+# REVIVE browser frontend — S4–S7 local review
 
-Five real HTML pages use the existing S3 assessment service and additive S6
-evidence-policy route:
+Six real HTML pages use the existing assessment/evidence services and additive
+S7 finance-only comparison route:
 
 - `index.html`: Overview, health, live model metadata and research scope.
 - `assessment.html`: all 11 model fields, fixed 36 months, debt/DTI source,
@@ -10,8 +10,10 @@ evidence-policy route:
   server-calculated affordability, evidence, warnings and provenance.
 - `stability.html`: original-versus-hypothetical model sensitivity, financial
   assumptions, genuine API comparison, signed USD/pp differences and reset.
-- `explore.html`: server-derived Evidence Priority with deterministic reasons,
-  affected outputs, correction actions and complete/incomplete/support states.
+- `explore.html`: preserved server-derived Evidence Priority plus Responsible
+  Alternatives using explicit minimum need and shared server finance/policy.
+- `report.html`: genuine current original and available analysis sections,
+  honest missing/stale states, and browser Print / Save as PDF.
 
 ## Run locally
 
@@ -20,16 +22,16 @@ Do not reuse a copied Windows virtual environment on macOS. No npm install or
 frontend build is required. From the repository root, use two terminals:
 
 ```bash
-# Terminal 1: existing assessment plus S6 evidence; no financial access logging
+# Terminal 1: assessment/evidence/finance comparison; no financial access logging
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 
-# Terminal 2: frontend-only static root + exact S3 route proxy
+# Terminal 2: frontend-only static root + implemented local API route proxy
 python scripts/serve_frontend.py --port 8080 --api-url http://127.0.0.1:8000
 ```
 
 Open [the local Overview](http://127.0.0.1:8080/). Serve over HTTP rather than
 opening HTML with file://. The helper binds only to loopback, prevents repository
-exposure/path escapes, forwards only health/metadata/assess/evidence-priority and uses no-store
+exposure/path escapes, forwards only health/metadata/assess/evidence-priority/alternatives and uses no-store
 responses. This helper is for local educational review, not public deployment.
 
 ## Privacy and cross-page behavior
@@ -81,8 +83,10 @@ its difference remains unavailable. Display-only accounting DTI may be derived
 from returned existing debt and input income when the backend derived the ratio;
 this does not calculate an independent risk, EMI or eligibility result.
 
-The original assessment stays intact. Hypothetical controls/results remain only
-in lab-page memory, never `workspace.saveAssessment` or browser storage. Reset
+The original assessment stays intact. Hypothetical controls remain page-local;
+S7 may hand off only a genuine current comparison through bounded volatile
+workspace section memory for reporting, never `workspace.saveAssessment` or
+durable browser storage. Reset
 restores baseline controls and clears the hypothetical result. Refresh resets
 to baseline; edits, newer requests, navigation and expired/replaced/model-changed
 baselines invalidate stale work. Without a recoverable original, the lab shows
@@ -128,13 +132,65 @@ The UI distinguishes `SUFFICIENT`, `NEEDS_EVIDENCE`, `NEEDS_REVIEW` and
 trusted support/model is a 503; changed expected model/policy is a 409. Timeout,
 network and malformed responses show recovery guidance with no fabricated ranks.
 
-Evidence output stays in page memory and does not replace or persist the original.
+Evidence output does not replace or persist the original. S7 may hand off only a
+genuine current response through bounded volatile section memory for reporting.
 Refresh recomputes recoverable current inputs; reset, expiry, source replacement,
 newer requests, context changes and page exit invalidate old work. No recoverable
 input gives an honest empty state. Manual browser handoff limitations remain;
 only the exact approved fictional demo uses its existing expiring session fallback.
 Use Assessment correction links and reassess known fictional facts. There is no
-document authentication, real bureau integration, S7 alternative or report control.
+document authentication or real bureau integration. The separately labelled S7
+finance comparison and report below preserve these evidence rules.
+
+## Responsible Alternatives and Decision Report
+
+On Explore, state a positive minimum borrowing need no greater than the original
+requested amount, then request a real finance comparison. The bounded server
+method `bounded-smaller-amounts-v1` / policy `amount-comparison-v1` generates
+90% and 80% of the original amount rounded down to cents, plus the smallest cent
+amount meeting both the stated need and observed loan-amount minimum. It removes
+duplicates and unsupported/not-smaller/below-need amounts, sorts largest first
+and caps at three. No option is financially optimal or an approved loan offer.
+
+The original and alternatives use the existing precise EMI, debt, combined burden,
+cost and illustrative policy helpers. Other applicant inputs, 36 months, 12%
+nominal annual reducing-balance APR, excluded fees and the 40% review guideline
+stay unchanged. The rate is an assumption, not a lender quotation. Show actual
+financial differences and the tradeoff of receiving less financing. Incomplete
+income/debt can produce clearly partial EMI-only rows with null burden and REVIEW;
+no supported smaller option meeting need has an honest explanation. Invalid or
+contradictory input is not silently repaired. Backend/context/timeout failures
+show retry guidance without fallback amounts or stale output.
+
+Alternative risk is NOT_COMPUTED and `prediction_not_run` is true. This is not a
+fake WITHHELD prediction, risk reduction claim or new candidate model inference.
+Genuine original historical risk and any genuine S5 comparison remain separately
+labelled. The source original and S6 Evidence Priority are preserved.
+
+The report assembles the current original submitted details, original API risk
+or WITHHELD, illustrative policy and finance, actual evidence findings and any
+genuinely recoverable sensitivity/alternative sections with their source context.
+Missing, stale, expired, unavailable or lost sections are explicitly labelled.
+A report does not create a new prediction, invent uncomputed analysis, certify
+an audit or promise lender approval. Offline previously verified results retain
+their original date and an explicit status; they are not claimed as newly checked.
+
+Cross-page section handoff is RAM-only in the existing workspace, keyed to the
+current original/draft identity and model/policy context. At most one latest
+evidence, sensitivity and alternatives section is retained, each capped at 64KiB
+and subject to the 15-minute original workspace lease and section freshness.
+Source/model/policy changes, reset or expiry clear or invalidate sections and
+pending writes. No new section, hypothetical profile or report enters sessionStorage,
+localStorage, IndexedDB, URLs or a backend database. The exact-fictional fallback
+still serializes only its original permitted workflow data. Unsupported workers
+can lose sections on full navigation; report their absence honestly.
+
+Use the accessible Print / Save as PDF action to open browser printing. A print
+stylesheet removes navigation/actions and retains readable financial/evidence
+tables, section availability messages, assumptions and limitations. Printing
+rechecks original identity/expiry and rebuilds current section availability;
+available sections have their own freshness deadlines. No PDF-generation dependency or external
+transmission is used; review captures or saved PDFs stay outside tracked files.
 
 ## Verification
 
@@ -155,8 +211,9 @@ The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
 navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
 are part of the review. No formal assistive-technology audit or broad browser
-certification is claimed. S0–S5 and their local product-quality verification have
-been accepted through S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`.
-S6 is implemented and verified locally, and remains uncommitted for owner review;
-see status.md for actual results and fictional evidence examples. S7, public
-hosting and Kaggle publication require separate approval.
+certification is claimed. S0–S6 are accepted through S6 commit
+`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 implementation, functional
+verification and final repository checks are complete locally; owner review
+remains before committing. See status.md for actual results,
+fictional comparisons and print observations. S8 release work, public hosting
+and Kaggle publication require separate approval.

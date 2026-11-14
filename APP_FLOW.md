@@ -10,7 +10,7 @@ The app is one clear decision workflow, **not** a collection of disconnected AI 
 
 ## 2. Visual information architecture
 
-**Desktop:** shared product bar/sidebar and model/cohort status. S4–S5 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability`; active S6 adds `Evidence Priority` at `explore.html` as the fifth functional page. Alternatives and Decision Report remain future S7 plans with no working controls or links. **Mobile:** stacked sections with accessible progress and sticky assessment actions where useful. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty state when browser recovery is unavailable; restoring a demo clears stale results.
+**Desktop:** shared product bar/sidebar and model/cohort status. Accepted S4–S6 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability → Evidence Priority`. Active S7 extends `explore.html` to Evidence & Alternatives and adds `report.html` as the sixth functional page. **Mobile:** stacked sections with accessible controls and readable financial tables. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty or missing-section state when recovery is unavailable; restoring a demo clears stale results.
 
 ```
 Landing/methodology
@@ -20,8 +20,8 @@ Landing/methodology
             ├── Assessment: policy, historical charge-off risk, EMI, limitations
             ├── Stability Lab: one hypothetical POST /api/v1/assess
             ├── Evidence Priority: POST /api/v1/evidence/priority
-            ├── Alternatives: POST /api/v1/alternatives
-            └── Decision report (client-side, current assessment only)
+            ├── Finance-only alternatives: POST /api/v1/alternatives
+            └── Printable decision report (current genuine available sections only)
 ```
 
 The three advanced sections are **progressively disclosed** after a baseline assessment. The UI **must not** imply a model has been trained or loaded before the backend confirms it.
@@ -94,10 +94,13 @@ planned batch `/stability` route is not implemented. Edits/reset/new requests
 abort or invalidate older work, and a late response cannot restore stale output.
 The baseline stays visible while loading; errors provide retry guidance without
 inventing a scenario result. Reset clears the hypothetical result and restores
-baseline controls without replacing the original assessment.
+baseline controls without replacing the original assessment or leaving an old
+comparison available to S7 reporting.
 
-**Privacy/lifecycle:** scenario state remains page-local and is never saved as an
-assessment or persisted. Refresh resets to baseline. Recheck baseline identity,
+**Privacy/lifecycle:** controls remain page-local and refresh resets to baseline.
+S7 may hand off only a genuine current comparison through the bounded volatile
+worker section store for reporting; it never saves it as the original assessment
+or durable browser data. Recheck baseline identity,
 expiry and model compatibility before accepting a comparison. Direct navigation
 without a recoverable baseline shows an honest empty state. If manual cross-page
 handoff is unavailable, explain the privacy limitation and link to Assessment;
@@ -157,21 +160,72 @@ recomputes recoverable current inputs; worker loss/expiry/reset returns to the
 documented empty state. Reset/newer requests, changed or expired source inputs,
 model/policy changes and page exit cancel or invalidate stale work. Preserve the
 exact-fictional session fallback only, safe text rendering, visible focus and
-accessible result/error announcements. S7 controls remain absent.
+accessible result/error announcements. S7 adds the separately labelled finance
+comparison on Explore while preserving the evidence experience. Its genuine
+current findings may use the bounded volatile report-section handoff; no durable
+rank/profile storage or empirical importance claim is introduced.
 
-### S5 — Responsible Alternatives (future implementation slice S7)
+### S5 — Responsible Alternatives (implementation slice S7)
 
-**Inputs:** latest assessed application, `minimum_financing_need_usd` (≤ requested amount; >0), maximum candidates. Server generates 36-month amount candidates that satisfy product support; no amount above original, no zero-loan candidate. Display table sorted by declared affordability criteria with **loan amount**, **36 months**, **illustrative 12% APR**, **monthly EMI**, **total interest**, **combined burden**, **model what-if risk** if available and **trade-off**.
+**Inputs and context:** preserve the current original application and require an
+explicit positive minimum borrowing need no greater than its requested amount.
+Use the existing Explore workspace and current metadata; do not create a second
+worker connection that forks the source. The original and S6 evidence stay intact.
 
-**Rule:** “feasible” means passes the demonstrator's **product, minimum-need and affordability constraints**, not that a bank would approve or offer that rate. If no candidate satisfies constraints, show “No feasible illustrated alternative under these assumptions,” not “AI failed.” If P2 24-/60-month figures exist, label **EMI only; no trained risk estimate for this term** and display in a separate section. Never silently turn term to 60 in a 36-month-only model.
+**Candidates:** the server generates a bounded deterministic set: 90% and 80% of
+the original amount rounded down to cents, plus the smallest cent amount meeting
+both stated need and the observed amount minimum. Remove duplicates, unsupported,
+nonpositive, below-need and not-strictly-smaller amounts; sort descending and cap
+at three. Do not present an arbitrary random grid or financially optimal choice.
 
-**Comparison:** baseline requested loan is always shown separately even if infeasible. Rank on explainable objectives, e.g., feasible first; lowest monthly burden; then total interest; do not conflate lowest risk estimate and best borrower outcome.
+**Visible comparison:** original versus smaller amount, unchanged 36 months and
+12% nominal reducing-balance APR, actual server EMI, existing debt, combined
+burden, total interest/repayment, illustrative policy/checks, signed differences
+with USD/month/percentage-point units and reduced-financing tradeoffs. The APR
+is an assumption, not a lender quotation. Alternative historical risk is
+explicitly not computed; it is not a fabricated lower risk or a false WITHHELD
+result. Original historical risk or genuine S5 sensitivity is labelled separately.
 
-### S6 — Decision report and export (future implementation slice S7)
+**States and guardrails:** an incomplete financial profile may have a genuine
+EMI-only comparison with null burden and illustrative REVIEW; unknown income/
+debts never become zero. No valid supported smaller amount meeting need gives
+an honest reason, not a zero-loan solution or a made-up offer. Invalid need or
+inputs remain correction errors. Unsupported amounts and retained non-amount
+support cautions stay explicit. A smaller payment never promises approval,
+improved real-world creditworthiness or a causal effect.
 
-**Single-source report:** generated from latest verified API responses and input snapshot, not a second hidden model. Sections: anonymous case reference, UTC timestamp, dataset/maturity notes, 11 feature values with evidence statuses, model version, target/cohort, eligibility checks and policy version, risk or withheld reason, sample/scenario deltas, evidence priority method, alternative options and numeric assumptions, human-review notice.
+**Lifecycle:** editing need, source replacement/expiry/reset, newer work,
+context change and navigation cancel or invalidate stale comparisons and report
+handoff. Loading, timeout/offline/malformed/version errors provide focus and retry
+with no fallback numbers. Keep other applicant inputs unchanged and store only
+a bounded genuine comparison in volatile memory for the report.
 
-Export as **plain text or Markdown** (client-side `download_button`); PDF export only if independently requested/implemented and visually verified. Do not include actual name/identifier. Report title: “REVIVE demonstration assessment — not a credit approval letter.”
+### S6 — Decision Report and Print / Save as PDF (implementation slice S7)
+
+**Single-source report:** `report.html` assembles genuine current original
+submitted details, assessment timestamp/model identification, historical risk or
+WITHHELD, illustrative policy explanations, EMI/burden, S6 completeness/findings,
+available genuine S5 sensitivity and available genuine finance-only alternatives.
+Each optional section retains its source date/context. State financial assumptions,
+historical US funded/resolved 36-month scope, uncertainty, noncausal caveats and
+demo-only human-review limits. No invented audit certification or approval letter.
+
+**Honest availability:** without a recoverable original assessment, show an
+empty/recovery state instead of presenting a draft as a model report. Missing,
+unavailable, lost, expired or stale optional sections are labelled explicitly;
+do not regenerate a polished fictional analysis or treat old values as current.
+The bounded volatile section handoff is keyed to the current source and model/
+policy context. Ordinary page variables do not survive navigation, and worker
+loss is not a successful restore. New report sections never enter durable manual
+storage or the exact-fictional original-workflow session fallback.
+
+**Printing:** provide an accessible Print / Save as PDF button using the browser's
+print action, not an external service or new PDF library. A print stylesheet
+removes navigation/control clutter while preserving readable financial/evidence
+tables, section availability messages and limitations with suitable page breaks.
+Verify print preview and the actual print action. No report is automatically
+transmitted, saved to a backend database or treated as external certification.
+Report title: “REVIVE demonstration assessment — not a credit approval letter.”
 
 ## 4. Detailed state transitions
 
@@ -188,10 +242,14 @@ Export as **plain text or Markdown** (client-side `download_button`); PDF export
 | `SCENARIO_READY` | Scenario response | Show real numeric differences and warnings | Reset / compare |
 | `EVIDENCE_LOADING` | Current typed inputs sent to evidence route | Show pending review; no invented rank | Wait / retry |
 | `EVIDENCE_READY` | Valid current evidence-policy response | Show actual findings, sources and affected outputs; READY is not a prediction | Correct evidence / reassess |
+| `ALTERNATIVES_LOADING` | Explicit minimum need and current source submitted | Preserve original/evidence; no invented rows | Wait / retry |
+| `ALTERNATIVES_READY` | Valid current finance-only response | Show actual supported comparisons, partial/no-valid reason and tradeoffs | Adjust need / print report |
+| `REPORT_PARTIAL` | Original present but an optional section absent/stale | Label missing sections honestly; retain actual original outputs | Run analysis / print partial report |
+| `REPORT_READY` | Current original and available sections verified | Show source context, limitations and genuine results | Print / Save as PDF |
 | `SERVER_UNAVAILABLE` | Network/503 | Clear unsupported outputs, inform user, retry | Retry |
 | `STALE_RESULTS` | Inputs changed after an assessment | Explicit stale marker or clear all dependent results | Reassess |
 
-Only an assessment API response can set model `AVAILABLE`. S4–S5 visuals use returned EMI, debt burden and risk; S6 shows server-derived evidence readiness, findings and dependencies without a prediction. Local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve the documented volatile state behavior, and clear incompatible state when `model_version` changes.
+Only an assessment API response can set model `AVAILABLE`. S4–S5 visuals use returned EMI, debt burden and risk; S6 shows server-derived evidence readiness without a prediction. S7 alternatives are finance-only, and the report assembles genuine available sections without new inference. Local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve volatile state behavior and clear incompatible sections when the source or model/policy context changes.
 
 ## 5. Sample demonstration story (fictional data, no predetermined score)
 
@@ -203,8 +261,8 @@ Only an assessment API response can set model `AVAILABLE`. S4–S5 visuals use r
 2. Assess; show the **actual model result** and separately the demo policy outcome; do not rehearse a specific probability before training.
 3. In fixed-payment mode set annual income to $54,000 (−10%). The backend holds $1,000 existing obligations fixed, derives DTI and returns actual scenario risk and policy outcomes. An explicitly edited DTI instead changes the assumed obligations; explain that different assumption before comparing.
 4. Mark FICO unknown, show withheld score and evidence priority; enter **680** again and refresh assessment (the case is fictional; no document was really verified).
-5. Future S7 only: compare 36-month amount candidates subject to minimum financing need (e.g., $9,000); explain EMI and total interest with 12% illustrative rate.
-6. Future S7 only: export a report and explain the selective-label limitation: funded-only outcomes; 27M+ rejected records have no observed subsequent repayment status.
+5. Declare a minimum borrowing need (e.g., $9,000) and compare real server-derived smaller-amount EMI, cost, burden and policy under the 36-month/12% assumption. Explain that candidate risk is not computed and less financing is a tradeoff.
+6. Open the report, identify genuinely available and missing sections, use Print / Save as PDF and explain the selective-label limitation: funded-only outcomes; 27M+ rejected records have no observed subsequent repayment status.
 
 **Zero-fabrication rule:** never write demo narration asserting that a scenario “moves risk from 5% to 45%” unless that is literally the saved model output for the stated input and model version. Any prerecorded screenshots must identify their model/version and date.
 

@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-14\
-**Phase:** S0–S5 completed and accepted locally; approved S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority is implemented and functionally verified locally, uncommitted and awaiting owner review.
-**Active slice:** **S6 — Evidence Priority Engine; stop before committing**.
-**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier dashboards and work logs are historical, not current completion claims. S5 local commit and bounded product-quality acceptance are recorded below. Current work is on `feature/s6-evidence-priority` from the approved S5 baseline; no S6 commit is authorized. Public deployment is not claimed.
+**Phase:** S0–S6 completed and accepted locally; approved S6 commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and verified locally, including repository hygiene/integrity reconciliation. The owner subsequently authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; source publication is in progress.
+**Active slice:** **S7 — Responsible Loan Alternatives and Decision Report; stop for owner review before committing**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier dashboards and work logs are historical, not current completion claims. S6 local commit acceptance is recorded below. Current work is on `feature/s7-alternatives-report` from the approved S6 baseline; the subsequent owner instruction authorizes the verified S7 commit and source push to `https://github.com/Vaddi-Srisanth/Revive.git`. Public deployment is not claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
 
@@ -122,13 +122,15 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Implement and verify only S6 Evidence Priority on `feature/s6-evidence-priority`,
-based on accepted S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`.
-The owner authorized the deterministic decision-impact policy and full bounded
-implementation in the root slice specification. Preserve S0–S5 history, frozen
-S2 artifacts/scientific evidence and S3–S5 assessment behavior. Record actual
-checks and fictional API/UI examples, then stop before staging or committing.
-Do not begin S7, retrain, reopen the 2014 holdout, push, merge, publish or deploy.
+Report the implemented and locally verified S7 Responsible Loan Alternatives
+and Decision Report, then stop for owner review
+on `feature/s7-alternatives-report`, from accepted S6 commit
+`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. The root slice specification
+preserves bounded finance-only comparisons, a genuine printable report and
+privacy-preserving volatile section handoff. Preserve S0–S6 history, frozen S2
+scientific evidence and existing assessment/evidence semantics. Record actual
+comparisons, report/print observations and final checks, then stop before staging or
+committing. Do not begin S8, retrain, reopen the holdout, push, merge, publish or deploy.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -687,3 +689,170 @@ paths changed (22 modified, 10 new), all unstaged and the index empty. S6 is
 implemented and verified locally, pending owner review before committing.
 No commit, push, merge, public deployment, Kaggle publication or S7 work was
 performed. Stop for owner review.
+
+## S6 accepted local closeout — 2026-11-14
+
+The owner accepted S6 Evidence Priority and authorized local commit
+`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`,
+`feat: implement REVIVE S6 Evidence Priority Engine`. It contains exactly
+32 reviewed files, 22 modified and 10 new, from the approved S5 parent.
+The working tree was clean after committing. Earlier S6 pending-review and
+stop-before-commit statements above are historical and superseded by acceptance.
+
+The reviewed implementation matched accepted verification: 241 Python tests and
+152 JavaScript tests passed, with Ruff and pip check passing. Staged review
+preserved the original research protocol, S2 measured results, S3 behavior and
+all 12 protected artifact/staging/audit hashes. The complete staged documentation
+was reviewed, and a single extra EOF blank line in the S5 archive was trimmed
+before final whitespace validation. No implementation change required a test
+rerun. Datasets, model binaries, evaluation registers, credentials, screenshots
+and generated review artifacts were excluded. Nothing was pushed or deployed.
+
+## S7 implemented and locally verified — 2026-11-14
+
+Created `feature/s7-alternatives-report` from the clean approved S6 baseline and
+archived the completed S6 specification in `docs/slice-spec-s6.md`. The current
+owner request activates Responsible Loan Alternatives on Explore and a printable
+Decision Report. Finance-only candidate comparison is chosen explicitly; no
+alternative historical-risk probability is computed, fabricated, interpolated
+or mislabelled as WITHHELD. Original risk and genuine available S5 observations
+remain separate. The original ML_RESEARCH alternatives experiment is preserved
+with a current implementation-boundary clarification; no scientific methodology,
+metric, frozen model or holdout access is changed.
+
+Implementation approach: reuse strict backend preparation/finance/policy/support
+for a bounded additive amount-comparison route, require an explicit positive
+minimum need and generate at most three supported smaller amounts. Preserve the
+36-month, 12% nominal reducing-balance, excluded-fee and illustrative 40% rules.
+Extend the existing Explore workspace and evidence view, and add a sixth page
+that assembles only genuine current available original/evidence/sensitivity/
+alternative sections with browser printing. A bounded volatile section handoff
+may retain computed sections for the current original/model/policy context;
+manual profiles and new sections never enter durable browser storage. Lost,
+missing, stale or unsupported recovery remains explicit in the report.
+
+### Executed automated verification
+
+- Native macOS arm64 Python **3.13.3**, project pinned dependencies: full Python
+  suite **306 passed** in 4.13 seconds, with 44 existing Joblib/NumPy warnings.
+- Full JavaScript suite: **223 passed, zero failed**. Tests cover bounded server
+  finance/selection parity, request/response/context validation, genuine-result
+  section binding, privacy, missing/withheld/partial states, stale requests,
+  reset and report rendering/print verification.
+- `ruff check --no-cache` and `pip check`: **PASS**. No dependency pins changed.
+- Product review reproduced one defect: print verification retained an old
+  supplementary section when that section was cleared, replaced or expired
+  while the original remained current. Verification now rebuilds and rerenders
+  the current snapshot, schedules the earliest available section expiry and
+  rejects an older pending verification after a newer refresh. Three focused
+  controller regressions pass as part of the full JavaScript suite.
+
+### Actual fictional frontend/API observations
+
+Requests went through the loopback frontend proxy to the trusted local FastAPI
+runtime, using model `revive-s2-v1-4003c53f5f39`, assessment policy
+`demo-policy-v1` and alternatives policy `amount-comparison-v1`. These are
+fictional runtime checks, not new model evaluation or new saved ML metrics.
+The original USD 15,000 assessment used annual income USD 60,000, existing DTI
+20 percentage points and existing debt USD 1,000/month. Its actual historical
+charge-off probability was **15.53717735807111%**. Only the loan amount changed
+for the following finance-only comparison, with explicit minimum need USD 10,000:
+
+| Row | Amount USD | EMI USD/month | Combined burden | EMI change USD/month | Burden change pp | Total interest USD |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 15,000 | 498.214647 | 29.964293% | 0 | 0 | 2,935.727299 |
+| 90% comparison | 13,500 | 448.393182 | 28.967864% | -49.821465 | -0.996429 | 2,642.154569 |
+| 80% comparison | 12,000 | 398.571718 | 27.971434% | -99.642929 | -1.992859 | 2,348.581839 |
+| Minimum-need comparison | 10,000 | 332.143098 | 26.642862% | -166.071549 | -3.321431 | 1,957.151533 |
+
+All four rows returned illustrative PASS, which is not actual approval.
+Alternative historical risk was **NOT COMPUTED**; no candidate inference was
+run and no alternative probability is inferred from the lower payments.
+Shared finance-helper parity and frontend request/original binding passed for
+all six successful actual comparison responses. Additional actual cases:
+
+- Missing FICO preserved original risk WITHHELD/null and returned finance-only
+  comparisons without inventing risk. A real browser assessment showed S6 FICO
+  BLOCKING rank 1 with 8/9 required evidence present, four real S7 financial
+  rows and a report retaining WITHHELD plus genuine evidence. The prior S5
+  section was correctly cleared/missing for this new original.
+- Missing income or debt source returned INCOMPLETE with real EMI/cost values,
+  null combined burden and illustrative REVIEW, rather than zero burden.
+- Minimum equal to the requested amount returned NO_VALID_ALTERNATIVES with a
+  reason; minimum above it returned HTTP 422.
+- Unsupported original amount USD 100,000 retained its warning; unsupported
+  90%/80% amounts were excluded and only the supported USD 10,000 comparison
+  was returned. No creditworthiness claim follows from that support range.
+
+### Browser and print observations
+
+- Real Chromium at **1280x800** and **390x844**: original assessment → S5
+  fixed-debt income USD 54,000 scenario → Explore evidence → explicit minimum
+  USD 10,000 alternatives → Report succeeded. All three genuinely computed
+  supplementary sections were AVAILABLE in the supported volatile workspace.
+  The 390px layout had no horizontal overflow.
+- Native **Safari 27.2**: actual assessment, S6 evidence and alternatives passed.
+  This browser did not provide the required extended volatile-worker handoff;
+  Report recovered only the permitted exact-fictional original and explicitly
+  labelled supplementary sections missing. No manual or optional-section
+  serialization was added to bypass this limitation.
+- Safari's actual Print / Save as PDF action opened a **three-page US Letter,
+  100%** native print preview. Navigation/actions were omitted; the educational
+  disclaimer and research limitations remained visible. This verifies the
+  actual browser print dialog, not a programmatically generated PDF.
+- With the real backend stopped, an attempted comparison failed and cleared
+  prior rows without fabricated fallback results. Offline Report explicitly
+  identified genuinely retained prior results and their status. Retry and
+  refresh passed after the backend was restarted.
+- Clearing the workspace and refreshing Report left an empty report, no
+  financial result text and printing disabled. Direct Explore navigation left
+  both experiences empty and its comparison action disabled.
+- Firefox and Safari mobile are **NOT RUN** for S7. Chromium's in-app native
+  print UI was unavailable; native Safari supplied the print verification.
+  No formal assistive-technology certification or public hosting is claimed.
+
+Screenshots, runtime JSON and test logs remain outside tracked project files in
+`/Users/srisanth/Documents/ChatGPT/Revive/s7-review-20261114/`. Captures include
+`alternatives-desktop.jpg`, `alternatives-mobile.jpg`, `comparison-mobile.jpg`,
+`report-desktop.jpg`, `report-mobile.jpg`, `backend-outage.jpg`,
+`offline-report.jpg` and `print-preview-safari.png`. Actual response details are
+in `runtime-examples.json`; these review artifacts must not be staged.
+
+### Final repository verification and stop boundary
+
+S7 is implemented and locally verified. All 12 protected frozen/staging/audit
+hashes are unchanged; all 31 protected source-boundary files remain byte-identical.
+The additive API changes preserve all eight existing S3/S6 handler ASTs, all
+25 existing schema/helper ASTs and the exact prior schema byte prefix.
+
+Final repository checks passed: 90 local Markdown links, 83 HTML references and
+three CSS references; 25 Python files parsed and 36 JavaScript files syntax
+checked. Fourteen ignore probes and sensitive-file, unintended-binary and Unicode
+checks passed. `git diff --check` and the cached whitespace check passed.
+Datasets, private model artifacts, credentials, evaluation records, screenshots
+and generated review files are excluded from the changed source scope.
+
+The branch is `feature/s7-alternatives-report` at approved S6 HEAD
+`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. Exactly **47 source/documentation/test
+files** are changed: **31 modified and 16 new**, all unstaged; the index is empty.
+S7 remains uncommitted. No frozen model, saved metrics, manifests, audit records,
+financial assumptions or ML methodology was modified, and the 2014 holdout stayed
+sealed. No S8 work, Kaggle publication, deployment, push or merge was performed.
+Stop for owner review before staging or committing.
+
+
+### Subsequent owner source-publication authorization — November 14, 2026
+
+After the completed verification snapshot above, the owner explicitly requested
+that the entire reviewed project be pushed to
+`https://github.com/Vaddi-Srisanth/Revive.git`. This authorizes committing the
+47 reviewed S7 source/test/documentation files and publishing the existing
+S0–S7 Git history. The recorded unstaged/uncommitted status above describes the
+pre-authorization snapshot; source publication is now being performed.
+
+The original SDC-Project remote will be preserved under a separate name, with
+the requested Revive repository becoming origin. Private datasets, frozen model
+bytes, credentials, approval/evaluation records, review screenshots and generated
+reports remain excluded. The reachable-history audit found no such content in
+the prior nine commits. No merge, force push, model publication, public deployment
+or S8 work is authorized by this source push. Stop after confirming the push.

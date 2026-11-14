@@ -1,7 +1,7 @@
 # REVIVE — Product Requirements Document (PRD)
 
 **Document ID:** REVIVE-PRD-001  
-**Status:** Approved product baseline; S0–S5 accepted through commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority implementation is authorized; stop for owner review before committing. Current executed evidence is recorded in status.md; scientific limitations remain explicit.
+**Status:** Approved product baseline; S0–S6 accepted through commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and functionally verified locally, with final repository checks recorded in status.md; the owner authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; S8 remains inactive. Scientific limitations remain explicit.
 **Version:** 1.0 | **Date:** 2026-11-11  
 **Product name:** REVIVE — Explainable Loan Eligibility & Repayment Risk Intelligence  
 **Ownership:** Four-person hackathon team; designate a product/integration owner before code starts.  
@@ -29,7 +29,7 @@ REVIVE is **not a bank, not a real lending/underwriting service, and not an Indi
 Unlike a prediction-only model dashboard, REVIVE connects a single applicant input contract to three genuinely interactive analysis tools:
 - **Decision Stability Lab:** recomputes the actual trained model under consistent financial scenarios and displays the policy outcome, probability change in percentage points, and out-of-distribution cautions.
 - **Evidence Priority:** ranks missing, unsupported and clarification findings with a versioned deterministic decision-impact policy. It distinguishes blocked risk/financial outputs, support review and informational preprocessing, explains each action, and uses stable ties. This is transparent rules, not measured value of information or feature importance.
-- **Responsible Alternatives:** compares 36-month loan amounts based on payment affordability, total borrowing costs and descriptive model sensitivity, without claiming loan restructuring is causally effective.
+- **Responsible Alternatives:** compares supported smaller 36-month amounts against a declared minimum borrowing need using shared server-side affordability, cost and illustrative policy calculations. S7 does not compute alternative historical-risk probabilities or promise optimality, approval or causal improvement.
 
 ## 2. Users, jobs, and constraints
 
@@ -57,9 +57,9 @@ Priority scale: **P0** required for core end-to-end deployment; **P1** signature
 | P-07 | P0 | Evidence and prediction test coverage | Automated tests cover schema, output, pipeline integrity and deployed API |
 | P-08 | P1 | Decision Stability Lab | Scenario changes invoke actual model; DTI/debt dependencies recomputed; non-causal labels |
 | P-09 | P1 | Evidence Priority | Tested deterministic priority by actual output dependencies, support and policy findings; stable ties, affected outputs and next actions; no fabricated quantitative impact |
-| P-10 | P1 | Responsible Alternatives | Computes EMI, interest, affordability for allowed 36-month candidates; rejects infeasible cases; prevents zero-loan trivial solution |
+| P-10 | P1 | Responsible Alternatives | Bounded supported smaller amounts meeting an explicit positive minimum need; real EMI, cost, debt-burden and policy differences; original preserved and no fake alternative risk |
 | P-11 | P1 | Explanations | SHAP if verified and resourced; otherwise a transparent documented non-SHAP explanation and no SHAP claims |
-| P-12 | P1 | Decision report | Displays inputs, assumptions, score provenance, rule findings, next evidence request and feasible alternatives |
+| P-12 | P1 | Decision report | Readable printable report from genuine current original/evidence/sensitivity/alternative outputs; missing or stale sections explicit; accessible browser Print / Save as PDF |
 | P-13 | P1 | Cohort and model report | Chronological train/validation/test with calibration and class imbalance evaluation, no cherry-picking |
 | P-14 | P2 | Selection-bias observatory | Descriptive accepted/rejected analysis, clearly states rejected outcomes unobserved |
 | P-15 | P2 | Financial documents | Fictional document extraction and consistency only; no real-identity collection or authenticity claims |
@@ -99,11 +99,11 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 1. Reviewer opens landing and sees methodology limitations and a **Load fictional demo applicant** button.
 2. Completes financial details and credit-history fields; clearly sees required versus verification-needed labels.
 3. Clicks **Assess loan**; backend validates, uses real pipeline and policy module, displays risk and eligibility **in separate panels**.
-4. Opens **Stability Lab**, changes the hypothetical loan amount, annual income or explicitly selected existing-DTI assumption; the backend recomputes related debt measures. Compare actual baseline/scenario API results with signed USD and percentage-point differences, assumptions and support warnings. The original assessment stays intact; hypothetical results remain page-local.
+4. Opens **Stability Lab**, changes the hypothetical loan amount, annual income or explicitly selected existing-DTI assumption; the backend recomputes related debt measures. Compare actual baseline/scenario API results with signed USD and percentage-point differences, assumptions and support warnings. The original assessment stays intact; controls remain page-local, with only a bounded current-context volatile handoff of a genuinely computed comparison for S7 reporting.
 5. Marks evidence unknown or opens a valid incomplete draft; **Evidence Priority** ranks actual missing/support/policy findings, explains which outputs are blocked or need review, and links to the relevant Assessment control. Missing evidence is not labelled high credit risk.
 6. Restores the verified value; assessment recomputes; report records why status changed.
-7. Opens **Alternatives**; sees candidate 36-month amount scenarios, EMI, total interest, illustrative burden, possible policy review, and descriptive predicted risk changes.
-8. Exports or copies a decision report; no false approval letter.
+7. Opens **Alternatives** on Explore, declares a positive minimum borrowing need and requests a bounded set of supported smaller amounts. Compare actual server EMI, costs, burden, policy and financing tradeoffs against the original; candidate historical risk is explicitly not computed.
+8. Opens **Decision Report** and uses Print / Save as PDF. The report reflects only genuine current available sections and marks missing, unavailable or stale analysis honestly; no false approval letter or audit certification.
 
 ## 7. Boundaries and exclusions
 
@@ -121,7 +121,9 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 
 **Stability:** show actual recorded score changes and policy flips for tested scenarios, guard against unsupported values; do not imply causation.
 
-**Alternatives:** EMI and interest reconciled to formulas; only feasible candidates shown; no false guaranteed loan offers; the cost of extending term is explicit where shown as affordability-only.
+**Alternatives:** EMI, interest, burden and policy reconcile with the existing server helpers. Candidates remain positive, smaller, within observed amount support and above the stated borrowing need; no zero-loan or optimality claim. S7 uses only the same 36-month/12% assumption, clearly a demonstration rather than a lender quote. No candidate risk or refinancing product is invented.
+
+**Report:** original model risk or WITHHELD, policy, finance and current source context remain distinct from optional evidence, sensitivity and finance-only alternatives. Use only actually available sections, preserve timestamps and limitations, and verify browser print preview. A volatile section handoff may recover genuine results for the current original; lost or stale sections must never be polished into invented analysis or durably stored manual profiles.
 
 ## 9. UX and presentation guardrails
 

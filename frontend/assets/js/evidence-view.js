@@ -122,7 +122,7 @@ function renderContext(doc, response, {assessment, draft, checkedAt}) {
     record(doc, 'Checked at', formatAssessmentTime(checkedAt)));
   if (!draft && assessment?.response?.assessment_id) recordList.append(record(doc, 'Original assessment reference', assessment.response.assessment_id));
   provenance.append(recordList); host.append(provenance,
-    element(doc, 'p', 'This evidence result stays in page memory. Refresh requests a new check from recoverable inputs. Clearing the workspace or losing the volatile handoff removes the source; no manual profile is reconstructed or saved here.'));
+    element(doc, 'p', 'When supported, this completed evidence review may remain for up to 15 minutes in volatile report memory. Refresh requests a new check from recoverable inputs. Clearing or losing the workspace removes that source; no manual profile or evidence result is saved to durable browser storage.'));
 }
 
 /** Render only the validated server order; the browser never invents evidence priorities. */

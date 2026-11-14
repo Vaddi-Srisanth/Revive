@@ -274,8 +274,8 @@ def test_concurrent_module_connections_survive_an_accept_loop_gap(frontend):
     (b'{"application":{"fictional":true,"dti":0},"request_id":"synthetic-evidence"}', 200),
     (b"invalid", 422), (b"unavailable", 503), (b"mismatch", 409),
 ])
-def test_s6_evidence_proxy_preserves_body_context_errors_and_privacy(local, upstream, body, expected):
-    path = "/api/v1/evidence/priority"
+@pytest.mark.parametrize("path", ["/api/v1/evidence/priority", "/api/v1/alternatives"])
+def test_analysis_proxy_preserves_body_context_errors_and_privacy(local, upstream, body, expected, path):
     status, headers, content = request(local, path, "POST", body, {
         "Content-Type": "application/json", "Cookie": "synthetic-cookie=ignore",
         "Authorization": "synthetic-not-a-real-credential",
@@ -292,15 +292,16 @@ def test_s6_evidence_proxy_preserves_body_context_errors_and_privacy(local, upst
     (b" " * (MAX_BODY_BYTES + 1), {"Content-Type": "application/json"}, 413),
     (b"{}", {"Content-Type": "application/json", "Transfer-Encoding": "chunked"}, 400),
 ])
-def test_s6_evidence_transport_limits_never_reach_upstream(local, upstream, body, headers, expected):
-    assert request(local, "/api/v1/evidence/priority", "POST", body, headers)[0] == expected
+@pytest.mark.parametrize("path", ["/api/v1/evidence/priority", "/api/v1/alternatives"])
+def test_analysis_transport_limits_never_reach_upstream(local, upstream, body, headers, expected, path):
+    assert request(local, path, "POST", body, headers)[0] == expected
     assert upstream[1] == []
 
 
-def test_s6_route_rejects_queries_get_and_s7(local, upstream):
+def test_analysis_routes_reject_queries_get_and_unimplemented_routes(local, upstream):
     assert request(local, "/api/v1/evidence/priority?request=synthetic", "POST", b"{}",
                    {"Content-Type": "application/json"})[0] == 400
     assert request(local, "/api/v1/evidence/priority")[0] == 404
-    assert request(local, "/api/v1/alternatives", "POST", b"{}",
+    assert request(local, "/api/v1/stability", "POST", b"{}",
                    {"Content-Type": "application/json"})[0] == 405
     assert upstream[1] == []

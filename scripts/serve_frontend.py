@@ -31,7 +31,7 @@ STATIC_TYPES = {
 }
 GET_ROUTES = frozenset({"/health", "/api/v1/metadata"})
 ASSESS_ROUTE = "/api/v1/assess"
-POST_ROUTES = frozenset({ASSESS_ROUTE, "/api/v1/evidence/priority"})
+POST_ROUTES = frozenset({ASSESS_ROUTE, "/api/v1/evidence/priority", "/api/v1/alternatives"})
 
 
 def backend_address(api_url: str) -> tuple[str, int]:
@@ -220,7 +220,7 @@ def create_server(
             if path is None:
                 return
             if path not in POST_ROUTES:
-                self._error(405, "METHOD_NOT_ALLOWED", "Only implemented assessment and evidence routes accept POST.")
+                self._error(405, "METHOD_NOT_ALLOWED", "Only implemented assessment, evidence and alternatives routes accept POST.")
                 return
             if self.headers.get("Transfer-Encoding"):
                 self._error(400, "INVALID_REQUEST", "Transfer encoding is not supported.")

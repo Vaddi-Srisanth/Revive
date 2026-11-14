@@ -1,4 +1,4 @@
-import {ApiError} from './api.js';
+import {initAlternatives} from './alternatives.js';
 import {buildEvidenceRequest, evidenceSignature, evidenceSource, getEvidencePriority} from './evidence-api.js';
 import {renderEvidence, clearEvidence} from './evidence-view.js';
 import {featureLabel} from './contract.js';
@@ -7,8 +7,9 @@ import {WORKSPACE_TTL_MS} from './workspace-worker.js';
 import {initNavigation} from './navigation.js';
 import {byId, text, show, metadataStatus, readReadiness, workspaceLabel, readableError} from './ui.js';
 
-// The original workspace is read-only. Rankings and requests live only on this page.
+// Original inputs stay unchanged; verified sections may enter bounded volatile report memory.
 const workspace = await createWorkspace();
+const alternatives = initAlternatives(workspace);
 let pageActive = true, epoch = 0, controller = null, leaseTimer = null;
 let source = null, sourceState = null, fallbackDeadline = null;
 const correctionFields = new Set(['loan_amnt', 'annual_inc', 'dti', 'existing_monthly_debt_usd',
@@ -68,6 +69,8 @@ async function stillCurrent(generation) {
 }
 async function displayEvidence() {
   const generation = ++epoch;
+  await workspace.clearSection?.('evidence');
+  if (!pageActive || generation !== epoch) return;
   cancel(); clearEvidence(document); clearDetails(); source = null; sourceState = null; fallbackDeadline = null;
   state('loading'); text('evidence-announcement', 'Checking the original inputs and current evidence policy.');
   byId('refresh-evidence').disabled = false;
@@ -102,6 +105,10 @@ async function displayEvidence() {
     if (!(await stillCurrent(generation)) || !active()) return;
     const response = await getEvidencePriority(request, {signal: job.signal});
     if (!active() || !(await stillCurrent(generation)) || !active()) return;
+    if (source.assessment) {
+      await workspace.saveSection?.('evidence', response, source.assessment);
+      if (!active() || !(await stillCurrent(generation)) || !active()) return;
+    }
     renderEvidence(document, response, {assessment: source.assessment, draft: source.draft, checkedAt: Date.now()});
     state('content');
     text('evidence-announcement', response.items.length
@@ -120,12 +127,12 @@ async function displayEvidence() {
   }
 }
 initNavigation({onReset: async () => {
-  epoch++; empty('Workspace cleared. Start a new fictional assessment.'); await workspace.clear();
+  epoch++; alternatives.reset(); empty('Workspace cleared. Start a new fictional assessment.'); await workspace.clear();
 }});
 byId('retry-evidence').addEventListener('click', displayEvidence);
 byId('refresh-evidence').addEventListener('click', displayEvidence);
 window.addEventListener('pagehide', () => {
-  pageActive = false; epoch++; cancel(); clearEvidence(document); source = null; sourceState = null; workspace.close();
+  pageActive = false; epoch++; alternatives.close(); cancel(); clearEvidence(document); source = null; sourceState = null; workspace.close();
 }, {once: true});
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
 document.addEventListener('visibilitychange', () => {

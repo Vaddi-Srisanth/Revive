@@ -93,6 +93,7 @@ async function harness({saved = originalState(), readiness, transport, get, uuid
   const document = {visibilityState: 'visible', createElement: tag => new Element('', tag.toUpperCase()),
     addEventListener: (name, callback) => { const list = docEvents.get(name) ?? []; list.push(callback); docEvents.set(name, list); }};
   const context = vm.createContext({
+    initAlternatives: () => ({reset() {}, close() {}}),
     ApiError, buildEvidenceRequest, evidenceSignature, evidenceSource,
     getEvidencePriority: async (request, options) => getEvidencePriority(request, {...options, fetchImpl: async (path, fetchOptions) => {
       assert.equal(path, '/api/v1/evidence/priority');

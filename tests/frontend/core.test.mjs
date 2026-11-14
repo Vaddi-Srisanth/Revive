@@ -254,7 +254,7 @@ test("SharedWorker transport keeps separate tokens and recovers honestly after w
   const store = new WorkspaceStore(), connections = new WorkspaceConnections(store);
   class FakeWorker {
     constructor(_url, options) {
-      assert.equal(options.extendedLifetime, true); assert.equal(options.credentials, "omit"); assert.equal(options.name, "revive-s4-volatile-v3");
+      assert.equal(options.extendedLifetime, true); assert.equal(options.credentials, "omit"); assert.equal(options.name, "revive-s7-volatile-v4");
       this.port = {start() {}, close() {}, postMessage: (data) => {
         const value = connections.handle(this.port, data);
         queueMicrotask(() => this.port.onmessage({data: {id: data.id, value}}));

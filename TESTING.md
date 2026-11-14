@@ -148,26 +148,40 @@ impacts are generated. The original ML_RESEARCH section 8 masked-data sensitivit
 benchmark remains **deferred / NOT RUN**; synthetic correctness tests do not
 prove value-of-information or acquisition superiority. Do not reopen the holdout.
 
-## 8. Loan alternatives and report tests
+## 8. S7 finance-only alternatives and printable report tests
 
 | ID | Test | Expected |
 |---|---|---|
-| ALT-01 | Requested $15k, minimum need $9k | Candidates 36-month, $9k..$15k, positive, within support |
-| ALT-02 | Candidate unsupported by product/model | Skip or warn, no silent extrapolation |
-| ALT-03 | Combined burden above 40% | REVIEW, not “bank denied” |
-| ALT-04 | No feasible candidate | `no_feasible_option=true` and explanation; no $0 trick |
-| ALT-05 | Same APR/term, larger principal | Monotonically higher EMI, nonnegative interest |
-| ALT-06 | Real ML score increases as amount decreases | Display actual result, never override with monotone rule |
-| ALT-07 | 24/60-month EMI-only case | Model risk null and conspicuous label |
-| ALT-08 | Excess candidates / invalid minimum | 422 |
-| ALT-09 | Missing FICO | Affordability calculation may continue, risk withheld |
-| ALT-10 | Tie in ranking | Deterministic order and explicit objectives |
-| REP-01 | Export latest response | Same real API fields and versions |
-| REP-02 | Inputs edited after assessment | Report invalidated or marked stale |
-| REP-03 | Missing evidence | Report says risk withheld, lists follow-up |
-| REP-04 | Scenario result | Correct percentage-point calculation, noncausal caveat |
-| REP-05 | Export | Historical US/USD/36m and illustrative APR disclosed |
-| REP-06 | Export | Anonymous synthetic case only; no real identity |
+| ALT-01 | Requested USD 15k, explicit minimum need USD 9k | At most three unique supported amounts, strictly smaller and at/above need; expected deterministic set USD 13,500 / 12,000 / 9,000 |
+| ALT-02 | Boundary, unsupported, sub-cent or duplicate candidate | Correct floor/ceiling-to-cent rule, positive/support/need filters and no silent extrapolation |
+| ALT-03 | Original/alternative finance | EMI, debt, burden, total interest/repayment and illustrative policy match the existing shared helpers at full precision |
+| ALT-04 | Signed comparison values | Correct loan/payment/cost USD units and burden percentage points, null differences stay unavailable |
+| ALT-05 | Minimum equals original or no valid supported smaller amount | Honest no-valid reason; no zero-loan or above-request solution |
+| ALT-06 | Same APR/term and smaller amount | EMI/cost arithmetic is consistent; less financing shown as a tradeoff, no financially optimal/approval recommendation |
+| ALT-07 | Any alternative | `prediction_not_run:true`, risk NOT_COMPUTED, no pipeline prediction/candidate probability, causal claim or false WITHHELD label |
+| ALT-08 | Invalid request/minimum, extra candidates or stale context | Strict type/range/consistency/JSON/body bounds and 422/409/503 as documented; no guessed inputs |
+| ALT-09 | Missing FICO versus missing finance | Original assessed risk can remain WITHHELD; candidate finance follows known inputs. Partial finance gives genuine EMI-only/null burden/REVIEW, not zero debt |
+| ALT-10 | Complete requests repeated/concurrent | Stable descending candidates and unmodified original/other fields; no cross-request mutation |
+| ALT-11 | Browser timeout/offline/malformed/retry/newer request | Clear feedback and stale-response invalidation; no fallback comparisons |
+| ALT-12 | S4–S6 regression | Existing assessment, S5 finance/sensitivity and S6 ranking/validation remain functional |
+| REP-01 | Current original and genuinely computed sections | Same source input/response values, model/policy context and section timestamps; no new inference |
+| REP-02 | No original or only unassessed draft | Honest empty/recovery state; no polished invented assessment |
+| REP-03 | Original WITHHELD/missing evidence | Null risk stays WITHHELD; actual completeness/findings and next actions remain distinguishable from high risk |
+| REP-04 | Genuine S5 sensitivity available | Actual recorded scenario/deltas with correct units and noncausal caveat; no uncomputed zero-change placeholder |
+| REP-05 | Genuine S7 alternatives available | Actual financial comparison and stated need retained; candidate risk explicitly not computed |
+| REP-06 | Missing/expired/stale/lost optional section | Explicit section availability message, never old values silently treated as current |
+| REP-07 | Section context, TTL, copied workspaces and reset | Only bounded current-context volatile sections accepted; source/model/policy change, expiry or reset invalidates them and pending writes |
+| REP-08 | Unsupported worker/browser refresh/navigation | Honest empty or missing section; exact-fictional session fallback contains only its original permitted workflow data |
+| REP-09 | Browser Print / Save as PDF action | Accessible button opens actual browser printing; no external transmission or PDF-generation dependency |
+| REP-10 | Print stylesheet/preview | Navigation and controls removed; readable headings, tables, evidence, missing-section messages, assumptions and limitations with suitable page breaks |
+| REP-11 | Desktop/mobile, keyboard and unsafe API/applicant text | Responsive legible six-page UI, visible focus, descriptive controls and safe inert text rendering |
+| REP-12 | Scientific and privacy claims | Historical US/USD/36-month scope, illustrative 12% reducing balance/40% guideline, fees excluded, no approval/audit certification; no durable manual profiles or report database |
+
+These are functional finance/report tests, not a new loan-product, model-risk or
+acquisition benchmark. Source records, print-review screenshots and any generated
+PDF are local review artifacts outside tracked project files. Safari/Firefox
+coverage limits must be stated honestly; the comprehensive browser sweep belongs
+to separately authorized S8 release work.
 
 ## 9. Explainability checks (only if feature implemented)
 
@@ -199,7 +213,7 @@ prove value-of-information or acquisition superiority. Do not reopen the holdout
 
 ## 11. Test commands and environments
 
-Current local S4–S6 verification commands are below. Their presence is not a
+Current local S4–S7 verification commands are below. Their presence is not a
 claim of execution; record actual results and environment in status.md.
 Use the unchanged pinned specifications with native Python 3.13.3, and the
 local same-origin setup in frontend/README.md.
@@ -213,7 +227,7 @@ python -m pip check
 
 Use synthetic fixtures for the automated suite. Separately verify fictional
 browser/API/direct-model parity only with the trusted hash-verified frozen
-artifact. Do not reopen the 2014 holdout for S5/S6 functional checks.
+artifact. Do not reopen the 2014 holdout for S5–S7 functional checks.
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
 
@@ -224,7 +238,7 @@ Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **sep
 | `/api/v1/assess` | Under 3 seconds | Real model loaded, excludes host cold start |
 | S5 scenario via `/api/v1/assess` | Existing assess target above | One selected scenario per comparison; no current batch route |
 | `/api/v1/evidence/priority` | Under 8 seconds | One validated application; at most 24 findings; deterministic rules and zero candidate/model calls |
-| `/api/v1/alternatives` | Under 5 seconds | Up to 8 candidates |
+| `/api/v1/alternatives` | Under 5 seconds | One original plus at most three finance-only supported smaller amounts; no candidate model calls |
 
 Collect at least 30 warm requests per endpoint in a consistent environment, report median/P95 and hosting details. Cold-start latency is separately visible.
 
@@ -237,7 +251,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 - **S4:** three locally served HTML pages with a working browser frontend form→real API risk/policy display, 422/503/timeout handling, responsive keyboard navigation and stale-result invalidation. Kaggle publication and public deployment are separate later approval gates.
 - **S5:** functional `stability.html` using genuine `/assess` results, fixed-debt/explicit-DTI consistency, immutable baseline, correct USD/pp deltas, warnings/null states, responsive accessible UI and stale-response/privacy protection; fictional direct-model parity without reopening holdout data.
 - **S6:** explicitly labelled deterministic decision-impact policy, exact bounded ordering/dependency tests and genuine fictional API/UI findings with reasons, sources, affected outputs and correction actions; honest readiness/withheld/support/error/privacy states. No empirical sensitivity-acquisition or value-of-information claim.
-- **S7:** constrained 36m alternatives and faithful report.
+- **S7:** explicit minimum need, deterministic supported smaller 36-month finance-only comparisons with shared-helper parity, honest partial/no-valid states and tradeoffs; genuine current-source report sections or explicit availability limits, volatile privacy/context guards and verified browser print preview/action.
 - **S8:** independent public-URL test, security/ethics and complete demo.
 
 ## 14. Recorded test-run template

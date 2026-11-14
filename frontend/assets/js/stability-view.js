@@ -230,7 +230,7 @@ export function renderComparison(doc, baseline, scenario, model) {
   const limitations = section(doc, 'comparison-limits', 'Sensitivity is not causality.', 'lab-panel lab-limitations');
   limitations.append(element(doc, 'p', 'Changing an input shows how this historical model and illustrative policy respond. It does not establish that changing real finances causes a particular repayment outcome or earns lender approval.'),
     list(doc, [...new Set([...a.limitations, ...b.limitations])], 'US historical funded, resolved 36-month loans only.'),
-    element(doc, 'p', 'Hypothetical controls and results remain in page memory. Refresh or leave this page to return to the original baseline; no scenario profile is saved.', 'lab-small-note'));
+    element(doc, 'p', 'Hypothetical controls reset to the original baseline on refresh. When supported, a completed comparison is retained for up to 15 minutes in volatile report memory; it is not written to durable browser storage.', 'lab-small-note'));
   host.append(limitations);
   const announcement = find(doc, 'comparison-announcement');
   if (announcement) announcement.textContent = 'Scenario compared. Historical risk change: ' + signedPp(model.riskDeltaPp) + '. Combined debt burden change: ' + signedPp(model.burdenDeltaPp) + '. Review evidence and limitations.';

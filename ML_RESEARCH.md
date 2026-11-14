@@ -185,6 +185,27 @@ separate authorization, a declared protocol and actual evaluation evidence.
 
 **Input controls:** prevent loan amount/term changes that yield unsupported model scenarios; no guarantee a lender would price or approve these terms. Validate mathematical invariants and ranking rationality using test cases.
 
+### S7 implementation boundary — November 14, 2026
+
+Section 9 above preserves the original proposed research experiment. The current
+owner-approved S7 implementation is finance-only for alternative amounts: it
+reuses server finance, preparation, support and illustrative policy definitions,
+requires an explicit positive minimum borrowing need, and generates a bounded
+deterministic set of supported smaller amounts. No candidate model inference,
+interpolation, guessed probability or assumed risk improvement is performed.
+Alternative risk is labelled not computed, not falsely presented as a missing-
+evidence WITHHELD prediction. Genuine original and available S5 model outputs
+remain separately identified in the decision report.
+
+Candidate costs/burden are mathematical illustrations under the unchanged
+36-month, 12% nominal annual reducing-balance and 40% review assumptions, not
+bank quotations, financially optimal recommendations, causal effects or actual
+approval. The report assembles existing outputs and their provenance; it does
+not generate new scientific evidence or audit certification. No holdout is
+reopened, model/reference distribution fitted, frozen artifact changed or S2
+metric/methodology revised. The original research protocol and measured-results
+addendum remain preserved.
+
 ## 10. Fairness, accepted/rejected and limitations
 
 - Accepted-funded labels only: no outcome for **27,648,741 rejected records**; rejected != default. Accepted vs rejected score scales/fields differ; rejected `Risk_Score` ~66.9% missing, so do not naïvely align with accepted FICO. Do **descriptive** overlap and missingness analysis only; no raw count-derived approval rate without matched observation coverage.

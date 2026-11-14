@@ -13,11 +13,14 @@ from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import ClientDisconnect
 
+from .alternatives import AlternativeSupportUnavailable, compare_amounts
 from .evidence import review_evidence
 from .inference import UNITS, limit_native_threads, load_bundle
 from .policies import APR, BURDEN_GUIDELINE, POLICY_VERSION, assess_affordability
 from .schemas import (
     MODEL_FEATURES,
+    AmountComparisonRequest,
+    AmountComparisonResponse,
     AssessmentRequest,
     AssessmentResponse,
     EvidenceReviewRequest,
@@ -235,6 +238,50 @@ def create_app(loader=load_bundle, *, dev_docs=False):
             }})
         try:
             return review_evidence(review, bundle.support, bundle.version)
+        except (ValueError, OverflowError):
+            return invalid([{"loc": ["body", "application"], "type": "finance_range",
+                             "msg": "Inputs exceed the supported calculation range."}])
+
+    @app.post(
+        "/api/v1/alternatives",
+        response_model=AmountComparisonResponse,
+        openapi_extra={"requestBody": {"required": True, "content": {
+            "application/json": {"schema": AmountComparisonRequest.model_json_schema()},
+        }}},
+    )
+    async def alternatives(request: Request):
+        if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+            return JSONResponse(status_code=415, content={"detail": "Expected application/json."})
+        body = bytearray()
+        try:
+            async for chunk in request.stream():
+                if len(chunk) + len(body) > MAX_BODY_BYTES:
+                    return JSONResponse(status_code=413, content={"detail": "Payload exceeds 64 KB."})
+                body.extend(chunk)
+        except ClientDisconnect:
+            return JSONResponse(status_code=400, content={"detail": "Request body interrupted."})
+        try:
+            comparison = AmountComparisonRequest.model_validate_json(body)
+        except ValidationError as error:
+            known = set(AmountComparisonRequest.model_fields) | set(AssessmentRequest.model_fields)
+            return invalid([
+                {"loc": ["body", *[part for part in item["loc"] if part in known]],
+                 "type": item["type"], "msg": "Invalid alternative comparison input."}
+                for item in error.errors(include_input=False, include_context=False, include_url=False)
+            ])
+        bundle = app.state.bundle
+        if bundle is None:
+            return unavailable()
+        if (comparison.expected_model_version != bundle.version
+            or comparison.expected_policy_version != POLICY_VERSION):
+            return JSONResponse(status_code=409, content={"error": {
+                "code": "ALTERNATIVES_CONTEXT_CHANGED",
+                "message": "The model or policy version changed. Reassess before comparing amounts.",
+            }})
+        try:
+            return compare_amounts(comparison, bundle.support, bundle.version)
+        except AlternativeSupportUnavailable:
+            return unavailable()
         except (ValueError, OverflowError):
             return invalid([{"loc": ["body", "application"], "type": "finance_range",
                              "msg": "Inputs exceed the supported calculation range."}])

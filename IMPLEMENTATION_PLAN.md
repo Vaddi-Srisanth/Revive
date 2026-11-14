@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** S0–S5 completed and accepted locally through S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority is implemented and verified locally on `feature/s6-evidence-priority`, awaiting owner review before committing. S7–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S6 completed and accepted locally through S6 commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and verified locally on `feature/s7-alternatives-report`; the owner authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; S8 remains inactive. S8–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -30,7 +30,7 @@
 | S4 | Three-page browser frontend and local API connectivity | Frontend + integration | S3.5A | Local fictional browser-to-FastAPI E2E proof and tests; public deployment separately approved |
 | S5 | Decision Stability | Backend + frontend | S4 | Scenarios recalc real model + accounting invariants |
 | S6 | Evidence Priority | Backend + frontend + integration | S5 | Exact deterministic impact-policy tests, real fictional API/UI examples and honest method/affected-output explanations |
-| S7 | Alternatives + final decision report | Backend + frontend | S6 | Valid amounts, EMI arithmetic, tradeoffs, report fidelity |
+| S7 | Finance-only alternatives + printable decision report | Backend + frontend | S6 | Supported smaller amounts meeting stated need, shared finance/policy parity, genuine report sections and verified print preview |
 | S8 | Release audit, presentation, public URLs | All | S7 | `TESTING.md` release checklist, public URLs, model card |
 | S9 | Selection Bias Observatory / 24-60 EMI-only | Optional | S8 | Separately tested, truthful addition |
 
@@ -90,7 +90,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 6. S4 — Three-page browser frontend with local API integration
 
-**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. The completed S4 pages are `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. The original S4 scope excluded S5–S7; accepted S5 and active S6 add only their real functional pages.
+**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. The completed S4 pages are `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. The original S4 scope excluded S5–S7; accepted S5/S6 added their real functional pages, and active S7 extends Explore and adds the genuine report.
 
 **Tasks:** build tokens and accessible responsive navigation; fetch `/health` and `/api/v1/metadata`; populate supported categories and distinguish observed-support warnings from schema validation limits; submit exact typed assessment fields to `/api/v1/assess`; render genuine policy, historical risk, affordability, versions, evidence and limitations separately. Support USD, fixed 36 months, qualifying existing debt or DTI, all bureau fields, explicitly unknown evidence and a clearly labeled fictional applicant. Handle 422/503/timeouts, loading, missing evidence, unfamiliar categories, withheld predictions and stale-result invalidation. Never hardcode probabilities or duplicate server finance/inference logic.
 
@@ -113,7 +113,8 @@ unimplemented. Do not modify S3 behavior or introduce a frontend risk/EMI engine
 **Implementation:** add `stability.html`, pure scenario/comparison helpers, a
 safe DOM renderer and a page controller; extend shared four-page navigation and
 S4 patterns. Read the existing original assessment without overwriting it.
-Keep hypothetical controls/results only in page memory. Default income changes
+Keep hypothetical controls page-local; S7 may hand off only a genuine current
+comparison through its bounded volatile report-section store. Default income changes
 hold the returned existing debt fixed and send `dti:null`; explicit DTI mode
 sends entered DTI and debt null so the backend derives replacement obligations.
 Preserve the exact baseline financial pair for no-change/loan-only scenarios,
@@ -142,10 +143,14 @@ and **NOT RUN**: S5 must not reopen the sealed 2014 holdout or change S2 evidenc
 **Exit:** a reviewer can use the native REVIVE controls and see authentic
 recomputation and financially consistent differences on desktop/mobile. Record
 actual fictional inputs/outputs and checks in status.md. S5's owner-review and
-local commit gate is complete. S6 is separately activated below; S7, push, merge,
-publication and deployment remain outside the current authorization.
+local commit gate is complete. S6 is accepted and S7 is separately activated
+below; push, merge, publication and deployment remain outside authorization.
 
 ## 8. S6 — Evidence Priority Engine
+
+**Completed and accepted at `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`.**
+The archived slice is `docs/slice-spec-s6.md`. S7 preserves this engine and adds
+only its own finance comparison and report integration.
 
 **Owner-approved scope:** a deterministic, explainable decision-impact policy,
 not empirical sensitivity acquisition or formal value of information. The
@@ -178,7 +183,9 @@ cards, affected outputs, reasons, sources, next actions, and sufficient,
 WITHHELD, incomplete, unsupported, loading and failure states. Link correction
 back to the existing Assessment controls. No S7 alternative/report controls.
 
-**Privacy/lifecycle:** keep rankings page-local and manual inputs volatile.
+**Privacy/lifecycle:** keep manual inputs and rankings volatile. S6 originally
+kept ranked output page-local; S7 adds only a bounded current-context worker
+handoff of genuine output for reporting, without durable section storage.
 Retain the existing bounded exact-fictional fallback only; direct loads without
 recoverable input show an honest empty state. Refresh recomputes current input,
 and reset/expiry/replacement/model change/newer work/navigation invalidate late
@@ -188,16 +195,63 @@ safely and provide accessible announcements/focus and keyboard/mobile layouts.
 **Exit:** exact ordering/dependency tests, unchanged 422 behavior, complete
 Python/JavaScript suites, Ruff/dependency/syntax/links/Git hygiene, frozen hashes,
 and real fictional browser-to-FastAPI examples with desktop/mobile screenshots.
-Record actual outputs and coverage limits in status.md. Stop for owner review
-before staging or committing; no S7, push, merge, publication or deployment.
+Record actual outputs and coverage limits in status.md. S6's owner-review and
+local commit gate is complete; the separately authorized S7 slice follows.
 
 ## 9. S7 — Responsible Alternatives and decision report
 
-**API:** `POST /api/v1/alternatives`. Candidate amount factors proposed `[1.0,.9,.8,.7,.6]`, filtered by financing minimum, development-derived model support and policy rules, no zero/nonpositive amount, no amount above request. Always term 36 for risk outputs and APR 12% illustrative. For each compute precise EMI, interest, total payment, combined burden, policy and descriptive risk, output trade-off. Sort deterministically and explain why no feasible candidate exists if that happens.
+**Scope:** finance-only Responsible Alternatives on the existing Explore page,
+preserving S6 evidence, and a functional printable `report.html` as the sixth
+page. No model predictions are computed for alternative amounts. Original
+historical risk and genuine available S5 sensitivity remain separately sourced.
+The original proposed scored-candidate research in ML_RESEARCH is preserved,
+but no risk-improvement, optimality, causal or approval claim is introduced.
 
-**Client report:** latest input snapshot and server results, model version/target/policy, timestamp, selected evidence/scenario data and limitations; download Markdown/text, not a false lender approval letter. Add transparent no-feasible-results view, total-cost tradeoffs, and “smaller amount means less financing” warning.
+**API and candidates:** add the bounded `POST /api/v1/alternatives` contract in
+TRD 6.7 with strict validation and shared preparation, finance, policy and support.
+Require an explicit positive minimum borrowing need no greater than the request.
+Generate 90% and 80% of the requested amount rounded down to cents, plus the
+smallest cent amount at or above the larger of stated need and observed amount
+minimum. Deduplicate, filter to positive supported amounts at/above need and
+strictly below the original, sort descending and cap at three. No arbitrary
+large grid, zero-loan solution or silent alteration of other applicant facts.
+Keep 36 months, 12% nominal reducing-balance APR, excluded fees and the
+illustrative 40% guideline. This APR is not a lender quotation.
 
-**Acceptance:** amortisation invariants, candidate filtering, monotonic EMI with amount at fixed rate/term, no artificial monotonic ML risk assertion, no 60-month model scoring, report values identical to returned API, no sensitive real data required.
+**Comparison:** preserve the original and show baseline/alternative EMI, existing
+debt, combined burden, total interest/repayment, illustrative policy/checks,
+signed financial differences and the tradeoff of less financing. Incomplete
+income/debt may yield an explicitly partial EMI-only comparison with null burden
+and REVIEW; never assume missing financial facts are zero. If no valid supported
+smaller amount meets need, explain honestly. Alternative historical risk is
+NOT_COMPUTED, not a false WITHHELD or approval signal. Keep context/version,
+request-size and candidate-count bounds, and safe 422/409/503/error recovery.
+
+**State:** share the existing Explore workspace rather than opening a competing
+worker port. Genuine evidence, sensitivity and alternatives may use one bounded
+volatile section handoff keyed to current original/draft identity and model/policy
+context with the existing expiry. New source, reset, expiry or context changes
+clear/invalidate sections and stale work. New sections must never be serialized
+into the exact-fictional original-workflow session fallback. Loss or unsupported
+worker recovery becomes an explicit missing/stale section, not an invented one.
+
+**Client report:** assemble actual current original submitted details, assessment
+date/model, risk or WITHHELD, policy reasons, EMI/burden, evidence completeness
+and ranked findings, genuine recoverable S5 observations and genuine alternatives.
+State section timestamps, assumptions, provenance, historical US limitations,
+noncausal caveats and demo-only scope. Do not imply an audit certification or
+lender approval. Missing/unavailable/stale sections have explicit explanations.
+Provide an accessible Print / Save as PDF action using browser printing and a
+print stylesheet; no PDF-generation dependency, database or external transmission.
+
+**Acceptance:** full regression suites and shared-helper EMI/burden/policy parity,
+boundary/minimum/support/invalid/zero/null tests, real fictional API/UI cases,
+preserved S6 rankings, exact report-section/context integrity, complete and lost
+section cases, safe text/privacy, timeout/offline/stale/reset/refresh/navigation,
+desktop/mobile and verified print preview/action. Run Ruff/dependencies/syntax,
+links/Git hygiene and frozen-artifact checks. Record actual outputs and coverage
+limits in status.md. Owner-authorized S7 source push is permitted. S8, merge, Kaggle publication and
+deployment remain excluded.
 
 ## 10. S8 — Release and demo verification
 

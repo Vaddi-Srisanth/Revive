@@ -1,3 +1,4 @@
+import {assessmentKey, validateSection, SECTION_KINDS} from "./report-state.js";
 import {isExactFictionalApplicant} from "./contract.js";
 import {validateAssessmentResponse} from "./api.js";
 
@@ -5,7 +6,7 @@ export const WORKSPACE_TTL_MS = 15 * 60 * 1000;
 export const validToken = (token) => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
 const clone = (value) => structuredClone(value);
 export function emptyState(now = Date.now()) {
-  return {draft: null, assessment: null, isDemo: false, revision: 0, pending: null,
+  return {sections: {}, draft: null, assessment: null, isDemo: false, revision: 0, pending: null,
     modelVersion: null, updatedAt: now};
 }
 
@@ -21,13 +22,13 @@ export class WorkspaceStore {
     if (command === "clear") {
       state = {...emptyState(now), revision: state.revision + 1};
     } else if (command === "saveDraft") {
-      state = {...state, draft: clone(payload.draft), isDemo: Boolean(payload.isDemo), assessment: null,
+      state = {...state, sections: {}, draft: clone(payload.draft), isDemo: Boolean(payload.isDemo), assessment: null,
         pending: null, revision: state.revision + 1, updatedAt: now};
     } else if (command === "invalidate") {
-      state = {...state, assessment: null, isDemo: false, pending: null, revision: state.revision + 1, updatedAt: now};
+      state = {...state, sections: {}, assessment: null, isDemo: false, pending: null, revision: state.revision + 1, updatedAt: now};
     } else if (command === "beginRequest") {
       if (typeof payload.requestId !== "string" || !/^[a-zA-Z0-9-]{8,128}$/.test(payload.requestId)) throw new Error("Invalid request token.");
-      state = {...state, assessment: null, pending: {revision: state.revision, requestId: payload.requestId}, updatedAt: now};
+      state = {...state, sections: {}, assessment: null, pending: {revision: state.revision, requestId: payload.requestId}, updatedAt: now};
       this.states.set(token, state);
       return clone(state.pending);
     } else if (command === "saveAssessment") {
@@ -35,13 +36,23 @@ export class WorkspaceStore {
           || payload.request?.request_id !== payload.requestId) return false;
       validateAssessmentResponse(payload.response, {expectedModelVersion: state.modelVersion});
       const isDemo = Boolean(payload.isDemo) && isExactFictionalApplicant(payload.request);
-      state = {...state, assessment: {request: clone(payload.request), response: clone(payload.response), createdAt: now, isDemo},
+      state = {...state, sections: {}, assessment: {request: clone(payload.request), response: clone(payload.response), createdAt: now, isDemo},
         isDemo, pending: null, modelVersion: payload.response.risk.model_version ?? state.modelVersion, updatedAt: now};
     } else if (command === "setModelVersion") {
       if (payload.version !== null && (typeof payload.version !== "string" || !payload.version.trim())) throw new Error("Invalid model version.");
       const previous = state.modelVersion ?? state.assessment?.response.risk.model_version;
       const changed = previous !== null && previous !== undefined && previous !== payload.version;
-      state = {...state, modelVersion: payload.version, ...(changed ? {assessment: null, pending: null, revision: state.revision + 1} : {}), updatedAt: now};
+      state = {...state, modelVersion: payload.version, ...(changed ? {sections: {}, assessment: null, pending: null, revision: state.revision + 1} : {}), updatedAt: now};
+    } else if (command === "saveSection") {
+      if (!SECTION_KINDS.includes(payload.kind) || !state.assessment || state.pending
+          || payload.sourceKey !== assessmentKey(state.assessment)) return false;
+      try { validateSection(payload.kind, payload.data, state.assessment); } catch { return false; }
+      state = {...state, sections: {...state.sections, [payload.kind]: {
+        sourceKey: payload.sourceKey, data: clone(payload.data), createdAt: now,
+      }}};
+    } else if (command === "clearSection") {
+      if (!SECTION_KINDS.includes(payload.kind)) return false;
+      const sections = {...state.sections}; delete sections[payload.kind]; state = {...state, sections};
     } else if (command !== "get") throw new Error("Unsupported workspace action.");
     this.states.set(token, state);
     return command === "saveAssessment" ? true : clone(state);

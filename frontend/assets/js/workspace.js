@@ -1,3 +1,4 @@
+import {assessmentKey} from "./report-state.js";
 import {FICTIONAL_APPLICANT, isExactFictionalApplicant} from "./contract.js";
 import {validateAssessmentResponse} from "./api.js";
 import {WorkspaceStore, emptyState, validToken, WORKSPACE_TTL_MS} from "./workspace-worker.js";
@@ -33,7 +34,7 @@ function connectWorker(WorkerImpl, token, timeoutMs) {
   // WebIDL reads this getter only when the extended-lifetime option is recognized.
   let extendedLifetimeRecognized = false;
   const worker = new WorkerImpl(new URL("./workspace-worker.js", import.meta.url), {
-    type: "module", name: "revive-s4-volatile-v3", credentials: "omit",
+    type: "module", name: "revive-s7-volatile-v4", credentials: "omit",
     get extendedLifetime() { extendedLifetimeRecognized = true; return true; },
   });
   if (!extendedLifetimeRecognized) { worker.port.close(); return null; }
@@ -147,6 +148,10 @@ export async function createWorkspace({storage = getStorage(), SharedWorkerImpl 
       } else forgetDemo();
       return true;
     },
+    async saveSection(kind, data, assessment) {
+      return Boolean(await call("saveSection", {kind, data, sourceKey: assessmentKey(assessment)}));
+    },
+    async clearSection(kind) { return call("clearSection", {kind}); },
     async invalidate() { mutationEpoch++; forgetDemo(); return call("invalidate"); },
     async clear() { mutationEpoch++; forgetDemo(); return call("clear"); },
     async setModelVersion(version) {

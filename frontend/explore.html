@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
-  <title>Evidence Priority · REVIVE</title>
+  <title>Evidence &amp; Alternatives · REVIVE</title>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="assets/js/evidence.js"></script>
@@ -25,7 +25,8 @@
 <a class="nav-link" href="assessment.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg><span>Loan Assessment</span></a>
 <a class="nav-link" href="results.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Assessment Results</span></a>
 <a class="nav-link" href="stability.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l4-5 4 3 4-7"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="9" r="1"/><circle cx="16" cy="12" r="1"/></svg><span>Decision Stability</span></a>
-<a class="nav-link is-current" href="explore.html" data-page-link aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11M14 13h2m-8 5h8"/></svg><span>Evidence Priority</span><span class="nav-current-dot" aria-hidden="true"></span></a>
+<a class="nav-link is-current" href="explore.html" data-page-link aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11M14 13h2m-8 5h8"/></svg><span>Evidence &amp; Alternatives</span><span class="nav-current-dot" aria-hidden="true"></span></a>
+<a class="nav-link" href="report.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h8M8 20h5"/></svg><span>Decision Report</span></a>
         <div class="rail-workspace">
           <span class="workspace-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <p class="small-label">EDUCATIONAL MODE</p>
@@ -38,7 +39,7 @@
     </aside>
     <div class="workspace-main">
       <header class="masthead">
-        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Evidence Priority</strong></div>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Evidence &amp; Alternatives</strong></div>
         <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
       </header>
       <main id="main-content" class="page-content" tabindex="-1">
@@ -47,6 +48,7 @@
           <div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> EVIDENCE PRIORITY</p><h1 id="page-title">The evidence.<br>The next step.</h1><p class="page-description">See what the current evidence permits, what needs clarification, and which checks to address first.</p></div>
           <button id="refresh-evidence" class="button button-secondary" type="button" disabled>Refresh evidence</button>
         </section>
+        <nav class="explore-section-nav" aria-label="Evidence and loan comparison sections"><a class="button button-secondary" href="#evidence-content">Evidence priorities</a><a class="button button-secondary" href="#responsible-alternatives">Loan comparisons</a><a class="button button-secondary" href="report.html">Open Decision Report</a></nav>
         <p id="evidence-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         <div id="evidence-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
         <section id="evidence-loading" class="state-panel" aria-labelledby="evidence-loading-title" aria-busy="true"><p class="small-label">YOUR CURRENT EVIDENCE</p><h2 id="evidence-loading-title">Finding the next check…</h2><p>Opening the available fictional inputs and checking what each finding affects.</p></section>
@@ -60,6 +62,24 @@
           </div>
           <section id="evidence-context" class="evidence-context-panel" aria-label="Evidence policy and research context"></section>
         </div>
+        <section id="responsible-alternatives" class="alternatives-section" aria-labelledby="alternatives-heading">
+          <div class="alternatives-heading"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> RESPONSIBLE LOAN ALTERNATIVES</p><h2 id="alternatives-heading">A smaller amount.<br>A different monthly picture.</h2><p>Compare supported, smaller hypothetical amounts against the original request. Keep the borrowing need and the financial trade-off in view.</p></div><span class="label-tag">Illustrative financial comparisons</span></div>
+          <p id="alternatives-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div id="alternatives-feedback" class="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <section id="alternatives-loading" class="state-panel" aria-labelledby="alternatives-loading-title" aria-busy="true"><p class="small-label">THE ORIGINAL COMES FIRST</p><h3 id="alternatives-loading-title">Opening the original inputs…</h3><p>Finding the current application before any financial comparison is requested.</p></section>
+          <section id="alternatives-empty" class="state-panel" tabindex="-1" aria-labelledby="alternatives-empty-title" hidden><p class="small-label">NO CURRENT APPLICATION</p><h3 id="alternatives-empty-title">Start with fictional details.</h3><p>There are no recoverable original inputs to compare. Nothing is assumed or reconstructed.</p><div class="button-row"><a class="button button-primary" href="assessment.html">Return to Assessment</a><a class="button button-secondary" href="assessment.html#fictional-demo">Load the fictional demo</a></div><p class="microcopy">Manual inputs use the existing volatile workspace. If that handoff is unavailable or expires, enter the fictional inputs again; no manual profile is stored to recover it.</p></section>
+          <section id="alternatives-error" class="state-panel error-state" tabindex="-1" aria-labelledby="alternatives-error-title" role="alert" hidden><p class="small-label">COMPARISON UNAVAILABLE</p><h3 id="alternatives-error-title">We couldn’t complete the comparison.</h3><p id="alternatives-error-message">Check the original evidence and local backend, then retry. No fallback comparison has been invented.</p><div class="button-row"><button id="retry-alternatives" class="button button-primary" type="button">Try again</button><a class="button button-secondary" href="assessment.html">Review original inputs</a></div></section>
+          <div id="alternatives-content" tabindex="-1" hidden>
+            <section id="alternatives-baseline" class="alternatives-baseline" aria-label="Original financial comparison"></section>
+            <form id="alternatives-form" class="alternatives-form" action="explore.html" method="post" autocomplete="off" aria-labelledby="alternatives-form-heading">
+              <div><p class="small-label">DECLARE THE FICTIONAL BORROWING NEED</p><h3 id="alternatives-form-heading">How much would meet the need?</h3><p>Enter the minimum useful amount yourself. Comparisons stay at or above that need and below the original request, within observed loan-amount support.</p></div>
+              <div id="alternatives-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+              <div class="field"><label for="minimum-financing-need">Minimum borrowing need · USD</label><input id="minimum-financing-need" name="minimum_financing_need_usd" type="number" inputmode="decimal" min="0.01" step="any" required aria-describedby="minimum-financing-need-help error-minimum-financing-need"><p id="minimum-financing-need-help" class="field-help">Use a known fictional need greater than zero. A smaller amount may leave the original funding need unmet; it is not automatically a better choice.</p><p id="error-minimum-financing-need" class="field-error"></p></div>
+              <div class="alternatives-form-actions"><button id="compare-alternatives" class="button button-primary" type="submit" disabled>Compare smaller amounts <span aria-hidden="true">→</span></button><p>36 months · assumed 12% nominal annual reducing-balance APR · fees excluded. This is not a lender quotation.</p></div>
+            </form>
+            <section id="alternatives-results" class="alternatives-results" tabindex="-1" aria-label="Original versus smaller hypothetical loan comparisons" hidden></section>
+          </div>
+        </section>
       </main>
       <footer class="page-footer"><span>Research, with its limits in view.</span><span>REVIVE <span aria-hidden="true">/</span> Fictional educational use</span></footer>
     </div>

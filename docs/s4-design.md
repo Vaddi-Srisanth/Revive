@@ -24,12 +24,13 @@ On narrow screens, collapse the sidebar into an accessible navigation control.
 | Loan Assessment | assessment.html | S4 |
 | Results | results.html | S4 |
 | Decision Stability | stability.html | S5 |
-| Evidence Priority | explore.html | S6 only; alternatives require separate S7 implementation |
+| Evidence & Alternatives | explore.html | S6 evidence preserved; S7 finance-only comparisons |
 | Decision Report | report.html | S7 |
 
 Use HTML/CSS and vanilla JavaScript with Fetch, event listeners and DOM updates.
 S4 completes the first three pages; accepted S5 adds Decision Stability as the
-fourth functional page and active S6 adds Evidence Priority as the fifth.
+fourth functional page and accepted S6 adds Evidence Priority as the fifth.
+Active S7 extends Explore and adds Decision Report as the sixth functional page.
 Preserve shared navigation, tokens, metadata integration and
 the established assessment/result and direct-load-empty patterns. Verify mobile layout, keyboard access, stale-result invalidation,
 and 422/503/timeout states. Keep fictional demo state scoped to the active
@@ -53,9 +54,9 @@ The proposed structure is `frontend/{index,assessment,results}.html`,
 `workspace.js` with a volatile `workspace-worker.js`, plus one script per page
 under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
 That completed S4 boundary excluded later pages. S5 `stability.html` is now
-accepted at `ca32624155d825d8604e2107029bf6da5f212b1f`; the owner authorizes the
-S6 `explore.html` extension below. S7 remains inactive. Do not modify the frozen
-model or existing S3 assessment contracts.
+accepted at `ca32624155d825d8604e2107029bf6da5f212b1f`, and S6 at
+`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. The owner authorizes the S7 Explore/
+Report extension below. Do not modify the frozen model or existing S3–S6 contracts.
 
 Verify a fictional browser assessment against a direct local API response,
 metadata failure, loading, field validation/422, missing evidence, unfamiliar
@@ -125,8 +126,9 @@ units for every visual; do not imply a smooth response curve or confidence
 interval from one measured scenario. Missing/withheld quantities never become
 zero or an empty bar that looks like zero risk.
 
-The baseline comes from the existing S4 workspace; scenario controls/results stay
-only in lab-page memory and never overwrite its saved assessment. Reset restores
+The baseline comes from the existing S4 workspace; controls remain page-local,
+and a genuine comparison may use only the S7 bounded volatile report-section
+handoff. It never overwrites the saved assessment or enters durable storage. Reset restores
 baseline controls; edits, newer requests, expiry, model/baseline changes and exit
 invalidate late responses. Refresh resets hypothetical state. Direct loads without
 a recoverable baseline show an honest empty state with Assessment/demo links. If
@@ -134,15 +136,15 @@ manual cross-page handoff is unsupported, explain the privacy limitation; do not
 serialize a manual/scenario profile to recover it. Only the exact labeled S4
 fictional fixture may use its existing expiring session fallback. Record actual
 verification in status.md. S5's local commit and owner acceptance are complete;
-active S6 remains subject to its own review and stop-before-commit gate below.
+S6 is accepted, and active S7 has its own stop-before-commit gate below.
 
 ## S6 Evidence Priority extension — November 14, 2026
 
-`explore.html` is a native REVIVE Evidence Priority page: the same five colors,
+The accepted S6 `explore.html` Evidence Priority uses the same five colors,
 Instrument fonts, light surfaces, shared sidebar/mobile navigation, 8px spacing,
 buttons, accessible focus and safe DOM rendering. Add only the fifth functional
-page link; no interactive alternatives/report placeholders. S7 may be mentioned
-as future scope without apparently working loan-offer controls.
+page link at the S6 checkpoint. S7 extends this page and adds only genuinely
+functional finance/report controls as specified below; no fake loan-offer widgets.
 
 Lead with the current original assessment or a clearly unscored valid typed
 draft. Explain that evidence readiness is not a prediction, a low/high risk
@@ -168,9 +170,61 @@ timeout/network/unavailable/malformed/version failures need clear feedback,
 focus/announcements and retry/correction paths. No recoverable input yields an
 honest direct-load empty state, with Assessment and fictional-demo navigation.
 
-Keep rankings page-local and the original unchanged. Refresh recomputes only
+Keep the original unchanged. S6 originally kept rankings page-local; S7 may
+hand off a genuine current response through the bounded volatile section store
+for reporting, without durable profile/rank storage. Refresh recomputes only
 recoverable current inputs. Preserve volatile manual data and the exact-fictional
 15-minute session fallback; do not broaden durable storage for draft or ranking
 recovery. Reset, expiry, replaced inputs, newer work, context change and navigation
 invalidate old responses. Verify actual desktop/mobile renderings, keyboard and
-safe returned-text behavior, and stop for owner review before committing S6.
+safe returned-text behavior. S6's local commit is accepted; S7 preserves these
+rules and stops for its own owner review before committing.
+
+## S7 finance comparisons and printable report — November 14, 2026
+
+Extend Explore as Evidence & Alternatives, preserving S6 cards and adding clear
+section links. Add `report.html` as a sixth native REVIVE page. Keep the exact
+approved light theme, five-color palette, Instrument typography, shared navigation,
+spacing, buttons and focus/announcement patterns. No framework migration, fake
+charts, decorative disabled interactions or unrelated visual redesign.
+
+Require an explicit positive minimum borrowing need before requesting smaller
+amount comparisons. Explain deterministic supported amounts, the original request
+and the reduced-financing tradeoff. Show the original and actual alternative EMI,
+cost, existing debt, burden, illustrative policy and signed differences in readable
+USD/month and percentage-point units. Keep the 36-month/12% nominal reducing-
+balance/fees-excluded/40% illustrative assumptions in view. The rate is not a
+lender quotation and no row is an optimal or bank-approved offer.
+
+This S7 design is finance-only for candidates. State alternative historical risk
+not computed; preserve original risk or genuine S5 sensitivity separately.
+Partial EMI-only/null-burden comparisons, unsupported cautions and no-valid-
+smaller-amount outcomes must be explicit. Invalid need/input, loading, timeout,
+offline/malformed/version error and retry controls follow existing patterns and
+never manufacture a comparison or allow stale values to appear current.
+
+The report reads like a careful fictional assessment record, with original input,
+date/model, actual risk or WITHHELD, policy reasons, finance, S6 evidence and any
+genuinely available current sensitivity/alternative sections. Identify source
+dates/context and missing, stale, lost or unavailable sections. Retain historical
+US funded/resolved 36-month, noncausal and demo-only limitations. Do not invent
+analysis, audit certification, real-person identity or approval language.
+Previously verified offline output keeps an explicit original date/status and
+must not be claimed as freshly checked.
+
+Provide a visible accessible Print / Save as PDF action using browser printing.
+The print stylesheet removes navigation/buttons, preserves text/financial and
+evidence tables/section-availability messages, and uses suitable page breaks and
+legible contrast/margins. Verify the actual print action and preview with current
+fictional data; no new PDF library, external transmission or report database.
+
+Full navigation can use only a bounded RAM section handoff for the latest genuine
+evidence, sensitivity and alternatives, each at most 64KiB, bound to current
+original/draft identity, model/policy, source timestamp, the existing 15-minute
+lease and section freshness. Source changes, reset, expiry or version mismatch
+invalidate sections and late writes; printing rechecks original identity/expiry.
+No new section, hypothetical profile or report is serialized into durable browser
+storage, URLs or the exact-fictional original-workflow fallback. Unsupported or
+lost worker state gives honest missing sections. Verify safe text, keyboard,
+desktop/mobile and report/print output, then stop before committing S7. S8 and
+public publication/deployment remain separately authorized future work.

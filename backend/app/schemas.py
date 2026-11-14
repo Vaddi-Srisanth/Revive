@@ -310,3 +310,116 @@ class EvidenceReviewResponse(VersionedResponse):
         if self.evidence_status == "SUFFICIENT" and (self.items or self.missing_fields):
             raise ValueError("sufficient evidence cannot have unresolved issues")
         return self
+
+
+# S7 finance-only amount comparisons are distinct from the unrouted S0
+# model-scored alternative proposal. All prior request/response shapes remain.
+AmountOptionId = Literal["original", "amount_90pct", "amount_80pct", "minimum_need"]
+
+
+class AmountComparisonRequest(Contract):
+    application: AssessmentRequest
+    minimum_financing_need_usd: PositiveNumber
+    max_candidates: Annotated[int, Field(ge=1, le=3)] = 3
+    assessment_id: OpaqueReference | None = None
+    expected_model_version: Annotated[Text, Field(max_length=128)]
+    expected_policy_version: Annotated[Text, Field(max_length=128)]
+    request_id: OpaqueReference
+
+    @model_validator(mode="after")
+    def check_minimum_need(self) -> Self:
+        amount = self.application.loan_amnt
+        if amount is not None and self.minimum_financing_need_usd > amount:
+            raise ValueError("minimum financing need must not exceed the original requested amount")
+        return self
+
+
+class AmountComparisonDelta(Contract):
+    loan_amnt_usd: float | None
+    emi_usd: float | None
+    combined_burden_pp: float | None
+    total_interest_usd: float | None
+    total_repaid_usd: float | None
+
+
+class AmountComparisonOption(Contract):
+    option_id: AmountOptionId
+    label: Text
+    loan_amnt: PositiveNumber | None
+    term_months: Term36 = 36
+    illustrative_apr: Literal[0.12] = 0.12
+    emi_usd: PositiveNumber | None
+    existing_monthly_debt_usd: NonnegativeNumber | None
+    combined_burden_pct: NonnegativeNumber | None
+    total_interest_usd: NonnegativeNumber | None
+    total_repaid_usd: PositiveNumber | None
+    eligibility: Eligibility
+    loan_amount_supported: bool | None
+    missing_fields: Annotated[list[EvidenceField], Field(max_length=9)]
+    support_warnings: Annotated[list[Text], Field(max_length=24)]
+    assumptions: Annotated[list[Text], Field(max_length=8)]
+    tradeoffs: Annotated[list[Text], Field(max_length=8)]
+    delta: AmountComparisonDelta
+    policy_changed: bool
+
+    @model_validator(mode="after")
+    def check_financial_availability(self) -> Self:
+        present = self.loan_amnt is not None
+        if any((value is not None) != present
+               for value in (self.emi_usd, self.total_interest_usd, self.total_repaid_usd)):
+            raise ValueError("payment and cost availability must match the known loan amount")
+        if not present and self.combined_burden_pct is not None:
+            raise ValueError("combined burden requires a known loan amount")
+        if self.option_id != "original" and (not present or self.loan_amount_supported is not True):
+            raise ValueError("a generated amount must be positive and inside observed loan support")
+        return self
+
+
+class AmountComparisonResponse(VersionedResponse):
+    method: Literal["bounded-smaller-amounts-v1"] = "bounded-smaller-amounts-v1"
+    alternatives_policy_version: Literal["amount-comparison-v1"] = "amount-comparison-v1"
+    model_version: Annotated[Text, Field(max_length=128)]
+    assessment_policy_version: Annotated[Text, Field(max_length=128)]
+    assessment_id: OpaqueReference | None
+    request_id: OpaqueReference
+    prediction_not_run: Literal[True] = True
+    risk_comparison_status: Literal["NOT_COMPUTED"] = "NOT_COMPUTED"
+    minimum_financing_need_usd: PositiveNumber
+    max_candidates: Annotated[int, Field(ge=1, le=3)]
+    comparison_status: Literal["AVAILABLE", "INCOMPLETE", "NO_VALID_ALTERNATIVES"]
+    baseline: AmountComparisonOption
+    alternatives: Annotated[list[AmountComparisonOption], Field(max_length=3)]
+    no_valid_alternatives: bool
+    reasons: Annotated[list[Text], Field(max_length=8)]
+    assumptions: Annotated[list[Text], Field(max_length=8)]
+    limitations: Annotated[list[Text], Field(max_length=8)]
+
+    @model_validator(mode="after")
+    def check_comparison_consistency(self) -> Self:
+        if self.baseline.option_id != "original" or self.baseline.policy_changed:
+            raise ValueError("the baseline must be the unchanged original option")
+        if len(self.alternatives) > self.max_candidates:
+            raise ValueError("generated alternatives exceed the requested bound")
+        if self.no_valid_alternatives != (not self.alternatives):
+            raise ValueError("the no-alternative flag must match the actual options")
+        amounts = [item.loan_amnt for item in self.alternatives]
+        if amounts != sorted(set(amounts), reverse=True):
+            raise ValueError("alternative amounts must be unique and ordered largest first")
+        if len({item.option_id for item in self.alternatives}) != len(self.alternatives):
+            raise ValueError("alternative option identifiers must be unique")
+        original = self.baseline.loan_amnt
+        for item in self.alternatives:
+            if original is None or not self.minimum_financing_need_usd <= item.loan_amnt < original:
+                raise ValueError("alternatives must be smaller and meet the stated minimum need")
+            if item.option_id == "original":
+                raise ValueError("the original cannot also be a generated alternative")
+            if item.policy_changed != (item.eligibility.status != self.baseline.eligibility.status):
+                raise ValueError("policy-change flags must reflect the returned statuses")
+        incomplete = self.baseline.combined_burden_pct is None
+        if self.comparison_status == "AVAILABLE" and (incomplete or not self.alternatives):
+            raise ValueError("available comparisons require alternatives and complete finance")
+        if self.comparison_status == "INCOMPLETE" and not incomplete:
+            raise ValueError("incomplete comparisons must have unavailable combined burden")
+        if self.comparison_status == "NO_VALID_ALTERNATIVES" and self.alternatives:
+            raise ValueError("the empty state cannot contain generated alternatives")
+        return self
