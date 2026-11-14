@@ -1,4 +1,4 @@
-"""Serve the S4 frontend and three existing S3 routes on loopback only.
+"""Serve the S4-S6 frontend and approved S3/S6 routes on loopback only.
 
 Run from any directory with ``python scripts/serve_frontend.py``. This is a
 local educational development helper, not a public deployment server.
@@ -31,6 +31,7 @@ STATIC_TYPES = {
 }
 GET_ROUTES = frozenset({"/health", "/api/v1/metadata"})
 ASSESS_ROUTE = "/api/v1/assess"
+POST_ROUTES = frozenset({ASSESS_ROUTE, "/api/v1/evidence/priority"})
 
 
 def backend_address(api_url: str) -> tuple[str, int]:
@@ -188,7 +189,7 @@ def create_server(
                     self._proxy(path)
                 return
             if path.startswith("/api/"):
-                self._error(404, "ROUTE_NOT_FOUND", "This API route is not available in S4.")
+                self._error(404, "ROUTE_NOT_FOUND", "This API route is not available in the current slice.")
                 return
             try:
                 candidate = (root / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
@@ -218,8 +219,8 @@ def create_server(
             path = self._request_path()
             if path is None:
                 return
-            if path != ASSESS_ROUTE:
-                self._error(405, "METHOD_NOT_ALLOWED", "Only the S3 assessment route accepts POST.")
+            if path not in POST_ROUTES:
+                self._error(405, "METHOD_NOT_ALLOWED", "Only implemented assessment and evidence routes accept POST.")
                 return
             if self.headers.get("Transfer-Encoding"):
                 self._error(400, "INVALID_REQUEST", "Transfer encoding is not supported.")

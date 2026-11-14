@@ -40,7 +40,7 @@ def request(server, path, method="GET", body=None, headers=None):
 def frontend(tmp_path):
     root = tmp_path / "frontend"
     root.mkdir()
-    for page in ("index", "assessment", "results"):
+    for page in ("index", "assessment", "results", "stability", "explore"):
         (root / f"{page}.html").write_text(f"<!doctype html><title>Synthetic {page}</title>")
     (root / "assets").mkdir()
     (root / "assets" / "app.js").write_text("// Synthetic test asset\n")
@@ -83,6 +83,8 @@ def upstream():
                 self._send(200, b"<html>not JSON</html>", "text/html")
             elif body == b"unavailable":
                 self._send(503, b'{"error":{"code":"MODEL_UNAVAILABLE"}}')
+            elif body == b"mismatch":
+                self._send(409, b'{"error":{"code":"EVIDENCE_CONTEXT_CHANGED"}}')
             elif body == b"invalid":
                 self._send(422, b'{"detail":[{"type":"synthetic_validation_error"}]}')
             else:
@@ -99,8 +101,8 @@ def local(frontend, upstream):
         yield proxy
 
 
-@pytest.mark.parametrize("path", ["/", "/index.html", "/assessment.html", "/results.html"])
-def test_three_pages_and_privacy_headers(local, path):
+@pytest.mark.parametrize("path", ["/", "/index.html", "/assessment.html", "/results.html", "/stability.html", "/explore.html"])
+def test_implemented_pages_and_privacy_headers(local, path):
     status, headers, body = request(local, path)
     assert status == 200 and body.startswith(b"<!doctype html>")
     assert "no-store" in headers["Cache-Control"]
@@ -266,3 +268,39 @@ def test_concurrent_module_connections_survive_an_accept_loop_gap(frontend):
         for connection in connections:
             connection.close()
         server.server_close()
+
+
+@pytest.mark.parametrize(("body", "expected"), [
+    (b'{"application":{"fictional":true,"dti":0},"request_id":"synthetic-evidence"}', 200),
+    (b"invalid", 422), (b"unavailable", 503), (b"mismatch", 409),
+])
+def test_s6_evidence_proxy_preserves_body_context_errors_and_privacy(local, upstream, body, expected):
+    path = "/api/v1/evidence/priority"
+    status, headers, content = request(local, path, "POST", body, {
+        "Content-Type": "application/json", "Cookie": "synthetic-cookie=ignore",
+        "Authorization": "synthetic-not-a-real-credential",
+    })
+    assert status == expected and json.loads(content)
+    assert "no-store" in headers["Cache-Control"]
+    method, forwarded_path, forwarded_body, forwarded_headers = upstream[1][-1]
+    assert (method, forwarded_path, forwarded_body) == ("POST", path, body)
+    assert "Cookie" not in forwarded_headers and "Authorization" not in forwarded_headers
+
+
+@pytest.mark.parametrize(("body", "headers", "expected"), [
+    (b"{}", {"Content-Type": "text/plain"}, 415),
+    (b" " * (MAX_BODY_BYTES + 1), {"Content-Type": "application/json"}, 413),
+    (b"{}", {"Content-Type": "application/json", "Transfer-Encoding": "chunked"}, 400),
+])
+def test_s6_evidence_transport_limits_never_reach_upstream(local, upstream, body, headers, expected):
+    assert request(local, "/api/v1/evidence/priority", "POST", body, headers)[0] == expected
+    assert upstream[1] == []
+
+
+def test_s6_route_rejects_queries_get_and_s7(local, upstream):
+    assert request(local, "/api/v1/evidence/priority?request=synthetic", "POST", b"{}",
+                   {"Content-Type": "application/json"})[0] == 400
+    assert request(local, "/api/v1/evidence/priority")[0] == 404
+    assert request(local, "/api/v1/alternatives", "POST", b"{}",
+                   {"Content-Type": "application/json"})[0] == 405
+    assert upstream[1] == []

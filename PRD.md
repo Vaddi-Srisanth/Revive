@@ -1,7 +1,7 @@
 # REVIVE — Product Requirements Document (PRD)
 
 **Document ID:** REVIVE-PRD-001  
-**Status:** Approved product baseline; S4 accepted and S5 implementation authorized. Current executed evidence is recorded in status.md; scientific limitations remain explicit.
+**Status:** Approved product baseline; S0–S5 accepted through commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority implementation is authorized; stop for owner review before committing. Current executed evidence is recorded in status.md; scientific limitations remain explicit.
 **Version:** 1.0 | **Date:** 2026-11-11  
 **Product name:** REVIVE — Explainable Loan Eligibility & Repayment Risk Intelligence  
 **Ownership:** Four-person hackathon team; designate a product/integration owner before code starts.  
@@ -28,7 +28,7 @@ REVIVE is **not a bank, not a real lending/underwriting service, and not an Indi
 
 Unlike a prediction-only model dashboard, REVIVE connects a single applicant input contract to three genuinely interactive analysis tools:
 - **Decision Stability Lab:** recomputes the actual trained model under consistent financial scenarios and displays the policy outcome, probability change in percentage points, and out-of-distribution cautions.
-- **Evidence Priority:** identifies missing *supported* features and ranks evidence requests by measured downstream decision sensitivity, with benchmarked acquisition strategies. Not merely a required-field warning.
+- **Evidence Priority:** ranks missing, unsupported and clarification findings with a versioned deterministic decision-impact policy. It distinguishes blocked risk/financial outputs, support review and informational preprocessing, explains each action, and uses stable ties. This is transparent rules, not measured value of information or feature importance.
 - **Responsible Alternatives:** compares 36-month loan amounts based on payment affordability, total borrowing costs and descriptive model sensitivity, without claiming loan restructuring is causally effective.
 
 ## 2. Users, jobs, and constraints
@@ -56,7 +56,7 @@ Priority scale: **P0** required for core end-to-end deployment; **P1** signature
 | P-06 | P0 | Public deployment | Live frontend calls live FastAPI; /health and /docs reachable; sample valid case tested |
 | P-07 | P0 | Evidence and prediction test coverage | Automated tests cover schema, output, pipeline integrity and deployed API |
 | P-08 | P1 | Decision Stability Lab | Scenario changes invoke actual model; DTI/debt dependencies recomputed; non-causal labels |
-| P-09 | P1 | Evidence Priority | At least one validated ranking method, distinct from mandatory-field completeness; meaningful offline benchmark |
+| P-09 | P1 | Evidence Priority | Tested deterministic priority by actual output dependencies, support and policy findings; stable ties, affected outputs and next actions; no fabricated quantitative impact |
 | P-10 | P1 | Responsible Alternatives | Computes EMI, interest, affordability for allowed 36-month candidates; rejects infeasible cases; prevents zero-loan trivial solution |
 | P-11 | P1 | Explanations | SHAP if verified and resourced; otherwise a transparent documented non-SHAP explanation and no SHAP claims |
 | P-12 | P1 | Decision report | Displays inputs, assumptions, score provenance, rule findings, next evidence request and feasible alternatives |
@@ -100,7 +100,7 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 2. Completes financial details and credit-history fields; clearly sees required versus verification-needed labels.
 3. Clicks **Assess loan**; backend validates, uses real pipeline and policy module, displays risk and eligibility **in separate panels**.
 4. Opens **Stability Lab**, changes the hypothetical loan amount, annual income or explicitly selected existing-DTI assumption; the backend recomputes related debt measures. Compare actual baseline/scenario API results with signed USD and percentage-point differences, assumptions and support warnings. The original assessment stays intact; hypothetical results remain page-local.
-5. Marks a supported field as unknown; **Evidence Priority** ranks which missing field should be checked next, with a reason (estimated effect on decision stability) and uncertainty disclaimer.
+5. Marks evidence unknown or opens a valid incomplete draft; **Evidence Priority** ranks actual missing/support/policy findings, explains which outputs are blocked or need review, and links to the relevant Assessment control. Missing evidence is not labelled high credit risk.
 6. Restores the verified value; assessment recomputes; report records why status changed.
 7. Opens **Alternatives**; sees candidate 36-month amount scenarios, EMI, total interest, illustrative burden, possible policy review, and descriptive predicted risk changes.
 8. Exports or copies a decision report; no false approval letter.
@@ -117,7 +117,7 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 
 **ML:** held-out 2014 ROC-AUC, average precision, Brier score, calibration plot, confusion matrix at validation-selected operating threshold; performance reported with true population denominator; no fabricated thresholds or metrics. Success is **credible measured performance** rather than an invented target of >95% accuracy.
 
-**Evidence Priority:** benchmark against at least a random or naive acquisition policy on held-out records with artificially masked observed values; report acquisition cost/coverage and effect on decision stability.
+**Evidence Priority:** the owner-approved S6 scope is a deterministic decision-impact policy, verified with exact synthetic ordering tests and fictional API/UI cases. It must go beyond a missing-fields list by explaining financial dependencies, risk blocking, support concerns, illustrative policy and nonblocking notes. The original masked-data sensitivity-acquisition experiment remains a future research protocol in ML_RESEARCH, **NOT RUN**; no empirical acquisition superiority, feature importance, probability-impact or value-of-information claim is made.
 
 **Stability:** show actual recorded score changes and policy flips for tested scenarios, guard against unsupported values; do not imply causation.
 

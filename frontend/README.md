@@ -1,6 +1,7 @@
-# REVIVE browser frontend — S4–S5 local review
+# REVIVE browser frontend — S4–S6 local review
 
-Four real HTML pages use the unchanged S3 FastAPI service:
+Five real HTML pages use the existing S3 assessment service and additive S6
+evidence-policy route:
 
 - `index.html`: Overview, health, live model metadata and research scope.
 - `assessment.html`: all 11 model fields, fixed 36 months, debt/DTI source,
@@ -9,6 +10,8 @@ Four real HTML pages use the unchanged S3 FastAPI service:
   server-calculated affordability, evidence, warnings and provenance.
 - `stability.html`: original-versus-hypothetical model sensitivity, financial
   assumptions, genuine API comparison, signed USD/pp differences and reset.
+- `explore.html`: server-derived Evidence Priority with deterministic reasons,
+  affected outputs, correction actions and complete/incomplete/support states.
 
 ## Run locally
 
@@ -17,7 +20,7 @@ Do not reuse a copied Windows virtual environment on macOS. No npm install or
 frontend build is required. From the repository root, use two terminals:
 
 ```bash
-# Terminal 1: unchanged backend; no financial request access logging
+# Terminal 1: existing assessment plus S6 evidence; no financial access logging
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 
 # Terminal 2: frontend-only static root + exact S3 route proxy
@@ -26,7 +29,7 @@ python scripts/serve_frontend.py --port 8080 --api-url http://127.0.0.1:8000
 
 Open [the local Overview](http://127.0.0.1:8080/). Serve over HTTP rather than
 opening HTML with file://. The helper binds only to loopback, prevents repository
-exposure/path escapes, forwards only health/metadata/assess and uses no-store
+exposure/path escapes, forwards only health/metadata/assess/evidence-priority and uses no-store
 responses. This helper is for local educational review, not public deployment.
 
 ## Privacy and cross-page behavior
@@ -87,6 +90,52 @@ an empty state with Assessment/demo links. Unsupported manual cross-page handoff
 has the same documented privacy limitation; it does not broaden fictional-only
 session storage. This is model sensitivity, not causal evidence or a credit offer.
 
+## Evidence Priority policy and lifecycle
+
+The fifth page reads the current original assessment or a recoverable valid typed
+incomplete draft; it does not read hypothetical S5 scenario values. Draft review
+is explicitly unscored. It sends one bounded request to
+`POST /api/v1/evidence/priority`, reusing the exact assessment application schema
+and current model/policy metadata, plus fresh request and optional original
+assessment references. The response must match the current source/context.
+
+The backend method `decision-impact-policy-v1` / policy `evidence-impact-v1`
+performs no model prediction, candidate sampling or missing-value guessing.
+It reuses existing completeness, support and affordability definitions:
+
+1. `BLOCKING` findings before `REVIEW`, then `INFORMATIONAL`.
+2. Within a tier, more unavailable financial outputs (EMI/combined burden) first.
+3. Remaining ties use canonical model-feature order, then issue code; the
+   combined-burden policy record follows feature findings for tie-breaking.
+
+Each genuine finding names the field/issue, priority, reason, affected outputs
+and their effects, source and correction action. Known zeroes are valid. Missing
+loan/income/debt dependencies are not assumed zero; supported optional Unknown
+employment and fitted utilisation imputation remain caveats. Unsupported category
+withholding differs from numeric-support review. A burden-policy finding is not
+invented missing evidence. No numeric feature-importance, expected risk change,
+economic value of information or acquisition-benchmark superiority is claimed.
+
+The nine-input completeness count measures normalized required evidence presence,
+not authenticity, accuracy or support. `risk_evidence_status=READY` means that
+evidence permits assessment, not that inference ran; `prediction_not_run` is true.
+Only an actual assessment response supplies a historical risk probability.
+Supplying evidence never guarantees policy PASS, approval or reduced risk.
+
+The UI distinguishes `SUFFICIENT`, `NEEDS_EVIDENCE`, `NEEDS_REVIEW` and
+`INFORMATIONAL`. Invalid numeric/types or inconsistent financial inputs remain
+422 correction errors, without silently becoming successful null drafts. Missing
+trusted support/model is a 503; changed expected model/policy is a 409. Timeout,
+network and malformed responses show recovery guidance with no fabricated ranks.
+
+Evidence output stays in page memory and does not replace or persist the original.
+Refresh recomputes recoverable current inputs; reset, expiry, source replacement,
+newer requests, context changes and page exit invalidate old work. No recoverable
+input gives an honest empty state. Manual browser handoff limitations remain;
+only the exact approved fictional demo uses its existing expiring session fallback.
+Use Assessment correction links and reassess known fictional facts. There is no
+document authentication, real bureau integration, S7 alternative or report control.
+
 ## Verification
 
 ```bash
@@ -96,8 +145,9 @@ python -m pip check
 node --test tests/frontend/*.test.mjs
 ```
 
-Native macOS arm64 Python 3.13.3 and Node 26 were used for this review. Tests use
-synthetic fixtures only. Real browser-to-model verification uses the trusted
+Use native macOS arm64 Python 3.13.3 and Node 26 with the pinned specifications;
+actual executed versions/results belong in status.md. Tests use synthetic
+fixtures only. Real browser-to-model verification uses the trusted
 hash-verified frozen artifact and the fictional example; it is not a new model
 evaluation and does not reopen the 2014 holdout.
 
@@ -105,8 +155,8 @@ The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
 navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
 are part of the review. No formal assistive-technology audit or broad browser
-certification is claimed. S6–S7, public hosting and Kaggle publication are absent.
-S4 implementation and local product-quality verification have been accepted.
-S5 implementation and local verification remain uncommitted for owner review;
-see status.md for actual test results and recorded fictional comparisons.
-Public hosting, Kaggle publication and later slices require separate approval.
+certification is claimed. S0–S5 and their local product-quality verification have
+been accepted through S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`.
+S6 is implemented and verified locally, and remains uncommitted for owner review;
+see status.md for actual results and fictional evidence examples. S7, public
+hosting and Kaggle publication require separate approval.

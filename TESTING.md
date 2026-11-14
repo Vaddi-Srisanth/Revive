@@ -25,7 +25,7 @@
 | P-06 public URL | DEP-01…DEP-04 | S4/S8 |
 | P-07 evidence coverage | CI-01, complete gate | All |
 | P-08 stability | STAB-01…STAB-12 | S5 |
-| P-09 evidence priority | EVID-01…EVID-08 | S6 |
+| P-09 evidence priority | EVID-01…EVID-12 | S6 |
 | P-10 alternatives | ALT-01…ALT-10 | S7 |
 | P-11 explainability | EXPL-01…EXPL-03 if added | P1/P2 |
 | P-12 report | REP-01…REP-06 | S7 |
@@ -121,20 +121,32 @@ held-out 2014 stability benchmark is **deferred / NOT RUN** under the owner's
 sealed-holdout restriction. S5 runtime parity and synthetic tests are functional
 evidence, not a new scientific evaluation.
 
-## 7. Evidence Priority: algorithm and benchmark
+## 7. Evidence Priority: deterministic decision-impact policy
 
 | ID | Test | Expected |
 |---|---|---|
-| EVID-01 | No missing evidence | `SUFFICIENT`, no invented ranking |
-| EVID-02 | Missing FICO + employment | Only actually missing fields returned |
-| EVID-03 | Missing required field | Assessment risk WITHHELD unless scientifically approved missing-input pathway |
-| EVID-04 | No fitted reference distribution | `UNAVAILABLE` or explicitly named rules fallback; **not** `sensitivity-ranked-v1` |
-| EVID-05 | Same request/model/seed | Stable result and bounded compute |
-| EVID-06 | Candidate generation | Plausible conditional training support; assumptions disclosed |
-| EVID-07 | Masked-held-out benchmark | Compare random, common-missing, global importance and priority strategy on coverage/error and fields acquired |
-| EVID-08 | Fictional field “verified” in UI | Reassessment uses entered value; no claim external document was authenticated |
+| EVID-01 | Complete supported fictional profile | `SUFFICIENT`, no invented gaps, nine required normalized inputs present; presence is not accuracy or approval |
+| EVID-02 | Missing FICO plus optional employment/utilisation | FICO blocking finding before optional informational notes; actual assessment risk remains WITHHELD |
+| EVID-03 | Incomplete financial facts | Correct affected EMI/burden/eligibility dependencies; no guessed income/debt and no double-counting |
+| EVID-04 | Multiple findings | Blocking before review before informational; unavailable financial-output count then canonical feature order and issue code resolve ties deterministically |
+| EVID-05 | Same validated input/model/policy | Same complete ordering, finite item bound and no model inference or candidate sampling |
+| EVID-06 | Unsupported category or numeric support limit | Category withholding differs from numeric review; exact backend support finding and correction action, no clipping |
+| EVID-07 | Malformed/invalid/inconsistent request | Strict 422 unchanged; 64KiB bound and content type enforced; never a successful rank from silently corrected input |
+| EVID-08 | Model/policy/context mismatch or service failure | Honest 409/503, timeout/malformed recovery and no fabricated successful list |
+| EVID-09 | Direct load, refresh, reset, worker loss or expiry | Recompute only recoverable current inputs, otherwise empty; no false restoration or durable manual-profile storage |
+| EVID-10 | Concurrent/replaced/expired request or page exit | Abort/invalidate stale work; old evidence cannot replace newer context |
+| EVID-11 | Accessibility and unsafe text | Labels, focused correction/errors, live announcements, keyboard/mobile layouts and inert text rendering |
+| EVID-12 | Fictional correction and cross-slice regression | Correct field link and actual reassessment; complete S4 assessment and S5 Stability suites stay functional |
 
-**Strong novelty gate:** a list of missing required fields is **not** proof of value-of-information superiority. If the ranked algorithm or masked-data benchmark cannot be completed, ship an honest required-evidence checklist, not “intelligent evidence optimisation.”
+**Scientific boundary:** the owner-approved method is
+`decision-impact-policy-v1`, with evidence policy `evidence-impact-v1`.
+Its dependency/effect ordering must be tested independently and exercised through
+real fictional browser-to-FastAPI cases. `risk_evidence_status=READY` and
+`prediction_not_run:true` must never be rendered as a new risk prediction.
+No FICO/income/debt guesses, quantitative importance weights or estimated risk
+impacts are generated. The original ML_RESEARCH section 8 masked-data sensitivity
+benchmark remains **deferred / NOT RUN**; synthetic correctness tests do not
+prove value-of-information or acquisition superiority. Do not reopen the holdout.
 
 ## 8. Loan alternatives and report tests
 
@@ -187,7 +199,7 @@ evidence, not a new scientific evaluation.
 
 ## 11. Test commands and environments
 
-Current local S4–S5 verification commands are below. Their presence is not a
+Current local S4–S6 verification commands are below. Their presence is not a
 claim of execution; record actual results and environment in status.md.
 Use the unchanged pinned specifications with native Python 3.13.3, and the
 local same-origin setup in frontend/README.md.
@@ -201,7 +213,7 @@ python -m pip check
 
 Use synthetic fixtures for the automated suite. Separately verify fictional
 browser/API/direct-model parity only with the trusted hash-verified frozen
-artifact. Do not reopen the 2014 holdout for this S5 check.
+artifact. Do not reopen the 2014 holdout for S5/S6 functional checks.
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
 
@@ -211,7 +223,7 @@ Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **sep
 |---|---|---|
 | `/api/v1/assess` | Under 3 seconds | Real model loaded, excludes host cold start |
 | S5 scenario via `/api/v1/assess` | Existing assess target above | One selected scenario per comparison; no current batch route |
-| `/api/v1/evidence/priority` | Under 8 seconds | Capped candidate draws |
+| `/api/v1/evidence/priority` | Under 8 seconds | One validated application; at most 24 findings; deterministic rules and zero candidate/model calls |
 | `/api/v1/alternatives` | Under 5 seconds | Up to 8 candidates |
 
 Collect at least 30 warm requests per endpoint in a consistent environment, report median/P95 and hosting details. Cold-start latency is separately visible.
@@ -224,7 +236,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 - **S3:** real `/assess`, health/metadata, Postman and API tests.
 - **S4:** three locally served HTML pages with a working browser frontend form→real API risk/policy display, 422/503/timeout handling, responsive keyboard navigation and stale-result invalidation. Kaggle publication and public deployment are separate later approval gates.
 - **S5:** functional `stability.html` using genuine `/assess` results, fixed-debt/explicit-DTI consistency, immutable baseline, correct USD/pp deltas, warnings/null states, responsive accessible UI and stale-response/privacy protection; fictional direct-model parity without reopening holdout data.
-- **S6:** benchmarked evidence ranker **or** clearly described required-fields fallback.
+- **S6:** explicitly labelled deterministic decision-impact policy, exact bounded ordering/dependency tests and genuine fictional API/UI findings with reasons, sources, affected outputs and correction actions; honest readiness/withheld/support/error/privacy states. No empirical sensitivity-acquisition or value-of-information claim.
 - **S7:** constrained 36m alternatives and faithful report.
 - **S8:** independent public-URL test, security/ethics and complete demo.
 

@@ -13,12 +13,15 @@ from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import ClientDisconnect
 
+from .evidence import review_evidence
 from .inference import UNITS, limit_native_threads, load_bundle
 from .policies import APR, BURDEN_GUIDELINE, POLICY_VERSION, assess_affordability
 from .schemas import (
     MODEL_FEATURES,
     AssessmentRequest,
     AssessmentResponse,
+    EvidenceReviewRequest,
+    EvidenceReviewResponse,
     EvidenceSummary,
     PolicyCheck,
     Risk,
@@ -192,6 +195,49 @@ def create_app(loader=load_bundle, *, dev_docs=False):
             support=Support(in_distribution=None, warnings=support_warnings),
             next_action=next_action, limitations=LIMITATIONS,
         )
+
+    @app.post(
+        "/api/v1/evidence/priority",
+        response_model=EvidenceReviewResponse,
+        openapi_extra={"requestBody": {"required": True, "content": {
+            "application/json": {"schema": EvidenceReviewRequest.model_json_schema()},
+        }}},
+    )
+    async def evidence_priority(request: Request):
+        # A bounded additive route; the S3 assessment handler above is unchanged.
+        if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+            return JSONResponse(status_code=415, content={"detail": "Expected application/json."})
+        body = bytearray()
+        try:
+            async for chunk in request.stream():
+                if len(chunk) + len(body) > MAX_BODY_BYTES:
+                    return JSONResponse(status_code=413, content={"detail": "Payload exceeds 64 KB."})
+                body.extend(chunk)
+        except ClientDisconnect:
+            return JSONResponse(status_code=400, content={"detail": "Request body interrupted."})
+        try:
+            review = EvidenceReviewRequest.model_validate_json(body)
+        except ValidationError as error:
+            known = set(EvidenceReviewRequest.model_fields) | set(AssessmentRequest.model_fields)
+            return invalid([
+                {"loc": ["body", *[part for part in item["loc"] if part in known]],
+                 "type": item["type"], "msg": "Invalid evidence review input."}
+                for item in error.errors(include_input=False, include_context=False, include_url=False)
+            ])
+        bundle = app.state.bundle
+        if bundle is None:
+            return unavailable()
+        if (review.expected_model_version != bundle.version
+            or review.expected_policy_version != POLICY_VERSION):
+            return JSONResponse(status_code=409, content={"error": {
+                "code": "EVIDENCE_CONTEXT_CHANGED",
+                "message": "The model or policy version changed. Reassess before reviewing evidence.",
+            }})
+        try:
+            return review_evidence(review, bundle.support, bundle.version)
+        except (ValueError, OverflowError):
+            return invalid([{"loc": ["body", "application"], "type": "finance_range",
+                             "msg": "Inputs exceed the supported calculation range."}])
 
     return app
 

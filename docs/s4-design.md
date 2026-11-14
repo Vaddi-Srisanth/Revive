@@ -24,12 +24,13 @@ On narrow screens, collapse the sidebar into an accessible navigation control.
 | Loan Assessment | assessment.html | S4 |
 | Results | results.html | S4 |
 | Decision Stability | stability.html | S5 |
-| Evidence & Alternatives | explore.html | S6 evidence, S7 alternatives |
+| Evidence Priority | explore.html | S6 only; alternatives require separate S7 implementation |
 | Decision Report | report.html | S7 |
 
 Use HTML/CSS and vanilla JavaScript with Fetch, event listeners and DOM updates.
-S4 completes the first three pages; S5 adds Decision Stability as the fourth
-functional page. Preserve shared navigation, tokens, metadata integration and
+S4 completes the first three pages; accepted S5 adds Decision Stability as the
+fourth functional page and active S6 adds Evidence Priority as the fifth.
+Preserve shared navigation, tokens, metadata integration and
 the established assessment/result and direct-load-empty patterns. Verify mobile layout, keyboard access, stale-result invalidation,
 and 422/503/timeout states. Keep fictional demo state scoped to the active
 workspace and out of URLs and long-lived storage. Show only functional feature
@@ -51,9 +52,10 @@ The proposed structure is `frontend/{index,assessment,results}.html`,
 `frontend/assets/css/{tokens,styles}.css`, shared `api.js`, `navigation.js` and
 `workspace.js` with a volatile `workspace-worker.js`, plus one script per page
 under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
-That completed S4 boundary excluded later pages. The owner now authorizes only
-S5 `stability.html` as specified below; S6–S7 remain inactive. Do not modify the
-frozen model or existing S3 assessment contracts.
+That completed S4 boundary excluded later pages. S5 `stability.html` is now
+accepted at `ca32624155d825d8604e2107029bf6da5f212b1f`; the owner authorizes the
+S6 `explore.html` extension below. S7 remains inactive. Do not modify the frozen
+model or existing S3 assessment contracts.
 
 Verify a fictional browser assessment against a direct local API response,
 metadata failure, loading, field validation/422, missing evidence, unfamiliar
@@ -96,8 +98,8 @@ planning-only empty-state behavior without adding persistent manual storage.
 The Overview demo link uses a nonsensitive fixture-load fragment, never applicant
 values. A disabled, POST-only native form prevents data appearing in GET URLs
 before scripts initialize. See frontend/README.md and status.md for run/test
-instructions and verification boundaries. S6–S7 remain excluded; the separately
-approved S5 extension follows.
+instructions and verification boundaries. These completed S4 notes excluded
+later slices; accepted S5 and the separately authorized S6 extensions follow.
 
 
 ## S5 Decision Stability extension — November 13, 2026
@@ -131,4 +133,44 @@ a recoverable baseline show an honest empty state with Assessment/demo links. If
 manual cross-page handoff is unsupported, explain the privacy limitation; do not
 serialize a manual/scenario profile to recover it. Only the exact labeled S4
 fictional fixture may use its existing expiring session fallback. Record actual
-verification in status.md and stop for review before any S5 commit.
+verification in status.md. S5's local commit and owner acceptance are complete;
+active S6 remains subject to its own review and stop-before-commit gate below.
+
+## S6 Evidence Priority extension — November 14, 2026
+
+`explore.html` is a native REVIVE Evidence Priority page: the same five colors,
+Instrument fonts, light surfaces, shared sidebar/mobile navigation, 8px spacing,
+buttons, accessible focus and safe DOM rendering. Add only the fifth functional
+page link; no interactive alternatives/report placeholders. S7 may be mentioned
+as future scope without apparently working loan-offer controls.
+
+Lead with the current original assessment or a clearly unscored valid typed
+draft. Explain that evidence readiness is not a prediction, a low/high risk
+classification or approval. Display the required-input presence overview with
+plain text explaining that presence is not authenticity, accuracy or model
+support. Keep original risk, evidence readiness, finance availability and
+illustrative policy meanings distinct.
+
+Use ordered actionable cards, with stable one-based rank, field/issue, text
+priority, reason, affected outputs/effects, finding source and a correction link
+to the corresponding Assessment control. The method is the explicit server-side
+`decision-impact-policy-v1`, not ML importance or quantified value of information.
+Do not add decorative impact meters, invented percentages or causal explanations.
+Blocking finance/risk findings, support/policy review and optional preprocessing
+notes must be visually distinguishable without relying only on color.
+
+Complete evidence has a genuine no-finding state with no invented requests.
+Incomplete finance, risk WITHHELD, unsupported category/range and informational
+notes retain their backend meanings. No evidence is treated as zero risk or
+promised approval. Invalid typed/contradictory input stays a correction state;
+do not silently convert it to null and display a successful rank. Loading,
+timeout/network/unavailable/malformed/version failures need clear feedback,
+focus/announcements and retry/correction paths. No recoverable input yields an
+honest direct-load empty state, with Assessment and fictional-demo navigation.
+
+Keep rankings page-local and the original unchanged. Refresh recomputes only
+recoverable current inputs. Preserve volatile manual data and the exact-fictional
+15-minute session fallback; do not broaden durable storage for draft or ranking
+recovery. Reset, expiry, replaced inputs, newer work, context change and navigation
+invalidate old responses. Verify actual desktop/mobile renderings, keyboard and
+safe returned-text behavior, and stop for owner review before committing S6.

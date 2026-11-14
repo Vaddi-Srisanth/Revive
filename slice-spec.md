@@ -1,64 +1,89 @@
-# Active slice S5 — Decision Stability Lab
+# Active slice S6 — Evidence Priority Engine
 
-Owner approval: November 13, 2026. Start from accepted S4 commit
-`95d93dc27c7b6e488b242710f8f66db595bc35fd` on
-`feature/s5-decision-stability`. S4 is archived in docs/slice-spec-s4.md.
-Implement and verify S5; stop for owner review before staging or committing.
+Owner approval: November 14, 2026. Start from accepted S5 commit
+`ca32624155d825d8604e2107029bf6da5f212b1f` on
+`feature/s6-evidence-priority`. S5 is archived in docs/slice-spec-s5.md.
+Implement and verify the complete bounded S6 slice, then stop for owner review
+before staging or committing. S7 is not activated.
 
 ## Implementation approach
 
-Build `frontend/stability.html` in the approved S4 design system with shared
-navigation, CSS tokens, Instrument fonts and accessible native controls. Reuse
-`POST /api/v1/assess` for one user-selected hypothetical scenario per comparison.
-The existing API already validates and calculates these cases; a new batch
-route has no necessary technical advantage for this single-scenario UI. Keep
-S3 source, schema and behavior unchanged. This owner-approved approach
-supersedes the earlier planned `/stability` batch contract for S5.
+Add `frontend/explore.html` as the fifth functional page, with the approved S4
+design system, shared navigation and native accessible controls. The page reads
+the current original assessment or a valid typed incomplete draft from the
+existing volatile workspace or exact fictional fallback. Draft review is
+explicitly not a prediction. A versioned server-side evidence policy explains what is
+missing, unsupported or needs clarification; which actual outputs depend on it;
+why it has priority; and what to correct next.
 
-Read the latest original assessment from the existing volatile workspace or
-exact-fictional fallback. Keep its input/response snapshot immutable. Scenario
-controls/results remain page-local and never replace or serialize the baseline.
-A direct load without a recoverable baseline shows an honest empty state. When
-manual handoff is unsupported, explain the privacy limitation and link back to
-Assessment; the labeled fictional demo remains available through its existing
-bounded fallback. Refresh resets hypothetical controls/results to the baseline.
+Use the existing `AssessmentRequest`, preparation, support and affordability
+rules. Preserve `POST /api/v1/assess` and the S4–S5 request/response contract.
+An additive bounded `POST /api/v1/evidence/priority` is justified to keep the
+policy centralized, typed and independently testable without duplicating
+financial/evidence rules in JavaScript. The root TRD documents its exact wire
+contract. Invalid typed or inconsistent inputs remain HTTP 422; they do not
+become successful predictions. Mismatched expected model/policy context is 409;
+an unavailable trusted model/support bundle is 503. No evidence endpoint may
+guess missing values or run a model prediction. One application and at most
+24 findings keep computation bounded; strict JSON/body-size limits still apply.
 
-## Financial rules
+## Deterministic decision-impact policy
 
-- Default: keep the baseline API's qualifying existing monthly debt fixed.
-  When annual income changes, send that debt and `dti:null`; FastAPI derives
-  model DTI. Proposed EMI is never included in model DTI.
-- Explicit DTI mode: changing hypothetical existing DTI changes the assumed
-  existing obligations. Send entered DTI and scenario income with
-  `existing_monthly_debt_usd:null`; FastAPI derives replacement debt. Never add
-  this hypothetical debt to the original obligations.
-- Preserve the exact original request for zero changes and original DTI/debt
-  for loan-only changes, including S3's accepted consistency tolerance. Never
-  silently canonicalize an unchanged baseline into a different model input.
-- Keep term 36 months, nominal illustrative APR 12%, fees excluded and the
-  illustrative 40% burden guideline unchanged. EMI/burden/policy/risk are actual
-  API outputs. Request construction and display-only input accounting/deltas
-  may use deterministic arithmetic, never a frontend risk or EMI formula.
-- Change only loan amount, annual income, DTI and its accounting debt source;
-  preserve the other model features, including unknown values, exactly.
+Method `decision-impact-policy-v1`, evidence policy `evidence-impact-v1`, ranks
+actual findings by output dependency and correction urgency: `BLOCKING` before
+`REVIEW` before `INFORMATIONAL`. Within each tier, the number of unavailable
+financial outputs (EMI and combined burden) sorts descending, then canonical
+MODEL_FEATURES order and issue code settle ties. The combined-burden policy
+record follows feature findings within its review tier. This is an explicit
+dependency order, not a numerical importance score. Missing DTI/debt is one
+finding linked to the visible Assessment debt-source selector; preserve a known
+source that becomes derivable rather than inventing a second obligation value.
+Every item has a field/issue, priority, reason, affected outputs/effects,
+suggested next action, correction control and finding source.
 
-## Required behavior and verification
+The nine-required-input count measures presence after existing normalization,
+not accuracy, authenticity or support. `prediction_not_run:true` and evidence
+`READY` must remain explicit: readiness never means a new probability exists.
 
-Show baseline/scenario outcomes and effective input provenance, signed monetary
-changes and percentage-point risk/burden changes. Null or withheld outputs remain
-unavailable, never zero. Show evidence/support warnings and noncausal historical
-US-cohort limitations. Visualizations start at zero and have text equivalents;
-no risk bands, fabricated explanations or guaranteed approval language.
+This is transparent rule-based decision-impact prioritization, not a simple
+required-field ordering, ML feature importance, expected value of information,
+an estimated probability change or a promise of approval. The original proposed
+masked-data sensitivity experiment in ML_RESEARCH remains preserved but is
+deferred / NOT RUN. No training distributions, candidate imputations, hidden
+FICO guesses, arbitrary numeric weights or new scientific performance claims.
 
-Invalidate results and abort superseded work on edits/reset/navigation; guard
-every asynchronous completion, model change, expired or replaced baseline.
-Use existing bounded requests and server validation. Verify unavailable/422/
-WITHHELD/timeout, reset, concurrent work, direct loads, desktop/mobile, keyboard,
-safe rendering, privacy, financial invariants and genuine frozen-model parity.
-Run complete Python/JavaScript tests, Ruff, pip check, links, Git hygiene and
-frozen/staging hash checks. Record fictional inputs and actual measured outputs
-outside private datasets and in status.md as appropriate.
+## UI, lifecycle and privacy
 
-Do not implement S6/S7, new model families, PCA/stacking, retraining, recalibration,
-2014 holdout access, model/artifact/metric edits, public deployment, Kaggle
-publication, push, merge or an S5 commit. No new persistent applicant storage.
+Display evidence completeness, ranked actionable cards, method/provenance,
+affected outputs, complete-evidence state, WITHHELD, incomplete, unsupported,
+loading and unavailable/error states, with Assessment links for correction.
+Keep historical risk separate from illustrative policy and affordability.
+Only authentic validated backend findings may populate the ranked cards.
+Safe DOM text rendering and keyboard/focus/live-region behavior are required.
+
+Do not save manually entered inputs or evidence results in durable storage.
+Read the current original without replacing it; keep ranked output page-local.
+Refresh recomputes evidence only for recoverable current inputs. Direct
+loads without them show an honest empty state and fictional-demo/Assessment
+links. Preserve the existing manual handoff limitation and bounded exact-demo
+session fallback. Reset, expiry, changed/replaced assessment, model/policy change,
+newer work and navigation must cancel or invalidate stale requests. Malformed
+responses and backend timeouts/outages provide recovery, never fabricated ranks.
+
+## Required verification and stop boundary
+
+Cover complete evidence, missing FICO, missing financial dependencies, multiple
+issues with exact stable order, unsupported categories/numeric support, valid
+zeroes, optional preprocessing notes, unchanged422 errors, unavailable/malformed/
+timeout responses, direct loads, refresh/reset and concurrent/stale requests.
+Run complete Python/JavaScript suites, Ruff, pip check, syntax/whitespace,
+documentation/local links, ignore/sensitive-file hygiene and frozen/staging/audit
+hash verification. Verify real fictional frontend-to-FastAPI examples and
+desktop/mobile layouts, recording actual priorities and affected outputs.
+
+Preserve the frozen S2 model, S3 inference behavior, 36-month term, 12% nominal
+reducing-balance APR, excluded fees, illustrative 40% guideline, measured metrics,
+manifests, audit records and all previous history. Do not reopen the 2014 holdout,
+retrain/recalibrate, add model families/PCA/stacking, implement S7 alternatives or
+reporting, persist real applicant details, publish to Kaggle, deploy, push, merge
+or commit S6. Stop for owner review after implementation and verification.

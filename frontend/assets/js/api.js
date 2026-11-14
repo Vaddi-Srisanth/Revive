@@ -1,6 +1,6 @@
 import {MODEL_FEATURES} from "./contract.js";
 
-const PATHS = new Set(["/health", "/api/v1/metadata", "/api/v1/assess"]);
+const PATHS = new Set(["/health", "/api/v1/metadata", "/api/v1/assess", "/api/v1/evidence/priority"]);
 const FIELDS = new Set([...MODEL_FEATURES, "existing_monthly_debt_usd", "term_months", "request_id"]);
 export const TARGET_DEFINITION = "historical-chargeoff-among-selected-resolved-36m-funded-loans";
 const text = (value) => typeof value === "string" && value.trim().length > 0;

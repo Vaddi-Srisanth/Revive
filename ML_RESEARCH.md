@@ -156,6 +156,25 @@ significance, portfolio flip rates or a new model-performance evaluation.
 
 **Caveats:** conditional imputations are assumptions and may extrapolate to impossible feature combinations. Rank must have evidence, not merely hardcoded field names. Repeating these simulations for each applicant is computationally bounded/cached; enforce performance budgets.
 
+### S6 implementation boundary — November 14, 2026
+
+Section 8 above preserves the original proposed sensitivity-acquisition research
+experiment. The owner-approved current S6 implementation instead uses a named,
+deterministic decision-impact policy derived from existing backend completeness,
+support and affordability rules. Its priority order distinguishes blocked risk
+and financial outputs, nonblocking support/policy review, and informational
+preprocessing notes, with explicit reasons and stable ties. It does not sample
+missing FICO/income/debt values, run model predictions for candidate completions,
+assign feature-importance weights or estimate quantitative acquisition benefit.
+
+Exact ordering tests and fictional browser/API cases verify functional behavior;
+they do not establish superiority over random/naive acquisition, reduced risk,
+causal benefit or formal value of information. The masked-data benchmark is
+**deferred / NOT RUN**. No 2014 holdout is reopened, no training/reference
+distribution is fitted, and no model, S2 methodology, stored metric or measured
+results addendum is changed. A future sensitivity-ranked method would require
+separate authorization, a declared protocol and actual evaluation evidence.
+
 ## 9. Research experiment: Responsible Alternatives
 
 **Rate:** fixed *illustrative* **12% nominal annual, monthly reducing-balance**, not flat/add-on interest. Monthly rate `r=0.12/12`. `EMI = P*r*(1+r)^n / ((1+r)^n-1)` and zero-interest branch `P/n`. `total_interest = n * EMI - P` (exclude other fees).

@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
-**Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-13\
-**Phase:** S0–S4 completed locally; accepted S4 commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`. S5 implemented and verified locally; uncommitted and awaiting owner review.
-**Active slice:** **S5 — Decision Stability Lab; stop before committing**.
-**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 closeout and S5 implementation/verification are recorded below. Current work is on `feature/s5-decision-stability`; owner approval is required before any S5 commit. Public deployment is not claimed.
+**Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-14\
+**Phase:** S0–S5 completed and accepted locally; approved S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority is implemented and functionally verified locally, uncommitted and awaiting owner review.
+**Active slice:** **S6 — Evidence Priority Engine; stop before committing**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier dashboards and work logs are historical, not current completion claims. S5 local commit and bounded product-quality acceptance are recorded below. Current work is on `feature/s6-evidence-priority` from the approved S5 baseline; no S6 commit is authorized. Public deployment is not claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
 
@@ -83,7 +83,7 @@ These initial items are **research context**, not implementation evidence. Later
 | R-04 | DTI formula may not match ordinary consumer self-reported expenses | High | Backend validate existing-payment convention and frontend explanatory unit hints |
 | R-05 | Strong deployment model may be large or mismatch runtime | Medium | Pin versions, hash artifact, test Render model load/cold-start before release |
 | R-06 | Four agents may build divergent schemas | High | TRD + AGENTS + active slice + PR reviews; one schemas owner |
-| R-07 | Evidence ranking may lack demonstrated benefit | High | S6 masked held-out benchmark; transparent checklist fallback |
+| R-07 | Rule-based evidence priority does not establish empirical acquisition benefit | High | Test exact S6 output-dependency rules and disclose their method; masked-data research deferred / NOT RUN, no value-of-information superiority claim |
 | R-08 | OOD or unsupported hypothetical scenarios | High | Manifest support boundaries and warning/withheld policy, measured tests |
 | R-09 | Real-person financial privacy if deployed publicly | High | Fictional demos only, no PII fields or server retention, minimal logs |
 | R-10 | Team unfamiliar with XGBoost/calibration | Medium | Logistic baseline first, learning while implementing, deploy measured winner |
@@ -122,12 +122,13 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Review the uncommitted S5 Decision Stability implementation on
-`feature/s5-decision-stability`, based on accepted S4 commit
-`95d93dc27c7b6e488b242710f8f66db595bc35fd`. Implementation and actual verification
-are recorded below. Stop before staging or committing S5. Preserve all S0–S4
-history, S3 behavior and frozen scientific evidence. Do not begin S6/S7, retrain,
-reopen the 2014 holdout, push, merge, publish or deploy.
+Implement and verify only S6 Evidence Priority on `feature/s6-evidence-priority`,
+based on accepted S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`.
+The owner authorized the deterministic decision-impact policy and full bounded
+implementation in the root slice specification. Preserve S0–S5 history, frozen
+S2 artifacts/scientific evidence and S3–S5 assessment behavior. Record actual
+checks and fictional API/UI examples, then stop before staging or committing.
+Do not begin S7, retrain, reopen the 2014 holdout, push, merge, publish or deploy.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -511,3 +512,178 @@ used; no portfolio stability benchmark or new scientific performance claim.
 S5 is implemented and verified locally, pending owner review before any staging
 or commit. S6/S7, public deployment, Kaggle publication, push and merge remain
 out of scope. Stop here for review.
+
+## S5 accepted local closeout and bounded audit — 2026-11-14
+
+The owner accepted the reviewed Decision Stability Lab and authorized its local
+commit `ca32624155d825d8604e2107029bf6da5f212b1f`,
+`feat: implement REVIVE S5 Decision Stability Lab`. The exact commit contains
+24 reviewed files: eight new and 16 modified. Its parent is the approved S4
+baseline. The working tree was clean after the commit. Earlier S5 pending-review
+language above is historical and superseded by this acceptance.
+
+All 49 reviewed source/asset/test hashes matched accepted verification, so tests
+were not rerun solely for the commit. Accepted results were 188 Python tests and
+98 JavaScript tests passed, with Ruff and pip check passing. All 31 protected
+source files and 12 frozen/staging/audit hashes were unchanged; no private or
+generated review files were committed. Nothing was pushed or deployed.
+
+The subsequent single bounded browser audit confirmed no BLOCKER or IMPORTANT
+defect and made no source edits. Chromium desktop 1280px and mobile 390px checks
+covered real comparisons, reset, refresh, direct empty, missing-FICO WITHHELD,
+controlled failure and stale-response recovery. The approved colors/Instrument
+fonts, sampled text contrast, zero-based charts, signed USD/pp values and
+historical/noncausal/illustrative disclosures were retained. Only cosmetic
+doubled punctuation in a provenance sentence was noted and left unchanged.
+
+Safari 27.2 completed a genuine fictional assessment and opened the correct
+Stability baseline. Safari scenario/reset/refresh/mobile coverage remains
+**NOT RUN** because user activity interrupted browser control. No Safari defect
+or exhaustive browser/accessibility certification is claimed. New screenshots,
+environment recovery logs and audit evidence remain outside the repository.
+The owner accepted S5 and authorized S6; no S7 work is activated.
+
+## S6 local implementation and functional verification — 2026-11-14 (awaiting owner review)
+
+Created `feature/s6-evidence-priority` from the clean approved S5 baseline and
+preserved the completed S5 specification in `docs/slice-spec-s5.md`. The current
+owner request supersedes earlier empirical sensitivity-ranking implementation
+plans for this slice. S6 implements a transparent deterministic decision-impact
+policy, while the original ML_RESEARCH acquisition experiment is preserved and
+marked **deferred / NOT RUN**. No holdout access, retraining, reference fitting,
+candidate-value guesses, feature-importance scores or new scientific metric
+is authorized.
+
+Implementation approach: an additive bounded evidence route reuses strict
+assessment validation, preparation, support and affordability definitions;
+`explore.html` presents actual backend findings with priorities, reasons,
+affected outputs, provenance and correction actions. `READY` evidence is not a
+new prediction; draft review remains explicitly unscored. The existing volatile
+manual and exact-fictional privacy/lifecycle boundaries are preserved. S7
+alternatives/reporting, public hosting, Kaggle publication, push, merge and an
+S6 commit remain excluded. The actual functional checks and fictional examples
+below are implementation evidence, not a new ML evaluation or approval decision.
+
+### Architecture and implemented safeguards
+
+The additive `POST /api/v1/evidence/priority` uses new strict
+EvidenceReview request/response schemas and the existing S3 preparation,
+support and affordability functions. The original assessment contract and
+inference behavior remain unchanged. A bounded request contains one application,
+current model/policy versions and opaque correlation references. The route runs
+no model prediction and returns at most 24 findings; malformed, invalid or
+contradictory data remains a typed error, never a fabricated successful review.
+Body/type limits and explicit 409 context mismatch / 503 unavailable paths apply.
+
+Method `decision-impact-policy-v1` / policy `evidence-impact-v1` sorts blocking
+before review before informational findings. Within a tier, unavailable EMI/
+combined-burden dependencies come first, then canonical feature order and issue
+code; the combined-burden policy record follows feature findings. Each card
+shows the reason, affected output/effect, source and next action. The nine-input
+presence count does not claim accuracy, authenticity, model support or approval.
+Missing evidence is not high risk. Known zeroes, supported Unknown employment
+and fitted missing-utilisation caveats retain their existing meanings.
+
+`explore.html` is the fifth real page and uses the approved S4 palette,
+Instrument fonts, shared navigation and accessible control patterns. It reviews
+the original assessment or a valid typed volatile draft without replacing it.
+Rankings stay page-local. Direct-load/worker-loss/expiry has an honest empty
+state; refresh recomputes recoverable current input only. Reset, changed source,
+newer work, context change and navigation invalidate old requests. Invalid drafts
+show correction guidance and an Input corrections needed header without sending
+a fake evidence request. Returned text is inert; failures receive focus and
+clear retry guidance. No S7 alternative/report controls or new durable manual
+storage are introduced.
+
+### Genuine fictional evidence examples
+
+Seven actual runtime cases were exercised through FastAPI, with repeat requests
+producing the same priorities and evidence states. They were also checked for
+consistency with the unchanged S3 assessment rules. No hidden feature values or
+model outcomes were invented.
+
+| Fictional case | Required inputs present | Evidence state | Actual ranked findings |
+|---|---:|---|---|
+| Complete Applicant A | 9/9 | SUFFICIENT | No items; no invented gaps |
+| Missing FICO only | 8/9 | NEEDS_EVIDENCE | 1 FICO lower bound — BLOCKING |
+| Missing annual income, DTI/debt source, FICO and optional utilisation | 6/9 | NEEDS_EVIDENCE | 1 annual income, 2 existing DTI/debt source, 3 FICO — BLOCKING; 4 utilisation — INFORMATIONAL |
+| Unfamiliar home-ownership category | 9/9 | NEEDS_EVIDENCE | 1 home ownership — BLOCKING support finding |
+| Loan amount USD 100,000 | 9/9 | NEEDS_REVIEW | 1 amount outside observed support; 2 combined-burden policy finding — REVIEW |
+| Known income USD 36,000 with USD 1,000/month existing debt | 9/9 | NEEDS_REVIEW | 1 combined-burden policy finding — REVIEW, not missing evidence |
+| Known zero debt and DTI | 9/9 | SUFFICIENT | No gap invented from valid zeroes |
+
+For missing FICO, historical risk is WITHHELD and illustrative eligibility needs
+review while EMI and combined burden remain available. The correction links
+to the FICO control, and the UI does not infer a probability or high-risk label.
+For the partial financial/bureau case, income and the existing-obligation source
+come first because they also block combined burden. FICO blocks risk/evidence
+review without blocking finance; optional utilisation is a preprocessing caveat.
+The EMI is available from the supplied amount, combined burden is unavailable,
+and draft review remains explicitly unscored. Missing DTI/debt is one finding
+linked to the existing debt-source selector, not a guessed second obligation.
+
+For numeric out-of-support and known burden review, the evidence may be READY
+for model scoring while policy/support still need review. `prediction_not_run`
+remains true: no probability originates from the evidence route. Actual request,
+response, repeatability and browser records remain outside the repository.
+
+### Executed verification
+
+- Native macOS arm64 Python 3.13.3, unchanged pinned requirements: complete
+  Python suite **241 passed**, 44 existing Joblib/NumPy warnings, 5.43s.
+- Complete JavaScript suite after the final client-coherence and invalid-draft
+  header regression changes: **152 passed**. S4 assessment and S5 Stability
+  regressions remain included. Ruff and pip check: PASS; no dependency changes.
+- Real Chromium browser at 1280x800 and 390x844: direct empty, complete evidence,
+  missing-FICO assessed input, partial valid draft, correction focus, keyboard
+  menu Enter/Escape, refresh, global clear and no horizontal overflow: PASS.
+- Controlled 503, malformed JSON and 12-second timeout left no fabricated
+  findings, showed focused recovery and retried successfully. A five-second
+  delayed older refresh could not replace the newer checked result: PASS.
+  Browser console contained no app messages/errors.
+- Genuine S4 assessment regression: historical charge-off probability
+  15.53717735807111%, EMI USD 498.2146471927679/month and combined burden
+  29.96429294385536%. Genuine S5 fixed-debt income USD 54,000 scenario: risk
+  16.347567248621706%, unchanged EMI and burden approximately 33.29366%
+  (display 33.29%).
+  These are fictional runtime regressions, not new evaluation metrics.
+- Negative income stayed an input-correction state with no fake evidence POST;
+  a direct invalid new-route request returned 422 and a stale version returned 409.
+  Complete/zero, missing/support/policy and repeatability runtime checks passed.
+
+Screenshots and generated review files remain outside tracked project files in
+the local `s6-review-20261114` review directory. Captures include
+`complete-desktop.jpg`, `missing-fico-desktop.jpg`, `priorities-desktop.jpg`,
+`priorities-mobile.jpg`, `invalid-draft-desktop.jpg`, `unavailable-desktop.jpg`
+and `timeout-desktop.jpg`. Safari and Firefox are **NOT RUN for S6**; earlier S5
+Safari observations are not claimed as S6 coverage. No formal assistive-technology
+certification or public hosting verification is claimed.
+
+Remaining limitations: this is deterministic rule-based decision-impact
+prioritization, not empirically benchmarked acquisition, feature importance,
+formal value of information or causal benefit. Manual cross-page recovery still
+depends on volatile worker/browser lifetime; unsupported/lost recovery uses the
+documented empty state and exact-fictional fallback only. The 2014 holdout
+remains sealed and the frozen model/scientific evidence remains protected.
+Final repository checks passed: 23 Python files parsed, 25 JavaScript files
+syntax-checked, 90 local Markdown links, 58 HTML references, three CSS font
+references and all five-page navigation sets verified. Fourteen private-file
+ignore probes, secret/private-path, text encoding, unintended-binary and Git
+whitespace checks passed. No dataset, artifact, evaluation record, credential,
+screenshot or generated review file is part of the uncommitted source scope.
+
+All 12 frozen/staging/audit hashes match the pre-S6 pins. Of the 31 protected
+S5 source-boundary files, 29 remain byte-identical. The approved additive
+`main.py` change preserves all seven original S3 handler/helper ASTs; `schemas.py`
+preserves all 21 existing class/helper ASTs and its original byte prefix. S5 JavaScript,
+financial rules, model/inference, dependency specifications, original ML
+research protocol and S2 measured-results addendum remain unchanged. No holdout
+was opened, model fitted/recalibrated, private file published or ML methodology
+changed.
+
+Final local state: `feature/s6-evidence-priority`, HEAD
+`ca32624155d825d8604e2107029bf6da5f212b1f`, 32 reviewed source/documentation/test
+paths changed (22 modified, 10 new), all unstaged and the index empty. S6 is
+implemented and verified locally, pending owner review before committing.
+No commit, push, merge, public deployment, Kaggle publication or S7 work was
+performed. Stop for owner review.

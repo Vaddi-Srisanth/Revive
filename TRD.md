@@ -26,7 +26,8 @@ flowchart TD
   SCENARIO --> API
   API --> EVID[Evidence-priority service]
   API --> ALT[Alternatives service]
-  EVID --> MODEL
+  EVID --> VALID
+  EVID --> POLICY
   EVID --> SUPPORT
   ALT --> ASSESS
   API --> REPORT[Versioned response/report assembler]
@@ -81,6 +82,7 @@ revive/
 │   ├── assessment.html          # S4 Loan Assessment
 │   ├── results.html             # S4 Assessment Results
 │   ├── stability.html           # S5 Decision Stability Lab
+│   ├── explore.html             # S6 Evidence Priority only; S7 alternatives later
 │   └── assets/                  # shared CSS and vanilla JavaScript
 ├── ml/
 │   ├── audit_raw.py
@@ -272,17 +274,106 @@ link to Assessment. Manual profiles remain volatile; the exact labeled fictional
 demo alone may use the existing expiring S4 session fallback. This is model
 sensitivity analysis, not a causal effect, confidence interval or credit offer.
 
-### 6.6 `POST /api/v1/evidence/priority`
+### 6.6 `POST /api/v1/evidence/priority` — S6
 
-**Request:**
+This additive route centralizes deterministic evidence policy without changing
+`AssessmentRequest`, `AssessmentResponse` or S3–S5 inference behavior. It uses
+new strict `EvidenceReviewRequest` / `EvidenceReviewResponse` models. The old
+unrouted S0 sensitivity-ranking proposal and its placeholder schemas are not the
+implemented S6 wire contract. No model prediction or candidate completion is run
+by this endpoint.
+
+**Request:** one existing application, current model/policy context and opaque
+correlation references. `application` is the exact section 6.3 AssessmentRequest;
+the example below is structural, not a measured prediction or rank.
+
 ```json
 {
-  "application": {"term_months":36,"loan_amnt":15000,"annual_inc":60000,"dti":20,"existing_monthly_debt_usd":1000,"emp_length":null,"home_ownership":"RENT","purpose":"debt_consolidation","fico_range_low":null,"delinq_2yrs":0,"revol_util":35,"inq_last_6mths":1,"open_acc":6},
-  "max_fields": 3
+  "application": {"term_months":36,"loan_amnt":15000,"annual_inc":60000,"dti":20,"existing_monthly_debt_usd":1000,"emp_length":"5 years","home_ownership":"RENT","purpose":"debt_consolidation","fico_range_low":null,"delinq_2yrs":0,"revol_util":35,"inq_last_6mths":1,"open_acc":6},
+  "assessment_id": null,
+  "expected_model_version": "<current-metadata-model-version>",
+  "expected_policy_version": "demo-policy-v1",
+  "request_id": "opaque-review-reference"
 }
 ```
 
-`max_fields` 1–5, default 3. Returns `method:"sensitivity-ranked-v1"`, `evidence_status` (`NEEDS_EVIDENCE | SUFFICIENT | UNAVAILABLE`), `ranked_fields:[{field, priority_rank, rationale, sensitivity_metric, caveats}]`, `missing_fields`, `requirements`. A priority-ranked field **must actually be missing**. If method cannot run due to lack of fitted conditional distributions, return `UNAVAILABLE` / explicit fallback `required-field-order` **without presenting it as measured priority**. Do not fabricate likelihoods, certainty or missing documentary requirements not grounded in collected fields. Performance: cap simulated candidate values and calls; train-only reference distributions and deterministic seed.
+`assessment_id` is the original workflow assessment ID when available and null
+for a valid typed draft. It is echoed for client correlation, not stored or
+looked up on the server. The client must also recheck its own immutable source
+snapshot before accepting a response. `request_id` is a fresh nonsensitive
+reference. Both references, when present, are 8–128 ASCII letters/digits/hyphens;
+version text is nonblank and bounded to 128 characters. Manual drafts remain
+volatile. A review of a draft is explicitly unscored and never replaces an
+actual assessment.
+
+**Successful response fields:**
+
+| Field | Contract / meaning |
+|---|---|
+| `schema_version` | `1.0.0` |
+| `method` / `evidence_policy_version` | `decision-impact-policy-v1` / `evidence-impact-v1`; transparent rules |
+| `model_version` / `assessment_policy_version` | Exact current context; echoed assessment/request IDs bind the client response |
+| `prediction_not_run` | Always `true`; this route does not emit a probability |
+| `evidence_status` | `SUFFICIENT | NEEDS_EVIDENCE | NEEDS_REVIEW | INFORMATIONAL` |
+| `risk_evidence_status` | `READY | WITHHELD`; READY means required evidence and categories permit assessment, not that inference succeeded or ran |
+| `affordability_status` | `COMPLETE | INCOMPLETE` from the existing finance dependencies |
+| `eligibility_status` | Existing illustrative `PASS | REVIEW | FAIL` enum, independent of any classifier probability |
+| `emi_available` / `combined_burden_available` | Booleans from the existing policy/finance calculation |
+| `required_evidence_total` / `required_evidence_present` | 9 and 0–9 normalized required-input presence; not authenticity, accuracy or model-support validation |
+| `missing_fields` | At most 9 unique required feature keys after existing derivation |
+| `items` | At most 24 actual findings in contiguous one-based priority order |
+| `requirements` / `limitations` | At most 8 explanatory strings each; no empirical acquisition claim |
+
+Each item contains `field`, `evidence_name`, `issue_code`, `issue`,
+`priority`, `priority_rank`, `reason`, `affected_outputs`, `next_action`,
+`source` and `correction_field`. Each affected-output object is
+`{output, effect}`, with output
+`HISTORICAL_RISK | EMI | COMBINED_BURDEN | ILLUSTRATIVE_ELIGIBILITY` and effect
+`WITHHELD | UNAVAILABLE | REVIEW | CAVEAT`. No numeric feature-importance,
+uncertainty-reduction, confidence or probability-impact field is generated.
+
+**Policy order:** `BLOCKING` before `REVIEW` before `INFORMATIONAL`.
+Within a tier, more currently unavailable financial outputs (EMI and combined
+burden) come first, then canonical MODEL_FEATURES order, then issue code.
+The combined-burden policy finding follows the 11 model fields for tie-breaking.
+Its correction field is `loan_amnt`, with the evidence name Combined debt burden;
+it is a policy finding, not a separate missing model feature.
+This is an explicit dependency/correction policy, not arbitrary learned weights.
+
+**Actual issue classes and provenance:**
+
+- Missing normalized loan/income/DTI evidence:
+  `MISSING_FINANCIAL_EVIDENCE`, blocking; name exactly which finance outputs are
+  unavailable, historical risk withheld and illustrative eligibility under review.
+  Missing DTI/debt is one dependency finding; link to the existing debt-source
+  control and reuse a supplied source when income makes it derivable. Never
+  request or guess a second debt amount unnecessarily.
+- Other missing required inputs: `MISSING_REQUIRED_EVIDENCE`, blocking risk and
+  requiring illustrative evidence review. Source: `evidence-completeness`.
+- `UNSUPPORTED_CATEGORY`: blocking risk evidence under the existing support
+  rule. `OUTSIDE_OBSERVED_RANGE`: nonblocking model-support caution and policy
+  review, without clipping or automatically withholding numeric input.
+  Source: `model-support`.
+- `AFFORDABILITY_REVIEW`: known combined burden exceeds the illustrative 40%
+  guideline. This is policy review, not an invented missing-evidence gap.
+  Source: `affordability-policy`.
+- `EMPLOYMENT_UNKNOWN` and `UTILISATION_IMPUTED`: supported optional
+  preprocessing caveats, informational. Source: `evidence-completeness`.
+
+`SUFFICIENT` has no unresolved finding. Optional caveats alone yield
+`INFORMATIONAL`; numeric-support/policy findings yield `NEEDS_REVIEW`;
+blocking findings yield `NEEDS_EVIDENCE`. Known zeroes remain known. Missing
+evidence never means high risk, and supplying it never guarantees approval.
+
+**Bounds and failures:** JSON only (415 otherwise), 64KiB body (413 when exceeded),
+strict extra-field/type/finite/range and existing debt consistency validation
+(422), and bounded findings. Invalid values are not converted into successful
+null drafts or scored predictions. Unavailable trusted model/support returns 503;
+it is not a successful `UNAVAILABLE` response enum. Stale expected model/policy
+returns 409 `EVIDENCE_CONTEXT_CHANGED`. Interrupted bodies return 400. The route
+stores no applicant data, makes no model calls and samples no candidate values.
+The browser handles timeout/network/malformed/version failures with retry or
+correction guidance and invalidates late work after source/context changes.
 
 ### 6.7 `POST /api/v1/alternatives`
 
@@ -321,9 +412,9 @@ Not required for first deployment. V1 reports can be downloaded **client-side fr
 
 ## 9. Validation, error handling, performance and observability
 
-**Request limits:** `application/json` only, payload ≤64 KB. S5 submits one scenario through `/assess` at a time and cancels superseded client requests; no batch stability route exists. A future batch route must cap at 12 scenarios; planned alternatives cap at 8 and evidence requests at 5. Return typed errors on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
+**Request limits:** `application/json` only, payload ≤64 KB. S5 submits one scenario through `/assess` at a time and cancels superseded client requests; no batch stability route exists. S6 reviews one validated application with at most 24 findings, no candidate draws and no model calls. A future batch route must cap at 12 scenarios; planned alternatives cap at 8. Return typed errors on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
 
-**Expected latency budgets (targets, not claims):** `/assess` (including each S5 scenario) median <1 s, P95 <3 s warm; a future `/stability` batch adapter would target P95 <5 s for at most 12 scenarios; evidence ranking P95 <8 s for a capped set. These are budgets to measure on actual hosting and may be revised. Cold starts reported separately and never hidden.
+**Expected latency budgets (targets, not claims):** `/assess` (including each S5 scenario) median <1 s, P95 <3 s warm; a future `/stability` batch adapter would target P95 <5 s for at most 12 scenarios; S6 evidence rules target P95 <8 s for one bounded request. These are budgets to measure on actual hosting and may be revised. Cold starts reported separately and never hidden.
 
 **Logging:** request correlation ID, endpoint, duration, status, server and model version; **never log full applicant request, precise income/FICO or unmasked personal financial profile by default**. Demo loads synthetic/non-identifying cases. Retain no user inputs on server in v1. If adding telemetry later, obtain appropriate notices/consent and retention rules.
 
@@ -346,7 +437,7 @@ uvicorn backend.app.main:app --host 127.0.0.1 --reload
 # S4 browser integration requires the same-origin proxy described in docs/s3.5-hosting.md
 ```
 
-**Postman:** use a base URL environment and synthetic requests for the implemented `/health`, `/api/v1/metadata` and `/api/v1/assess` routes, including S5 hypothetical inputs, invalid input and missing evidence. Do not claim future stability-batch, evidence or alternative routes work before implementation. Any collection under `tests/postman/` must use synthetic-only values.
+**Postman:** use a base URL environment and synthetic requests for `/health`, `/api/v1/metadata`, `/api/v1/assess` (including S5 scenarios) and the additive S6 `/api/v1/evidence/priority` contract. Verify invalid input and missing evidence. The existing S3 collection remains historical unless extended; do not claim future stability-batch or alternative routes work. Any collection under `tests/postman/` must use synthetic-only values.
 
 ## 11. Security, ethical scope and scientific boundaries
 

@@ -229,3 +229,84 @@ class AlternativesResponse(VersionedResponse):
     requested_option: AlternativeOption
     feasible_candidates: list[AlternativeOption]
     no_feasible_option: bool
+
+
+# S6 is an explicit decision-dependency policy, not the unimplemented S0
+# sensitivity/VOI research contract above. Keep those earlier shapes compatible.
+EvidenceField = Literal[
+    "loan_amnt", "annual_inc", "dti", "emp_length", "home_ownership", "purpose",
+    "fico_range_low", "delinq_2yrs", "revol_util", "inq_last_6mths", "open_acc",
+]
+CorrectionField = Literal[
+    "loan_amnt", "annual_inc", "dti", "emp_length", "home_ownership", "purpose",
+    "fico_range_low", "delinq_2yrs", "revol_util", "inq_last_6mths", "open_acc",
+    "existing_monthly_debt_usd", "debt-mode",
+]
+OpaqueReference = Annotated[str, Field(min_length=8, max_length=128, pattern=r"^[A-Za-z0-9-]+$")]
+
+
+class EvidenceReviewRequest(Contract):
+    application: AssessmentRequest
+    assessment_id: OpaqueReference | None = None
+    expected_model_version: Annotated[Text, Field(max_length=128)]
+    expected_policy_version: Annotated[Text, Field(max_length=128)]
+    request_id: OpaqueReference
+
+
+class EvidenceOutputEffect(Contract):
+    output: Literal["HISTORICAL_RISK", "EMI", "COMBINED_BURDEN", "ILLUSTRATIVE_ELIGIBILITY"]
+    effect: Literal["WITHHELD", "UNAVAILABLE", "REVIEW", "CAVEAT"]
+
+
+class EvidenceIssue(Contract):
+    field: EvidenceField
+    evidence_name: Text
+    issue_code: Literal[
+        "MISSING_FINANCIAL_EVIDENCE", "MISSING_REQUIRED_EVIDENCE", "UNSUPPORTED_CATEGORY",
+        "OUTSIDE_OBSERVED_RANGE", "AFFORDABILITY_REVIEW", "EMPLOYMENT_UNKNOWN",
+        "UTILISATION_IMPUTED",
+    ]
+    issue: Text
+    priority: Literal["BLOCKING", "REVIEW", "INFORMATIONAL"]
+    priority_rank: Annotated[int, Field(ge=1, le=24)]
+    reason: Text
+    affected_outputs: Annotated[list[EvidenceOutputEffect], Field(min_length=1, max_length=4)]
+    next_action: Text
+    source: Literal["evidence-completeness", "model-support", "affordability-policy"]
+    correction_field: CorrectionField
+
+
+class EvidenceReviewResponse(VersionedResponse):
+    method: Literal["decision-impact-policy-v1"] = "decision-impact-policy-v1"
+    evidence_policy_version: Literal["evidence-impact-v1"] = "evidence-impact-v1"
+    model_version: Annotated[Text, Field(max_length=128)]
+    assessment_policy_version: Annotated[Text, Field(max_length=128)]
+    assessment_id: OpaqueReference | None
+    request_id: OpaqueReference
+    prediction_not_run: Literal[True] = True
+    evidence_status: Literal["SUFFICIENT", "NEEDS_EVIDENCE", "NEEDS_REVIEW", "INFORMATIONAL"]
+    risk_evidence_status: Literal["READY", "WITHHELD"]
+    affordability_status: Literal["COMPLETE", "INCOMPLETE"]
+    eligibility_status: EligibilityStatus
+    emi_available: bool
+    combined_burden_available: bool
+    required_evidence_total: Literal[9] = 9
+    required_evidence_present: Annotated[int, Field(ge=0, le=9)]
+    missing_fields: Annotated[list[EvidenceField], Field(max_length=9)]
+    items: Annotated[list[EvidenceIssue], Field(max_length=24)]
+    requirements: Annotated[list[Text], Field(max_length=8)]
+    limitations: Annotated[list[Text], Field(max_length=8)]
+
+    @model_validator(mode="after")
+    def check_evidence_consistency(self) -> Self:
+        if self.required_evidence_present != 9 - len(self.missing_fields):
+            raise ValueError("required-evidence counts must match missing fields")
+        if len(set(self.missing_fields)) != len(self.missing_fields):
+            raise ValueError("missing evidence fields must be unique")
+        if [item.priority_rank for item in self.items] != list(range(1, len(self.items) + 1)):
+            raise ValueError("evidence ranks must be contiguous and in order")
+        if len({(item.field, item.issue_code) for item in self.items}) != len(self.items):
+            raise ValueError("evidence issues must be unique")
+        if self.evidence_status == "SUFFICIENT" and (self.items or self.missing_fields):
+            raise ValueError("sufficient evidence cannot have unresolved issues")
+        return self

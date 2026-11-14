@@ -10,7 +10,7 @@ The app is one clear decision workflow, **not** a collection of disconnected AI 
 
 ## 2. Visual information architecture
 
-**Desktop:** shared product bar/sidebar and model/cohort status. Current S4–S5 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability`. Evidence, Alternatives and Decision Report remain later-slice plans and have no working navigation links yet. **Mobile:** stacked sections with accessible progress and sticky assessment actions where useful. No login, chat widget, applicant identifiers or upload of real documents. The user can navigate backward without losing typed state, and restoring demo case clears stale results.
+**Desktop:** shared product bar/sidebar and model/cohort status. S4–S5 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability`; active S6 adds `Evidence Priority` at `explore.html` as the fifth functional page. Alternatives and Decision Report remain future S7 plans with no working controls or links. **Mobile:** stacked sections with accessible progress and sticky assessment actions where useful. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty state when browser recovery is unavailable; restoring a demo clears stale results.
 
 ```
 Landing/methodology
@@ -109,15 +109,57 @@ common zero-based burden scale that does not hide values above 100%. Include
 exact textual values and deltas; no implied continuous response curve, causal
 claim, significance test or confidence interval from a single comparison.
 
-### S4 — Evidence Priority
+### S4 — Evidence Priority (implementation slice S6)
 
-**Purpose:** distinguish missing information from contradictory/invalid information and show a meaningful *rank* of potentially helpful next checks. Users can set one or more specific model-supported fields to “not known.” The panel shows missing fields, whether current assessment is WITHHELD, method `sensitivity-ranked-v1` or clearly labelled fallback `required-field-order`, ranked fields, rationale and uncertainty caveats.
+**Purpose:** distinguish missing input, unsupported evidence, incomplete finance,
+illustrative policy review and informational preprocessing notes. The actual
+backend method is `decision-impact-policy-v1`, a transparent deterministic rule
+policy. It is not ML feature importance, measured probability impact, causal
+analysis, a confidence score or formal value of information.
 
-**Workflow:** user marks `fico_range_low` unknown; system withholds risk; evidence service suggests verification order. Reviewer enters verified fictional FICO and reassesses; results refresh and show change. A genuinely computed sensitivity score is only displayed if backend has a trained reference distribution and benchmarked method. Simple required-field warning MUST NOT masquerade as research-grade value-of-information. If evidence method `UNAVAILABLE`, show explicit reason and required-field checklist.
+**Starting point:** open the current original assessment or a valid typed
+incomplete draft from the existing workspace. A draft is explicitly unscored;
+the evidence route does not run inference. Its `READY` evidence status means
+requirements are met, never that a historical probability has been calculated.
+The page does not overwrite the original or reuse a hypothetical S5 scenario.
 
-**Privacy:** no document upload or real bureau connection in v1. “Verify” means manually provide a value in a fictional demonstration. Do not claim documents are authenticated or verified automatically.
+**Visible:** completeness presence count out of nine required normalized inputs,
+separate risk-evidence and affordability availability, and ranked actionable
+cards. Presence does not establish accuracy, authenticity, support or approval.
+Each card names the finding and field, priority, reason, affected outputs/effects,
+source and next correction action. Blocking findings come first, with financial
+availability dependencies before risk-only blockers, then review findings and
+informational caveats; equal priorities use the documented stable feature order.
+The method and limitations are discoverable alongside the cards.
 
-### S5 — Responsible Alternatives
+**Workflow:** mark fictional FICO unknown on Assessment, submit or review the
+valid draft, then open Evidence Priority. The service identifies risk withholding
+without treating the missing score as high credit risk. If amount/income/debt
+evidence is absent, show which finance outputs cannot be computed and which
+policy checks need review. Unsupported categories withhold model evidence;
+numeric support limits prompt review without clipping. Missing employment or
+utilisation remain optional preprocessing caveats. Correction links target
+existing Assessment controls; enter only known fictional values and reassess.
+Supplying evidence never guarantees approval or a lower risk estimate.
+
+**States:** `SUFFICIENT` means no evidence finding, not guaranteed approval;
+`NEEDS_EVIDENCE`, `NEEDS_REVIEW` and `INFORMATIONAL` retain their distinct reasons.
+Show genuine complete-evidence and WITHHELD states. Invalid typed or inconsistent
+values remain validation errors requiring correction; do not generate successful
+rankings by silently replacing them with null or a guessed value. Network/timeout,
+malformed responses, version mismatch or an unavailable backend show recovery
+guidance, not a fabricated list. No recoverable input means an honest empty state.
+
+**Privacy/lifecycle:** no document upload or bureau connection. “Verify” means
+manually supply a fictional value, not authenticate a document. Rankings stay in
+page memory; manual profiles never enter durable browser storage. Refresh
+recomputes recoverable current inputs; worker loss/expiry/reset returns to the
+documented empty state. Reset/newer requests, changed or expired source inputs,
+model/policy changes and page exit cancel or invalidate stale work. Preserve the
+exact-fictional session fallback only, safe text rendering, visible focus and
+accessible result/error announcements. S7 controls remain absent.
+
+### S5 — Responsible Alternatives (future implementation slice S7)
 
 **Inputs:** latest assessed application, `minimum_financing_need_usd` (≤ requested amount; >0), maximum candidates. Server generates 36-month amount candidates that satisfy product support; no amount above original, no zero-loan candidate. Display table sorted by declared affordability criteria with **loan amount**, **36 months**, **illustrative 12% APR**, **monthly EMI**, **total interest**, **combined burden**, **model what-if risk** if available and **trade-off**.
 
@@ -125,7 +167,7 @@ claim, significance test or confidence interval from a single comparison.
 
 **Comparison:** baseline requested loan is always shown separately even if infeasible. Rank on explainable objectives, e.g., feasible first; lowest monthly burden; then total interest; do not conflate lowest risk estimate and best borrower outcome.
 
-### S6 — Decision report and export
+### S6 — Decision report and export (future implementation slice S7)
 
 **Single-source report:** generated from latest verified API responses and input snapshot, not a second hidden model. Sections: anonymous case reference, UTC timestamp, dataset/maturity notes, 11 feature values with evidence statuses, model version, target/cohort, eligibility checks and policy version, risk or withheld reason, sample/scenario deltas, evidence priority method, alternative options and numeric assumptions, human-review notice.
 
@@ -144,10 +186,12 @@ Export as **plain text or Markdown** (client-side `download_button`); PDF export
 | `REVIEW` | Policy/manual-review conditions | Show rules and limitations | Stability / alternatives / human |
 | `SCENARIO_LOADING` | Scenario API call | Baseline stays visible; scenario results pending | Wait |
 | `SCENARIO_READY` | Scenario response | Show real numeric differences and warnings | Reset / compare |
+| `EVIDENCE_LOADING` | Current typed inputs sent to evidence route | Show pending review; no invented rank | Wait / retry |
+| `EVIDENCE_READY` | Valid current evidence-policy response | Show actual findings, sources and affected outputs; READY is not a prediction | Correct evidence / reassess |
 | `SERVER_UNAVAILABLE` | Network/503 | Clear unsupported outputs, inform user, retry | Retry |
 | `STALE_RESULTS` | Inputs changed after an assessment | Explicit stale marker or clear all dependent results | Reassess |
 
-Only an API response can set model `AVAILABLE`. Current S4–S5 visuals use returned EMI, debt burden and risk; local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve user form state when navigating, clear incompatible state when `model_version` changes.
+Only an assessment API response can set model `AVAILABLE`. S4–S5 visuals use returned EMI, debt burden and risk; S6 shows server-derived evidence readiness, findings and dependencies without a prediction. Local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve the documented volatile state behavior, and clear incompatible state when `model_version` changes.
 
 ## 5. Sample demonstration story (fictional data, no predetermined score)
 
@@ -159,8 +203,8 @@ Only an API response can set model `AVAILABLE`. Current S4–S5 visuals use retu
 2. Assess; show the **actual model result** and separately the demo policy outcome; do not rehearse a specific probability before training.
 3. In fixed-payment mode set annual income to $54,000 (−10%). The backend holds $1,000 existing obligations fixed, derives DTI and returns actual scenario risk and policy outcomes. An explicitly edited DTI instead changes the assumed obligations; explain that different assumption before comparing.
 4. Mark FICO unknown, show withheld score and evidence priority; enter **680** again and refresh assessment (the case is fictional; no document was really verified).
-5. Compare 36-month amount candidates subject to minimum financing need (e.g., $9,000); explain EMI and total interest with 12% illustrative rate.
-6. Export report and explain selective-label limitation: funded-only outcomes; 27M+ rejected records have no observed subsequent repayment status.
+5. Future S7 only: compare 36-month amount candidates subject to minimum financing need (e.g., $9,000); explain EMI and total interest with 12% illustrative rate.
+6. Future S7 only: export a report and explain the selective-label limitation: funded-only outcomes; 27M+ rejected records have no observed subsequent repayment status.
 
 **Zero-fabrication rule:** never write demo narration asserting that a scenario “moves risk from 5% to 45%” unless that is literally the saved model output for the stated input and model version. Any prerecorded screenshots must identify their model/version and date.
 

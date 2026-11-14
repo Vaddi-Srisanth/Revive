@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** S0–S4 completed locally; approved S4 commit is `95d93dc27c7b6e488b242710f8f66db595bc35fd`. S5 implementation is authorized on `feature/s5-decision-stability` and remains subject to owner review before committing. S6–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S5 completed and accepted locally through S5 commit `ca32624155d825d8604e2107029bf6da5f212b1f`. S6 Evidence Priority is implemented and verified locally on `feature/s6-evidence-priority`, awaiting owner review before committing. S7–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -29,7 +29,7 @@
 | S3.5A | Academic handoff, private Kaggle package preparation, hosting plan | Integration + ML | S3 | Reviewed documentation, private-package checks and unchanged S3 verification; publication deferred |
 | S4 | Three-page browser frontend and local API connectivity | Frontend + integration | S3.5A | Local fictional browser-to-FastAPI E2E proof and tests; public deployment separately approved |
 | S5 | Decision Stability | Backend + frontend | S4 | Scenarios recalc real model + accounting invariants |
-| S6 | Evidence Priority | ML + backend + frontend | S5 | Rank algorithm benchmark + UI with no fake priority |
+| S6 | Evidence Priority | Backend + frontend + integration | S5 | Exact deterministic impact-policy tests, real fictional API/UI examples and honest method/affected-output explanations |
 | S7 | Alternatives + final decision report | Backend + frontend | S6 | Valid amounts, EMI arithmetic, tradeoffs, report fidelity |
 | S8 | Release audit, presentation, public URLs | All | S7 | `TESTING.md` release checklist, public URLs, model card |
 | S9 | Selection Bias Observatory / 24-60 EMI-only | Optional | S8 | Separately tested, truthful addition |
@@ -90,7 +90,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 6. S4 — Three-page browser frontend with local API integration
 
-**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. Implement `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. Show only functional navigation links. The original S4 scope excluded S5–S7; the current S5 authorization below adds only Decision Stability.
+**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. The completed S4 pages are `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. The original S4 scope excluded S5–S7; accepted S5 and active S6 add only their real functional pages.
 
 **Tasks:** build tokens and accessible responsive navigation; fetch `/health` and `/api/v1/metadata`; populate supported categories and distinguish observed-support warnings from schema validation limits; submit exact typed assessment fields to `/api/v1/assess`; render genuine policy, historical risk, affordability, versions, evidence and limitations separately. Support USD, fixed 36 months, qualifying existing debt or DTI, all bureau fields, explicitly unknown evidence and a clearly labeled fictional applicant. Handle 422/503/timeouts, loading, missing evidence, unfamiliar categories, withheld predictions and stale-result invalidation. Never hardcode probabilities or duplicate server finance/inference logic.
 
@@ -99,6 +99,10 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 **Acceptance:** all three pages work over local HTTP, a fictional browser assessment matches an independent call to the unchanged local FastAPI backend, and mobile/keyboard, 422/503/timeout, withheld, stale-edit and direct-load-empty states pass. Kaggle publication and public deployment are independent, separately approved later gates. S4 can proceed with the existing privately provisioned local model/backend. P1 differentiators remain for S5–S7.
 
 ## 7. S5 — Decision Stability Lab
+
+**Completed and accepted at `ca32624155d825d8604e2107029bf6da5f212b1f`.**
+The archived slice is `docs/slice-spec-s5.md`; the owner accepted its bounded
+post-commit product-quality audit before activating S6.
 
 **Current API approach:** reuse `POST /api/v1/assess` for one user-selected
 scenario per comparison. Existing validation, finance, support checks and the
@@ -137,20 +141,55 @@ and **NOT RUN**: S5 must not reopen the sealed 2014 holdout or change S2 evidenc
 
 **Exit:** a reviewer can use the native REVIVE controls and see authentic
 recomputation and financially consistent differences on desktop/mobile. Record
-actual fictional inputs/outputs and checks in status.md. Stop for owner review
-before committing S5; no S6/S7, push, merge, publication or deployment.
+actual fictional inputs/outputs and checks in status.md. S5's owner-review and
+local commit gate is complete. S6 is separately activated below; S7, push, merge,
+publication and deployment remain outside the current authorization.
 
-## 8. S6 — Evidence Priority Engine (high scientific scrutiny)
+## 8. S6 — Evidence Priority Engine
 
-**API:** `POST /api/v1/evidence/priority`. **Minimum useful behaviour:** correctly list missing known feature keys; withhold complete-score when missing critical; suggest which **specific** missing evidence to verify next, with a method label. The differentiator only qualifies as **sensitivity-ranked** after training-only candidate distributions and an evaluated ranking are implemented.
+**Owner-approved scope:** a deterministic, explainable decision-impact policy,
+not empirical sensitivity acquisition or formal value of information. The
+original masked-data experiment remains preserved in ML_RESEARCH section 8 and
+is **deferred / NOT RUN**; the 2014 holdout stays sealed. Do not fit reference
+distributions, sample unknown values, assign ML importance scores or invent
+probability-impact estimates. Functional synthetic tests are not a scientific
+acquisition benchmark.
 
-**ML research tasks:** masked held-out feature experiments and baselines (random/most missing/global importance), avoid 2014 test-driven tuning; define priority metric (e.g., risk-range width and potential policy flips) and candidate assumptions, selected cost weights if any; quantify effectiveness against baseline. Ensure FICO and income candidates are realistic, no arbitrary values masquerading as predicted outcomes. If algorithm fails scientific test, ship **transparent required-fields checklist**, **not** a falsely branded high-confidence evidence AI engine.
+**API:** add the bounded `POST /api/v1/evidence/priority` contract in TRD 6.6,
+reusing the existing strict AssessmentRequest, preparation, model-support and
+affordability rules. Preserve S3–S5 assessment behavior and existing schemas.
+The evidence route performs no model inference. `READY` means the evidence
+requirements are met, not that a prediction was generated. Invalid/inconsistent
+inputs remain 422; model/policy mismatches and unavailable service fail honestly.
 
-**Performance:** limit candidate draws per missing field; batch pipeline calls; cache reference distributions from trusted training artifact; do not persist applicant data; P95 under budget where hosting permits.
+**Priority:** version `evidence-impact-v1`, method
+`decision-impact-policy-v1`. Sort blocking findings before review and then
+informational findings. Within each tier, financial blockers precede risk-only
+findings by the number of currently unavailable EMI/combined-burden outputs;
+then use canonical feature order and issue code as stable ties. Explain the
+actual dependency/effect for each finding, with source and correction action.
+No arbitrary numeric weight is described as learned importance. Completeness
+counts mean presence, not verified accuracy or supported model validity.
 
-**UI:** mark field unknown → score withheld if critical → evidence ranking or honest unavailable fallback → enter actual fictional value → reassess.
+**UI:** add `explore.html` as Evidence Priority and extend only functional
+five-page navigation. Read a recoverable original assessment or valid typed
+volatile draft; drafts are explicitly unscored. Display completeness, ranked
+cards, affected outputs, reasons, sources, next actions, and sufficient,
+WITHHELD, incomplete, unsupported, loading and failure states. Link correction
+back to the existing Assessment controls. No S7 alternative/report controls.
 
-**Exit:** algorithm and metric documented in report; an actual benchmark run is stored in metrics; no hardcoded importance claim without evidence.
+**Privacy/lifecycle:** keep rankings page-local and manual inputs volatile.
+Retain the existing bounded exact-fictional fallback only; direct loads without
+recoverable input show an honest empty state. Refresh recomputes current input,
+and reset/expiry/replacement/model change/newer work/navigation invalidate late
+responses. Validate response shape and request/context identity; render text
+safely and provide accessible announcements/focus and keyboard/mobile layouts.
+
+**Exit:** exact ordering/dependency tests, unchanged 422 behavior, complete
+Python/JavaScript suites, Ruff/dependency/syntax/links/Git hygiene, frozen hashes,
+and real fictional browser-to-FastAPI examples with desktop/mobile screenshots.
+Record actual outputs and coverage limits in status.md. Stop for owner review
+before staging or committing; no S7, push, merge, publication or deployment.
 
 ## 9. S7 — Responsible Alternatives and decision report
 
@@ -184,7 +223,7 @@ A selection-bias explorer for rejected vs funded file distributions (date/field 
 1. Preserve **correct real model + policy + FastAPI + one public browser frontend assessment** above all bells and whistles.
 2. Preserve one well-tested **Stability Lab**; it is the best visual differentiator.
 3. Add alternatives with true EMI, keeping unsupported risk changes explicitly omitted.
-4. Add Evidence Priority **only as genuine scored prioritisation if evaluated**; otherwise honest missing-evidence workflow.
+4. Preserve the transparent tested S6 decision-impact policy. A future sensitivity-acquisition ranking requires separately authorized research and actual evaluation; never invent a score or claim acquisition superiority.
 5. Drop SHAP, optional charts, P2 simulations and visual decoration before scientific integrity or live connectivity.
 
 A hackathon deadline is a deadline, **not** permission to fake a capability. State incomplete features transparently.
