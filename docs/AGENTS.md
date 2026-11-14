@@ -1,5 +1,12 @@
 # AGENTS.md — REVIVE Coding Agent Constitution
 
+> **Historical S0 planning snapshot.** This duplicate is retained for provenance,
+> including its original Streamlit references. It does not define the current
+> frontend, active slice or agent workflow. Follow the authoritative
+> [root AGENTS.md](../AGENTS.md), [root status](../status.md) and
+> [active root slice](../slice-spec.md). Current REVIVE uses HTML/CSS/vanilla
+> JavaScript; S8 is limited to owner-authorized local deployment readiness.
+
 **Document ID:** REVIVE-AGENT-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Applies to:** Codex, OpenCode, other AI coding agents, and human contributors.  
 **Read first:** [status.md](status.md), [slice-spec.md](slice-spec.md), [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [TESTING.md](TESTING.md).

@@ -25,3 +25,10 @@ credentials.json
 *.jsonl
 *.ndjson
 *.rar
+
+# Private S8 runtime provisioning; base64 is model data, not public source.
+*.joblib.b64
+model_manifest.json
+data_audit.json
+/secrets/
+/private-bundle/

@@ -1,7 +1,7 @@
 # REVIVE — Application Flow, UX States and Demo Narrative
 
 **Document ID:** REVIVE-UX-001 | **Version:** 1.0 | **Date:** 2026-11-11  
-**Primary personas:** lending reviewer (fictional demonstration), applicant viewer, hackathon judge.  
+**Primary personas:** HOD/SDC faculty evaluator, lending reviewer (fictional demonstration), applicant viewer.
 **References:** [PRD.md](PRD.md) for product requirements, [TRD.md](TRD.md) for response field names, [TESTING.md](TESTING.md) for UX gates. Every screen below must honestly reflect model availability.
 
 ## 1. Experience principle
@@ -10,7 +10,7 @@ The app is one clear decision workflow, **not** a collection of disconnected AI 
 
 ## 2. Visual information architecture
 
-**Desktop:** shared product bar/sidebar and model/cohort status. Accepted S4–S6 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability → Evidence Priority`. Active S7 extends `explore.html` to Evidence & Alternatives and adds `report.html` as the sixth functional page. **Mobile:** stacked sections with accessible controls and readable financial tables. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty or missing-section state when recovery is unavailable; restoring a demo clears stale results.
+**Desktop:** shared product bar/sidebar and model/cohort status. Accepted S4–S7 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability → Evidence & Alternatives → Decision Report`. S8 preserves these six pages while preparing the same-origin production server and HOD demonstration; it does not redesign the journey. **Mobile:** stacked sections with accessible controls and readable financial tables. No login, chat widget, applicant identifiers or upload of real documents. Preserve the documented volatile handoff and its honest empty or missing-section state when recovery is unavailable; restoring a demo clears stale results.
 
 ```
 Landing/methodology
@@ -252,6 +252,12 @@ Report title: “REVIVE demonstration assessment — not a credit approval lette
 Only an assessment API response can set model `AVAILABLE`. S4–S5 visuals use returned EMI, debt burden and risk; S6 shows server-derived evidence readiness without a prediction. S7 alternatives are finance-only, and the report assembles genuine available sections without new inference. Local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve volatile state behavior and clear incompatible sections when the source or model/policy context changes.
 
 ## 5. Sample demonstration story (fictional data, no predetermined score)
+
+For the current HOD rehearsal, exact inputs, dated actual reference outputs,
+stored model-selection/final metrics and submission gates, use
+[docs/hod-demonstration.md](docs/hod-demonstration.md). New S8 observations are
+recorded separately in status.md. Public HTTPS and Kaggle URLs remain distinct
+unfulfilled deliverables until separately approved and externally verified.
 
 **Case “Applicant A” (fabricated for presentation):** 36-month, **$15,000** request, **$60,000/year** income, **$1,000/month** qualifying existing debt, employment **5 years**, `RENT`, `debt_consolidation`, lower FICO bound **680**, prior delinquencies **0**, revolving utilisation **35%**, recent enquiries **1**, open accounts **6**.
 

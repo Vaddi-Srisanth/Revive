@@ -1,7 +1,7 @@
 # REVIVE — Technical Requirements & Architecture (TRD)
 
 **Document ID:** REVIVE-TRD-001 | **Version:** 1.0 | **Date:** 2026-11-11  
-**Status:** implementation specification, subject to science gates in [ML_RESEARCH.md](ML_RESEARCH.md).  
+**Status:** S0–S7 accepted; S8 local production readiness is active, with execution evidence in status.md and deployment gates in [docs/s8-deployment.md](docs/s8-deployment.md). Subject to the unchanged science gates in [ML_RESEARCH.md](ML_RESEARCH.md).
 **Authoritative boundaries:** [PRD.md](PRD.md) owns product scope; this file owns HTTP contracts and component interfaces; [APP_FLOW.md](APP_FLOW.md) owns screens; [TESTING.md](TESTING.md) owns acceptance tests.
 
 ## 1. Technical objective and hard constraints
@@ -49,7 +49,7 @@ Inference, EMI, combined debt burden and illustrative eligibility are calculated
 | API | FastAPI, Pydantic v2, Uvicorn | OpenAPI `/docs`, typed response models |
 | UI | HTML, CSS, vanilla JavaScript and Fetch | Multi-page browser application |
 | Tests | pytest, FastAPI TestClient, optional Playwright browser smoke, Ruff | Unit, contract, scientific and live checks |
-| Deployment | HTTPS reverse proxy, static frontend and loopback FastAPI | No need to host a training job; free tiers may sleep/change availability |
+| Deployment | One production ASGI app serves the exact frontend allowlist and existing FastAPI on one origin; managed HTTPS at an approved host | Exact Python 3.13.3 container; private runtime bundle; public deployment not yet authorized |
 | Versions | GitHub PRs, branches, pinned lock/requirements, GitHub Actions | Four-person integration discipline |
 
 Optional SHAP only after tested correct feature attribution and acceptable latency; avoid model import / package conflicts. Avoid database for v1; manually entered applicant state must remain volatile and must not be persisted. Separate HTML page navigation destroys ordinary JavaScript memory; the proposed privacy-aware handoff and direct-load empty state are specified in docs/s4-design.md. No applicant accounts or production data retention.
@@ -512,6 +512,32 @@ print action and preview with fictional input;
 review screenshots/generated PDFs remain outside tracked files. Nothing is
 automatically transmitted to an external service or saved to a report database.
 
+### 6.9 `GET /readyz` — S8 production readiness
+
+The additive production factory `backend.app.production:create_production_app`
+serves the six exact frontend page routes and approved assets alongside existing
+API routes. It preserves `/health` and S3–S7 response semantics. `GET /readyz`
+returns `200 {"status":"ready"}` only when the trusted startup bundle is loaded,
+otherwise `503 {"status":"unavailable"}`. It does not run applicant inference,
+expose private paths or replace existing health behavior.
+
+`scripts/start_production.py` verifies exact Python 3.13.3, the fictional startup
+fixture and exactly three approved private files, then starts one Uvicorn worker
+using the existing verified loader. Generic Docker uses a read-only binary mount
+at `/run/secrets`; `REVIVE_PRIVATE_DIR` selects the absolute private directory.
+Render supplies plaintext `/etc/secrets` with `REVIVE_SECRET_ENCODING=base64`:
+`revive_risk_pipeline.joblib.b64`, `model_manifest.json`, `data_audit.json`.
+The launcher decodes verified bytes only into private ephemeral runtime space.
+Model bytes never enter the source/image context or environment-variable values.
+
+Only approved frontend files are routable, with path/symlink escape protection;
+there is no repository-root static mount or permissive SPA fallback. Production
+disables debug docs, applicant access logging and untrusted forwarded headers;
+adds security/cache headers; and bounds concurrency/backlog at 64. Existing
+bounded JSON/body/candidate checks and browser timeout/retry behavior remain.
+See [the deployment runbook](docs/s8-deployment.md) for exact local commands,
+private provisioning, provider specifications, validation limits and approval.
+
 ## 7. Finance and eligibility engine
 
 **Finance:** `monthly_rate = nominal_apr / 12`; for principal `P > 0`, months `n > 0`, EMI `P*r / (1 - (1+r)**(-n))` if r > 0, else `P/n`. `total_repaid = EMI*n`; `total_interest = total_repaid-P`; compute using full precision, round **display only** to cents, avoid rounding intermediate EMI. Validate invariants (`EMI > 0`, interest ≥ 0 for nonnegative rates, monthly decline in outstanding balance, zero-interest case). Fees/insurance/taxes not included.
@@ -544,9 +570,9 @@ automatically transmitted to an external service or saved to a report database.
 
 ## 10. Deployment and environment
 
-**Backend hosting:** Install both backend/requirements.txt and ml/requirements.txt. Provision the pinned files and use loopback Uvicorn behind the HTTPS proxy as described in docs/s3.5-hosting.md.
+**S8 hosting preparation:** install both unchanged requirement files on exact Python 3.13.3. The minimal Docker image runs the one-worker production launcher; privately mount the three pinned files and use the same verified loader. Render configuration keeps automatic deployment off and the provisional paid tier unapproved. See [docs/s8-deployment.md](docs/s8-deployment.md) for actual commands, provider sources, capacity/cost and separate deployment gates. The S3.5 hosting document preserves its earlier local/reverse-proxy handoff history.
 
-**Frontend:** Serve the static HTML pages and assets. Use relative API URLs behind a same-origin reverse proxy. Public browser configuration contains no secrets.
+**Frontend:** the production ASGI app serves only the six approved pages and exact assets; existing relative Fetch paths share its origin. The local two-process development proxy remains available. Public browser configuration contains no secrets.
 
 **Local startup (after files exist):**
 ```bash

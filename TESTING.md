@@ -2,6 +2,8 @@
 
 **Document ID:** REVIVE-QA-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Status:** test design, **not test results**.  
+**Current slice:** S8 local production readiness; actual commands, coverage and
+unavailable checks belong in status.md. Public deployment remains a separate gate.
 **Owners:** QA/integration coordinates; ML owner certifies scientific claims; backend/frontend owners supply automated coverage.  
 **Source of truth:** [TRD.md](TRD.md) API, [ML_RESEARCH.md](ML_RESEARCH.md) methodology, [APP_FLOW.md](APP_FLOW.md) UX; active [slice-spec.md](slice-spec.md).
 
@@ -199,13 +201,19 @@ to separately authorized S8 release work.
 | UI-04 | Change scenario | Previous scenario result cleared/marked stale |
 | UI-05 | Mobile/keyboard | Usable inputs; visual chart textual equivalent |
 | UI-06 | Timeout/503 | Retry action and no fake result |
-| DEP-01 | Backend public URLs, after separate deployment approval | `/health`, `/api/v1/metadata` and model status tested externally; `/docs` remains local opt-in only |
+| DEP-01 | Backend public URLs, after separate deployment approval | `/readyz` 200 only with trusted loaded model; compatible `/health`, metadata and real fictional parity tested externally; `/docs` remains local opt-in only |
 | DEP-02 | Frontend public URL | Loads externally and calls actual public API |
 | DEP-03 | Fictional E2E case | UI result matches independent direct API response |
 | DEP-04 | Cold-start test | UI explains wake-up delay rather than using placeholder scores |
 | SEC-01 | Repository secrets scan | No real borrower rows, `.env`, API tokens or IDs |
 | SEC-02 | Artifact check | SHA/manifest valid; no untrusted pickle loading |
 | SEC-03 | Logging/errors | No full financial profiles logged; no debug stacktrace to client |
+| DEP-05 | S8 one-origin production server | All six exact pages/assets and existing APIs function; unknown/private/source/traversal/symlink paths denied; no repository-root static mount |
+| DEP-06 | Missing/invalid private runtime bundle | Readiness 503 or launcher fails closed; original loader and exact Python/version/hash gates preserved; no fallback score |
+| DEP-07 | Container image and runtime | Exact Python 3.13.3 pins, nonroot one-worker execution and private read-only bundle; private bytes absent from build context/layers; unavailable engine explicitly NOT RUN |
+| DEP-08 | Render text-secret adapter | Exactly three hash-verified files; bounded strict base64 decode only at runtime; no model deserialization during export/verification; no secret bytes in env/source/logs |
+| DEP-09 | Startup/resource/provider assessment | Separate measured local startup/RSS from published host capacity; report Linux-build, cold-start and paid-plan limits rather than assuming parity |
+| SEC-04 | Production headers/cache/limits | CSP permits real module worker/fonts/Fetch/print without broad allowances; API/page/worker no-store, safe asset caching, sanitized failures and bounded concurrency |
 | ETH-01 | UI/report | US historical funded-loan cohort; no actual lender approval |
 | ETH-02 | Finance | 12% illustrative nominal annual reducing-balance, fees excluded |
 | ETH-03 | Selection | Rejected != default; no naive approval rate from archive counts |
@@ -213,7 +221,7 @@ to separately authorized S8 release work.
 
 ## 11. Test commands and environments
 
-Current local S4–S7 verification commands are below. Their presence is not a
+Current local S4–S8 verification commands are below. Their presence is not a
 claim of execution; record actual results and environment in status.md.
 Use the unchanged pinned specifications with native Python 3.13.3, and the
 local same-origin setup in frontend/README.md.
@@ -231,7 +239,7 @@ artifact. Do not reopen the 2014 holdout for S5–S7 functional checks.
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
 
-## 12. Performance goals (not measured)
+## 12. Performance goals and recorded local measurements
 
 | Endpoint | Warm P95 goal | Conditions |
 |---|---|---|
@@ -241,6 +249,14 @@ Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **sep
 | `/api/v1/alternatives` | Under 5 seconds | One original plus at most three finance-only supported smaller amounts; no candidate model calls |
 
 Collect at least 30 warm requests per endpoint in a consistent environment, report median/P95 and hosting details. Cold-start latency is separately visible.
+
+S8 executed 30 fictional requests per endpoint at concurrency four in the local
+512MiB/0.5-CPU Linux amd64 container under emulation. Median/P95 and startup/memory
+observations are recorded in [status.md](status.md) and
+[docs/s8-deployment.md](docs/s8-deployment.md). All three measured local P95 goals
+passed. This does not establish a hosted SLA, sustained-load certification or
+public cold-start performance; those checks remain NOT RUN until deployment
+approval and actual on-host verification.
 
 ## 13. Required slice exit criteria
 
@@ -252,7 +268,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 - **S5:** functional `stability.html` using genuine `/assess` results, fixed-debt/explicit-DTI consistency, immutable baseline, correct USD/pp deltas, warnings/null states, responsive accessible UI and stale-response/privacy protection; fictional direct-model parity without reopening holdout data.
 - **S6:** explicitly labelled deterministic decision-impact policy, exact bounded ordering/dependency tests and genuine fictional API/UI findings with reasons, sources, affected outputs and correction actions; honest readiness/withheld/support/error/privacy states. No empirical sensitivity-acquisition or value-of-information claim.
 - **S7:** explicit minimum need, deterministic supported smaller 36-month finance-only comparisons with shared-helper parity, honest partial/no-valid states and tradeoffs; genuine current-source report sections or explicit availability limits, volatile privacy/context guards and verified browser print preview/action.
-- **S8:** independent public-URL test, security/ethics and complete demo.
+- **S8 local readiness:** concrete production package/private provisioning, full regression/security/privacy checks, actual fictional production browser/API and HOD/print rehearsal, provider capacity/cost assessment and explicit unavailable build/host coverage. Public deployment and external URL checks require separate owner approval; do not claim them complete from local results.
 
 ## 14. Recorded test-run template
 

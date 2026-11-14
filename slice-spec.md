@@ -1,107 +1,71 @@
-# Active slice S7 — Responsible Loan Alternatives and Decision Report
+# Active slice S8 — Deployment readiness and HOD demonstration
 
-Owner approval: November 14, 2026. Start from accepted S6 commit
-`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646` on
-`feature/s7-alternatives-report`. S6 is archived in docs/slice-spec-s6.md.
-The bounded S7 slice is implemented and verified. The owner subsequently
-authorized committing and pushing the verified source to
-`https://github.com/Vaddi-Srisanth/Revive.git`. Stop after source publication; S8 is not activated.
+Owner authorization: November 14, 2026. Start on `feature/s8-deployment` from
+approved S7 commit `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`, whose source
+history was pushed to the owner-selected Revive repository. The exact completed
+S7 slice is archived in [docs/slice-spec-s7.md](docs/slice-spec-s7.md).
 
-## Implementation approach
+## Goal and implementation approach
 
-Extend `frontend/explore.html` with Responsible Loan Alternatives while preserving
-the S6 Evidence Priority experience. Add `frontend/report.html` as the sixth
-functional page, with shared navigation, approved S4 colors/Instrument fonts,
-responsive layouts, visible keyboard focus and safe DOM text rendering. Reuse
-the existing assessment, finance, policy, support and evidence definitions.
+Prepare and verify a concrete production-serving package, deployment runbook and
+honest HOD demonstration. Preserve the six working HTML/CSS/vanilla JavaScript
+pages, current API contracts, actual model outputs, scientific limitations,
+approved visual identity and privacy lifecycle. This slice authorizes local
+engineering and verification; it does not authorize a public deployment.
 
-A bounded additive alternatives API is justified to keep the existing precise
-financial calculations and policy rules on the server. Preserve S3–S6 contracts
-and behavior; document the exact new wire contract in the root TRD. Strict invalid
-inputs stay typed errors, and changed/unavailable context fails honestly.
-Do not duplicate EMI, burden or eligibility policy formulas in JavaScript.
+Use one production ASGI application to serve only the frontend allowlist and the
+existing FastAPI routes on the same origin. Keep relative Fetch requests, add a
+truthful readiness probe without changing existing `/health` behavior, use one
+worker initially, and preserve default-disabled development documentation.
+Provide a minimal container targeting exact Python 3.13.3 and unchanged pinned
+dependencies, with nonroot execution, bounded requests and quiet safe logs.
 
-## Responsible alternatives
+Keep the manifest, trusted frozen Joblib model and pinned aggregate audit private.
+Provision only those approved serving files through a private runtime mount,
+outside public static paths and the source/image build context. Reuse the
+existing verified loader and hash/runtime checks; never deserialize a model from
+an arbitrary URL. Do not include datasets, borrower rows, approval/evaluation
+records, credentials, screenshots or generated reports in source or the image.
 
-Require an explicit positive minimum borrowing need, no greater than the
-original requested amount, before generating comparisons. Use deterministic,
-bounded, smaller positive amounts within existing observed model support and
-at or above that declared need. Preserve all other application inputs, including
-the original DTI/debt source, unknown evidence and valid zeroes. Keep 36 months,
-12% nominal annual reducing-balance APR, excluded fees and the illustrative
-40% combined-burden guideline unchanged. This rate is an assumption, not a
-lender quotation, bank-approved offer or refinancing product.
+## Hosting and review deliverables
 
-The S7 implementation is finance-only for alternative amounts: it must not run
-candidate model inference, interpolate historical probabilities or imply risk
-improvement. Show real original and alternative EMI, combined burden, existing
-debt, illustrative policy, cost and signed differences from shared backend
-calculations. Clearly label that alternative historical risk was not computed.
-The original workflow risk, including genuine WITHHELD, remains separate.
+Research an appropriate provider using current official documentation: exact
+runtime/container support, price and spending implications, memory/CPU, startup
+and sleep behavior, HTTPS/same-origin routing and private-file provisioning.
+Record measured local memory/startup separately from provider specifications.
+Make unavailable build/browser/host coverage explicit, with no invented PASS.
 
-Show reduced financing as an explicit tradeoff. No row is a recommendation of
-financial optimality or actual approval. If no supported positive smaller amount
-meets the declared need, or necessary financial inputs are unavailable, give an
-honest reason rather than a zero-loan solution, guessed input or unsupported offer.
-Keep the original assessment intact and retain appropriate support warnings.
+Document setup, configuration, private provisioning, readiness, recovery,
+rollback and external smoke tests in `docs/s8-deployment.md`. Prepare
+`docs/hod-demonstration.md` with the problem, stakeholders, exact 11 model
+inputs, class-1 interpretation, separate policy/finance outputs, actual stored
+metrics/model selection, all three differentiators, a complete fictional case
+and a submission checklist. Reuse verified prior outputs only when clearly
+dated/model-bound; record any newly executed runtime checks as such.
 
-## Decision report and printing
+The faculty requires a live HTTPS application/API URL and a separate verifiable
+Kaggle Models URL/version by November 21, 2026. Neither is claimed to exist by
+this slice. Kaggle publication is deferred until nearer that date and requires
+separate owner approval; public visibility and Apache-2.0 remain pending choices.
 
-Build a readable report from actual available current outputs only: original
-submitted details, assessment date/model identification, original historical risk
-or WITHHELD, illustrative policy explanations, EMI/burden, S6 completeness and
-ranked findings, genuine S5 sensitivity observations when recoverable, and actual
-S7 alternative comparisons when recoverable. Include relevant section timestamps
-and context, financial assumptions, historical US funded/resolved 36-month cohort,
-selection/model limitations, noncausal caveats and a clear demo-only disclaimer.
-No invented audit certification, loan approval, uncomputed analysis or fake chart.
+## Verification and stop boundary
 
-Missing, unavailable, lost or stale sections must be labelled explicitly. A report
-must not treat a typed draft as a completed model assessment or silently substitute
-a new model output for an old one. Direct navigation without a recoverable original
-has an honest empty/recovery state; unsupported optional-section recovery is not
-a successful restore. Report no stale values as current after input/context changes.
+Run full Python/JavaScript tests, Ruff, dependency checks, local production
+frontend-to-FastAPI tests with fictional data, all six page routes, safe static
+allowlisting, missing/incorrect bundle readiness, withheld/invalid/unavailable
+paths, privacy/logging/security headers, stale/reset/navigation/print behavior
+and available desktop/mobile/browser coverage. Test the container if the local
+engine is available; a native-app test is not proof of a Linux image build.
+Record host/public-URL checks as NOT RUN until approved and actually executed.
 
-Provide an accessible Print / Save as PDF action using browser printing and a
-proper print stylesheet. Verify print preview for readable pagination, complete
-financial/evidence sections, legible units and no application-navigation clutter.
-No separate PDF library, automatic external transmission, backend report database,
-accounts or durable report persistence is required or authorized.
-
-## Volatile section handoff and privacy
-
-Ordinary page variables do not survive full HTML navigation. S7 may add only a
-bounded volatile SharedWorker handoff for genuine computed evidence, sensitivity
-and alternatives sections, bound to the current original input/assessment and
-model/policy context, with timestamps and the existing workspace expiry. It must
-not overwrite the original, leak across independent workspaces or become an
-unbounded history. Edits, reset, newer work, expiry, source replacement, changed
-versions and navigation cancellation invalidate stale asynchronous results.
-
-Manual profiles, hypothetical inputs, section outputs and reports must never
-enter durable browser storage, URLs or external services. Keep the existing exact
-fictional session fallback limited to the original workflow fixture/assessment;
-do not serialize arbitrary optional sections to recover them. If worker support
-or lifetime is unavailable, show lost/missing sections honestly. Render all
-application/API text safely and preserve the S4–S6 behavior under regression tests.
-
-## Required verification and stop boundary
-
-Test shared-helper parity for baseline/alternative EMI, precise burden/policy,
-cost/delta units, invalid/minimum/support/boundary amounts, zeroes and missing
-evidence. Verify real fictional browser-to-FastAPI alternatives and unchanged S6
-rankings. Cover report complete/missing/withheld/stale sections, section context
-binding/expiry/reset/privacy, print preview and print action, refresh/navigation,
-timeout/offline/retry/concurrent requests, safe dynamic text, keyboard and
-desktop/mobile layouts in Chromium. Report Safari/Firefox limits honestly.
-
-Run complete Python and JavaScript suites, Ruff, pip check, syntax/whitespace,
-documentation/local links, Git ignore/sensitive-file hygiene and frozen artifact/
-manifest/staging/audit hash checks. Record actual fictional alternative amounts,
-EMI/burden, report/print observations and test results; never invent PASS evidence.
-
-Do not retrain/recalibrate or modify the frozen model, reopen the 2014 holdout,
-change saved metrics/manifests/audit records or existing S3–S6 semantics, add model
-families/PCA/stacking, perform unrelated redesign/refactors, start public release,
-publish to Kaggle or merge. The subsequent owner instruction authorizes only the
-verified S7 commit and source push to the repository above. Stop after that push.
+Compare frozen/staging/audit hashes; preserve the S2 model, stored metrics,
+manifests, original ML research protocol, finance assumptions and S3–S7 behavior.
+Do not retrain, recalibrate, open the 2014 holdout, add model families, undertake
+unrelated redesign, start S9, publish a model, deploy publicly, incur provider
+charges, enter credentials, push or merge. The original implementation checkpoint
+required owner review before committing. On November 14, 2026, the owner accepted
+S8 and authorized only the reviewed 28-file local commit after final manifest,
+integrity, provisioning and staged checks, with message
+`feat: prepare REVIVE production deployment and HOD demonstration`.
+Stop after that local commit and report its exact scope and hosting blockers;
+public hosting and publication require separate approval.

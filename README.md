@@ -1,6 +1,24 @@
 # REVIVE
 
-REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and local FastAPI assessment service at `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A was accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`, S4 at `95d93dc27c7b6e488b242710f8f66db595bc35fd`, S5 at `ca32624155d825d8604e2107029bf6da5f212b1f`, and S6 Evidence Priority at `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 finance-only Responsible Loan Alternatives and the printable Decision Report are implemented and functionally verified locally on `feature/s7-alternatives-report`, with final repository checks recorded in status.md and owner authorization to commit and push the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`. See [frontend/README.md](frontend/README.md) for setup, accounting, privacy and tests. Use fictional requests under `samples/`. See [status.md](status.md) for executed evidence and limitations.
+REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S7 are completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`, with full prior history preserved in the owner-selected [Revive source repository](https://github.com/Vaddi-Srisanth/Revive). That repository is verified private; evaluator access is an owner decision. S8 local production readiness and the HOD demonstration are active on `feature/s8-deployment`. No live HTTPS app/API URL or Kaggle publication is claimed. S8 commit/push/merge, paid host creation and public deployment/publication require separate owner review. Use fictional requests under `samples/`; see [status.md](status.md) for actual checks and limitations.
+
+## Local production readiness and HOD review
+
+S8 packages one same-origin production ASGI server for the six frontend pages
+and existing APIs, with exact Python 3.13.3, a truthful `/readyz`, unchanged
+trusted frozen-model loading and three private runtime files. Private model
+bytes, datasets, credentials and review artifacts are excluded from source and
+the default-deny container build context. No model retraining or holdout access
+is part of deployment preparation.
+
+- [Deployment runbook](docs/s8-deployment.md): native/container commands,
+  private provisioning, current provider price/capacity research, recovery and
+  separate public release gates.
+- [HOD demonstration and submission checklist](docs/hod-demonstration.md):
+  problem, stakeholders, exact inputs, stored metrics, three differentiators,
+  fictional walkthrough and distinct live-URL/Kaggle deliverables.
+- [Frontend guide](frontend/README.md): development setup, six-page behavior,
+  financial accounting and volatile manual-data/privacy limitations.
 
 ## Windows setup
 

@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** S0–S6 completed and accepted locally through S6 commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and verified locally on `feature/s7-alternatives-report`; the owner authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; S8 remains inactive. S8–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S7 accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are active on `feature/s8-deployment`; stop for owner review before commit/push/merge or public deployment. S9 remains planned. No live HTTPS or Kaggle publication is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -31,7 +31,7 @@
 | S5 | Decision Stability | Backend + frontend | S4 | Scenarios recalc real model + accounting invariants |
 | S6 | Evidence Priority | Backend + frontend + integration | S5 | Exact deterministic impact-policy tests, real fictional API/UI examples and honest method/affected-output explanations |
 | S7 | Finance-only alternatives + printable decision report | Backend + frontend | S6 | Supported smaller amounts meeting stated need, shared finance/policy parity, genuine report sections and verified print preview |
-| S8 | Release audit, presentation, public URLs | All | S7 | `TESTING.md` release checklist, public URLs, model card |
+| S8 | Local production readiness, release audit and HOD demonstration; approved public release is a later gate | All | S7 | Verified local package/runbook/demo and explicit build/host/browser limits; public URLs only after separate approval/external checks |
 | S9 | Selection Bias Observatory / 24-60 EMI-only | Optional | S8 | Separately tested, truthful addition |
 
 ### Why the plan is sequenced this way
@@ -90,7 +90,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 6. S4 — Three-page browser frontend with local API integration
 
-**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. The completed S4 pages are `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. The original S4 scope excluded S5–S7; accepted S5/S6 added their real functional pages, and active S7 extends Explore and adds the genuine report.
+**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. The completed S4 pages are `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. The original S4 scope excluded S5–S7; accepted S5/S6 added their real functional pages, and accepted S7 extended Explore and added the genuine report. S8 preserves that six-page implementation.
 
 **Tasks:** build tokens and accessible responsive navigation; fetch `/health` and `/api/v1/metadata`; populate supported categories and distinguish observed-support warnings from schema validation limits; submit exact typed assessment fields to `/api/v1/assess`; render genuine policy, historical risk, affordability, versions, evidence and limitations separately. Support USD, fixed 36 months, qualifying existing debt or DTI, all bureau fields, explicitly unknown evidence and a clearly labeled fictional applicant. Handle 422/503/timeouts, loading, missing evidence, unfamiliar categories, withheld predictions and stale-result invalidation. Never hardcode probabilities or duplicate server finance/inference logic.
 
@@ -200,6 +200,10 @@ local commit gate is complete; the separately authorized S7 slice follows.
 
 ## 9. S7 — Responsible Alternatives and decision report
 
+**Completed and accepted at `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`.**
+The exact completed specification is archived in `docs/slice-spec-s7.md`.
+The owner-approved source push is complete; its former stop boundary is historical.
+
 **Scope:** finance-only Responsible Alternatives on the existing Explore page,
 preserving S6 evidence, and a functional printable `report.html` as the sixth
 page. No model predictions are computed for alternative amounts. Original
@@ -255,9 +259,30 @@ deployment remain excluded.
 
 ## 10. S8 — Release and demo verification
 
-**Tasks:** clean install from README; pass unit, API, frontend, model science and deploy smoke gates; verify real data source terms; confirm model hash; test model unavailable/cold starts; load fictional case and run complete 3–5-minute presentation; collect Postman exports; capture verified calibration results with actual metrics, not placeholder numbers; test public URLs from an unrelated browser session. Secure environment variables and model distribution. Report all non-completed features honestly and keep older unsupported claims out of slides.
+**Active authorization:** local readiness only on `feature/s8-deployment` from the
+approved S7 baseline. Archive S7, preserve all functional/scientific contracts,
+and prepare one exact-Python production ASGI/container package serving frontend
+and API on one origin. Keep the trusted model/manifest/audit private in runtime
+mounts; preserve the original loader and add truthful `/readyz` without changing
+existing `/health`. Default-deny static/build paths, safe logs, bounded requests,
+nonroot container and unchanged pinned dependencies are required.
 
-**Deliverables after separate deployment approval:** publicly reachable `/health`, `/api/v1/metadata` and frontend, locally verified opt-in API documentation, repository/README, trusted model artifact distribution, model card, metrics, structured evidence benchmark, decision report demo, screenshot/video if desired, and explicit known limitations. **Do not claim deployed until URLs work and smoke tests pass.**
+**Verification:** full automated suites, lint/dependencies, actual fictional
+same-origin production inference/finance/S5–S7, missing/withheld/error/recovery,
+browser/print/privacy/security checks, resource/startup observations and Docker
+build/runtime where available. Do not reopen the 2014 holdout or rerun scientific
+evaluation. Use stored metrics and exact hash comparisons. The S6 masked-data
+benchmark remains deferred / NOT RUN, not a release deliverable disguised as
+completed research. Record unavailable coverage honestly.
+
+**Deliverables:** [deployment runbook](docs/s8-deployment.md), provider price/
+capacity/cold-start/private-provisioning assessment from official sources,
+[HOD guide and submission checklist](docs/hod-demonstration.md), current docs,
+actual test/runtime evidence and limitations. Separate owner approval is required
+for payment/credentials/private host provisioning, public deployment, model
+publication and S8 commit/push/merge. Only after approved external checks may
+the live HTTPS frontend/API URL be claimed. The Kaggle Models URL/version is a
+distinct near-November-21 publication gate; visibility/licensing remain pending.
 
 ## 11. S9 — Optional enhancements only if gates pass
 

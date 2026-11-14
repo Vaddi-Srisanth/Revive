@@ -1,7 +1,7 @@
 # REVIVE — Product Requirements Document (PRD)
 
 **Document ID:** REVIVE-PRD-001  
-**Status:** Approved product baseline; S0–S6 accepted through commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and functionally verified locally, with final repository checks recorded in status.md; the owner authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; S8 remains inactive. Scientific limitations remain explicit.
+**Status:** S0–S7 completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are active on `feature/s8-deployment`. Public deployment, model publication and S8 commit/push/merge remain separate owner gates. See status.md for actual checks; scientific limitations remain explicit.
 **Version:** 1.0 | **Date:** 2026-11-11  
 **Product name:** REVIVE — Explainable Loan Eligibility & Repayment Risk Intelligence  
 **Ownership:** Four-person hackathon team; designate a product/integration owner before code starts.  
@@ -53,7 +53,7 @@ Priority scale: **P0** required for core end-to-end deployment; **P1** signature
 | P-03 | P0 | Return model-estimated historical charge-off probability | Real saved artifact used; probability within [0,1], with model/cohort version and target label |
 | P-04 | P0 | Independently evaluate loan policy and affordability | Never derive `APPROVE` solely from classifier threshold; rules versioned and explicit |
 | P-05 | P0 | Show disclaimer and uncertainty | Historical funded-loan US model; unsupported geography/product cautions displayed |
-| P-06 | P0 | Public deployment | Live frontend calls live FastAPI; /health and /docs reachable; sample valid case tested |
+| P-06 | P0 | Public deployment, after separate approval | Single HTTPS frontend/API origin; truthful /readyz, /health and metadata; real fictional case tested externally. Debug docs stay disabled publicly and are local opt-in only |
 | P-07 | P0 | Evidence and prediction test coverage | Automated tests cover schema, output, pipeline integrity and deployed API |
 | P-08 | P1 | Decision Stability Lab | Scenario changes invoke actual model; DTI/debt dependencies recomputed; non-causal labels |
 | P-09 | P1 | Evidence Priority | Tested deterministic priority by actual output dependencies, support and policy findings; stable ties, affected outputs and next actions; no fabricated quantitative impact |

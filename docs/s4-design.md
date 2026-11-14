@@ -1,4 +1,4 @@
-# S4–S7 browser design contract
+# S4–S8 browser design contract
 
 Warm Editorial + Modern SaaS. Default light theme with balanced,
 information-rich layouts. Define all visual tokens as CSS custom properties.
@@ -30,7 +30,9 @@ On narrow screens, collapse the sidebar into an accessible navigation control.
 Use HTML/CSS and vanilla JavaScript with Fetch, event listeners and DOM updates.
 S4 completes the first three pages; accepted S5 adds Decision Stability as the
 fourth functional page and accepted S6 adds Evidence Priority as the fifth.
-Active S7 extends Explore and adds Decision Report as the sixth functional page.
+Accepted S7 extends Explore and adds Decision Report as the sixth functional page.
+S8 preserves these six pages and the complete visual identity while preparing
+production serving and the HOD demonstration; no redesign or seventh page is added.
 Preserve shared navigation, tokens, metadata integration and
 the established assessment/result and direct-load-empty patterns. Verify mobile layout, keyboard access, stale-result invalidation,
 and 422/503/timeout states. Keep fictional demo state scoped to the active
@@ -136,7 +138,7 @@ manual cross-page handoff is unsupported, explain the privacy limitation; do not
 serialize a manual/scenario profile to recover it. Only the exact labeled S4
 fictional fixture may use its existing expiring session fallback. Record actual
 verification in status.md. S5's local commit and owner acceptance are complete;
-S6 is accepted, and active S7 has its own stop-before-commit gate below.
+S6 and S7 are accepted; S7's original implementation gate is preserved below.
 
 ## S6 Evidence Priority extension — November 14, 2026
 
@@ -226,5 +228,7 @@ invalidate sections and late writes; printing rechecks original identity/expiry.
 No new section, hypothetical profile or report is serialized into durable browser
 storage, URLs or the exact-fictional original-workflow fallback. Unsupported or
 lost worker state gives honest missing sections. Verify safe text, keyboard,
-desktop/mobile and report/print output, then stop before committing S7. S8 and
-public publication/deployment remain separately authorized future work.
+desktop/mobile and report/print output. The S7 checkpoint required owner review
+before committing; S8/public publication/deployment remain separate gates.
+S7 is now accepted at
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`; S8 prepares local readiness only.

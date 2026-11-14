@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-14\
-**Phase:** S0–S6 completed and accepted locally; approved S6 commit `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 Responsible Loan Alternatives and Decision Report is implemented and verified locally, including repository hygiene/integrity reconciliation. The owner subsequently authorized committing and pushing the verified source to `https://github.com/Vaddi-Srisanth/Revive.git`; source publication is in progress.
-**Active slice:** **S7 — Responsible Loan Alternatives and Decision Report; stop for owner review before committing**.
-**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier dashboards and work logs are historical, not current completion claims. S6 local commit acceptance is recorded below. Current work is on `feature/s7-alternatives-report` from the approved S6 baseline; the subsequent owner instruction authorizes the verified S7 commit and source push to `https://github.com/Vaddi-Srisanth/Revive.git`. Public deployment is not claimed.
+**Phase:** S0–S7 completed and accepted through `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and HOD demonstration are accepted on `feature/s8-deployment`; the owner has authorized the reviewed local source commit after final checks. Public deployment/submission URLs remain separate uncompleted gates.
+**Active slice:** **S8 closeout — local commit authorized; stop afterward for hosting approval. No push, merge or public deployment**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see S2 and later closeouts below. Earlier work logs are historical. S7 source is synchronized with the owner-selected private Revive repository; source publication did not deploy an application or publish the model. No live HTTPS URL or Kaggle publication is claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
 
@@ -122,15 +122,14 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Report the implemented and locally verified S7 Responsible Loan Alternatives
-and Decision Report, then stop for owner review
-on `feature/s7-alternatives-report`, from accepted S6 commit
-`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. The root slice specification
-preserves bounded finance-only comparisons, a genuine printable report and
-privacy-preserving volatile section handoff. Preserve S0–S6 history, frozen S2
-scientific evidence and existing assessment/evidence semantics. Record actual
-comparisons, report/print observations and final checks, then stop before staging or
-committing. Do not begin S8, retrain, reopen the holdout, push, merge, publish or deploy.
+Implement and verify only the authorized S8 local production-readiness package
+and HOD demonstration on `feature/s8-deployment`, from accepted S7
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. Follow the active root slice,
+record actual native/container/browser/provider evidence and explicit unavailable
+coverage, and stop for owner review. Preserve the frozen model, original ML
+protocol, saved metrics, sealed 2014 holdout and S3–S7 behavior. Do not commit,
+push, merge, incur host charges, enter credentials, deploy publicly, publish a
+model or begin S9 without separate owner approval.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -856,3 +855,190 @@ bytes, credentials, approval/evaluation records, review screenshots and generate
 reports remain excluded. The reachable-history audit found no such content in
 the prior nine commits. No merge, force push, model publication, public deployment
 or S8 work is authorized by this source push. Stop after confirming the push.
+
+## S7 accepted source closeout — 2026-11-14
+
+S7 was accepted, committed and pushed as
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. The clean approved history was
+verified before creating `feature/s8-deployment`. Earlier uncommitted/in-progress
+S7 source-publication statements above are historical and superseded by this
+closeout and the separate subsequent S8 authorization.
+
+The owner-selected `https://github.com/Vaddi-Srisanth/Revive.git` is private:
+the authenticated GitHub API reports `private:true`, `visibility:private`, and
+unauthenticated repository/raw-source requests return 404. The default branch
+remains `feature/s7-alternatives-report`; nine remote heads are synchronized.
+No repository visibility/default-branch change was made. Private source access
+does not supply a live application, model-publication URL or evaluator access.
+
+## S8 local readiness verified; owner review pending — 2026-11-14
+
+The current owner request activates local deployment-readiness engineering and
+the HOD handoff. The exact completed S7 specification is archived byte-for-byte
+in `docs/slice-spec-s7.md`; the root slice now authorizes S8. The archive SHA-256
+is `e7478a4a5d05fb73684400be040b1fd250644048f076a6015283eedeb72ddb90`.
+
+Approach: one production ASGI app serves only the six pages/approved assets and
+existing API routes on one origin. Add truthful `/readyz` while preserving
+`/health`, default-disabled docs and S3–S7 contracts. Use exact Python 3.13.3,
+unchanged pinned dependencies, a nonroot one-worker container, safe headers/logs
+and a default-deny build/static boundary. Three hash-verified private serving
+files enter only through a runtime mount, with a bounded Render text-secret
+adapter and the original verified loader. No raw rows, credentials, evaluation
+records or private model bytes belong in source, image layers or public files.
+
+See `docs/s8-deployment.md` for official-provider price/capacity/cold-start/
+private-file research and actual commands, and `docs/hod-demonstration.md` for
+the problem, stakeholders, exact 11 inputs, class-1 versus policy/finance,
+unchanged saved metrics/model selection, all three differentiators, fictional
+rehearsal and submission checklist. The old `docs/AGENTS.md` duplicate is
+explicitly labelled a historical S0 snapshot; root AGENTS remains authoritative.
+
+### Executed automated and container checks
+
+- Native arm64 macOS Python **3.13.3**: full Python suite **503 passed** in
+  4.81 seconds, with 44 pre-existing Joblib/NumPy warnings. Full JavaScript:
+  **223 passed, zero failed**. Ruff and pip check: **PASS**.
+- The new bounded fictional `scripts/check_readiness.py` verifies HTTPS or
+  loopback origins, no credentials/redirects, readiness/health/metadata, real
+  fictional assessment, missing FICO WITHHELD, S6 and finance-only alternatives.
+  Its failure/contract coverage includes 77 focused tests within the full suite.
+- The Linux **amd64** Docker image built under emulation on macOS arm64, with
+  exact Python **3.13.3** and all frozen ML package versions. Both binary and
+  Render-style base64 private mounts were tested read-only at **512MiB/0.5 CPU**,
+  as UID/GID **1000**. Startup-to-ready was **4.211654 seconds** (binary) and
+  **4.309396 seconds** (base64). No private bundle bytes were found in the image.
+- Thirty actual fictional model requests at concurrency four matched the frozen
+  probability 0.1553717735807111 within absolute tolerance 1e-12. Local warm
+  latency: median **0.066219s**, P95 **0.085688s**, maximum **0.150399s**.
+  Post-workload process high-water memory was **228,020 kB** (about 222.7MiB).
+  These are local emulated-Linux operational observations, not hosted capacity,
+  sustained-load certification or a Render SLA. Paid 512MB/0.5-CPU is a measured
+  initial demo candidate, still requiring owner approval and on-host checks.
+- Private/debug/source/traversal probes returned 404. Missing private bundle
+  failed startup with exit 1 and a sanitized message. Logs contained startup
+  messages without access/applicant-profile logs. The CI update runs complete
+  suites/lint/dependencies and Linux Docker build on PR/manual dispatch only;
+  remote CI is **NOT RUN** for the uncommitted S8 files, with no deploy/image push.
+
+### Actual endpoint performance
+
+Thirty fictional requests per endpoint at concurrency four in the same
+512MiB/0.5-CPU emulated Linux amd64 environment met all local warm P95 goals:
+
+| Endpoint | Median seconds | P95 seconds | Goal | Local result |
+|---|---:|---:|---:|---|
+| `/api/v1/assess` | 0.063693 | 0.088922 | <3s | PASS |
+| `/api/v1/evidence/priority` | 0.002039 | 0.051920 | <8s | PASS |
+| `/api/v1/alternatives` | 0.002768 | 0.010251 | <5s | PASS |
+
+P95 is nearest rank ceil(0.95 × 30), the 29th sorted observation. The earlier
+30-assessment figures above remain an initial smoke; this per-endpoint table
+is the final comparable local measurement. Neither is a hosted SLA, public
+cold-start observation or sustained-load certification.
+
+### Final browser and recovery evidence
+
+- Real production Chromium completed the core workflow, actual S5 income
+  scenario, S6/S7 and report with CSP/worker/chart behavior intact. The actual
+  15-minute TTL emptied Report; an edited request whose old transport resumed
+  late did not render, and a zero-change recovery showed 0.00pp. Actual
+  backend-pause 12-second timeout showed no fabricated results, enabled retry,
+  and succeeded after backend resume/retry.
+- Chromium **390×844** completed the mobile workflow without horizontal
+  overflow. Keyboard Tab from FICO to utilisation showed visible focus. A real
+  missing-FICO assessment preserved WITHHELD/null with USD 498.21 EMI, S6 8/9
+  presence and FICO BLOCKING rank 1, four actual S7 financial rows under REVIEW,
+  and a WITHHELD report whose old S5 section was correctly missing. Clear and
+  refresh left Report empty, with no result text and printing disabled; back to
+  Explore left both sections empty. Direct Report was also empty.
+- Native **Safari 27.2** completed Overview, Assessment, Results, S5 fixed-income
+  scenario (risk 16.35%, burden 33.29%), explicit DTI 25 (replacement debt USD
+  1,125; burden 36.07%), reset/refresh, S6 complete 9/9, three alternatives and
+  Report's honest missing-section fallback. Native production-CSP printing
+  opened the three-page Letter preview with retained limitations.
+- **Zen 1.24b/Gecko** completed a limited core Overview/Assessment/Results/Stability
+  smoke from original risk 15.54% to scenario 16.35% and burden 33.29%.
+  This is not official Firefox coverage: Firefox is not installed, Zen startup
+  was slow, and remaining Gecko pages/printing were not run. Physical mobile,
+  iOS/Android and Windows are **NOT RUN** for S8; no formal assistive-technology
+  or comprehensive browser certification is claimed.
+
+### Final integrity, hygiene and review state
+
+All **12** frozen/staging/audit artifact pins are unchanged. All **70** existing
+backend/ML/frontend behavior files remain byte-identical. The completed S7 archive
+matches its original specification bytes, and ML_RESEARCH remains byte-identical,
+including the original protocol and stored measured-results tail.
+
+Repository checks passed: **117** local Markdown links, **83** HTML references,
+**3** CSS references, **32** Python syntax/AST files, **36** JavaScript syntax
+files and **19** private-file ignore probes. Sensitive-file, unintended-binary,
+encoding and Git whitespace checks passed. Ignore rules additionally exclude
+base64 Joblib files, manifest/audit filenames, secret and private-bundle paths.
+No datasets, secrets, private model bytes, evaluation records or review outputs
+are in the intended source delta.
+
+Final branch: `feature/s8-deployment`, HEAD
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. Exactly **28 files** changed:
+**15 modified, 13 new**, all unstaged; the index is empty. No S8 commit/push,
+merge, paid service or public deployment was performed.
+
+Review screenshots, logs and runtime JSON stay outside the repository under
+`/Users/srisanth/Documents/ChatGPT/Revive/s8-review-20261114/`. Prior S7 outputs
+are dated reference evidence, separate from actual S8 production checks. No ML
+methodology, stored metric, frozen artifact, manifest or audit record is changed;
+the 2014 holdout stays sealed. Captures include `chromium-stability-desktop.jpg`,
+`chromium-report-desktop.jpg`, `chromium-alternatives-mobile.jpg`,
+`chromium-report-mobile.jpg`, `chromium-withheld-report-mobile.jpg`,
+`chromium-direct-empty-mobile.jpg`, `chromium-timeout.jpg`,
+`safari-stability.png`, `safari-production-print.png` and `gecko-stability.png`.
+
+Public HTTPS deployment and a live application/API URL remain unapproved and
+unverified. Kaggle publication remains deferred until nearer November 21, 2026,
+with separate owner approval; Apache-2.0 and public visibility remain pending.
+Owner actions still required: review/authorize the S8 source commit and push;
+approve a paid Render plan (initial USD 7/month 512MB/0.5-CPU candidate, based on
+local headroom rather than a hosted guarantee), private GitHub connection and
+three secret files, and explicit public HTTPS deployment. Then execute external
+TLS/readiness/browser checks and record the real live URL. Separately approve
+near-deadline Kaggle publication, version, visibility and licensing; the source
+URL, live API URL and Kaggle URL prove different deliverables.
+
+No credentials/payment, public deployment, model publication, S8 commit/push/merge
+or S9 work is authorized by preparing this local package. Stop for owner review.
+
+## S8 approved local commit gate — 2026-11-14
+
+The owner accepted the implementation and local production verification and
+authorized only the reviewed S8 local source commit:
+`feat: prepare REVIVE production deployment and HOD demonstration`.
+The approved S7 baseline remains
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`; the dedicated branch is
+`feature/s8-deployment`. Earlier S8 pending-review/stop-before-commit entries are
+historical checkpoints superseded by this approval, not deployment permission.
+
+The scope is exactly **28 files: 13 new, 15 modified**, reconciled against the
+accepted S8 manifest. All source/test/configuration bytes initially matched the
+accepted verification. Only documentation was then clarified for this commit:
+Render's **combined 1 MB** secret-file limit, repeatable private runtime
+provisioning and the current authorization boundary. The exact exported bundle
+is **21,819 bytes** (8,373-byte base64 model including newline, 2,560-byte
+manifest, 10,886-byte aggregate audit). Every startup verifies all three pinned
+SHA-256 hashes before model deserialization; restart provisioning uses retained
+private service configuration rather than a previous container's temporary
+files. A larger future bundle requires a separately approved provisioning design
+if it exceeds the combined provider or existing bounded-reader limit.
+
+The accepted **503 Python / 223 JavaScript** passes are retained without a test
+rerun because no implementation or test files changed. Final commit gating
+rechecks the exact staged file list/diff, private-file/secret/approval/evaluation
+exclusions, whitespace, all 12 protected hashes, all 70 prior behavior files and
+the unchanged API contracts. Review evidence remains outside Git; the commit
+hash and final clean status will be reported after the local commit succeeds.
+
+Hosted deployment remains blocked on separate approval for provider/tier/cost,
+private GitHub access, secret-file provisioning and the public HTTPS release,
+followed by actual hosted readiness/restart/TLS/browser checks. No service,
+credentials, payment, push, merge, model publication, retraining, holdout access
+or S9 work is authorized. Stop after the local S8 commit for owner review.

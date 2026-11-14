@@ -1,4 +1,4 @@
-# REVIVE browser frontend — S4–S7 local review
+# REVIVE browser frontend — accepted S4–S7, S8 local readiness
 
 Six real HTML pages use the existing assessment/evidence services and additive
 S7 finance-only comparison route:
@@ -16,6 +16,12 @@ S7 finance-only comparison route:
   honest missing/stale states, and browser Print / Save as PDF.
 
 ## Run locally
+
+S8 adds a one-process production preview serving the same six pages and real
+API on one origin. See [the deployment runbook](../docs/s8-deployment.md) for
+exact Python/private-mount/launcher commands and honest container/hosting limits.
+The two-terminal development workflow below remains available. Public HTTPS
+deployment and Kaggle publication are not performed by local preview.
 
 Use the native Python 3.13.3 environment with both existing requirement files.
 Do not reuse a copied Windows virtual environment on macOS. No npm install or
@@ -211,9 +217,9 @@ The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
 navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
 are part of the review. No formal assistive-technology audit or broad browser
-certification is claimed. S0–S6 are accepted through S6 commit
-`92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. S7 implementation, functional
-verification and final repository checks are complete locally; owner review
-remains before committing. See status.md for actual results,
-fictional comparisons and print observations. S8 release work, public hosting
-and Kaggle publication require separate approval.
+certification is claimed. S0–S7 are accepted through
+`de8d13e81d6e063365f7470a91dcc2e2e477d2d5`. S8 local production readiness and
+the [HOD guide](../docs/hod-demonstration.md) are active; see status.md for actual
+executed checks, fictional comparisons, browser/print observations and unavailable
+coverage. S8 commit/push/merge, public hosting and Kaggle publication require
+separate owner review/approval.
