@@ -30,7 +30,8 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install libomp
       - name: Install exact pinned packages without needing a compiler
-        run: python -m pip install --only-binary=:all: -r requirements.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
       - run: python -m pip check
       - name: Record the actual native Python and architecture
         run: python -c "import platform; print(platform.system(), platform.machine(), platform.python_version())"
