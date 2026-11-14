@@ -129,6 +129,25 @@ Note unusual size skew (57k train vs 100k validation vs 162k test), and historic
 
 **Report:** `baseline_p`, `scenario_p`, `delta_pp = 100 * (scenario_p - baseline_p)`, rule status before/after, policy-flip indicator, affordability-flip threshold (for deterministic rules), change summary, within-support warning. Never invent p-values or monotonicity. A stability range from chosen scenarios is not a confidence interval. Measure flip rates on held-out 2014 cases without using the test set for design changes.
 
+### S5 implementation boundary — November 13, 2026
+
+The paragraph above preserves the original proposed research experiment; it is
+not permission to reopen evaluation data. The current owner-approved S5 slice
+uses fictional runtime cases and synthetic regression tests only. The proposed
+held-out 2014 stability experiment is **deferred / NOT RUN**; the holdout, frozen
+pipeline, S2 methodology and measured-results addendum remain unchanged.
+
+The lab changes only loan amount, annual income and explicitly hypothetical
+existing DTI. By default it holds baseline API-returned monthly debt fixed;
+explicit DTI mode instead derives replacement obligations from scenario income.
+It does not automatically alter bureau/category evidence. The exact original
+DTI/debt pair is retained for zero-change and loan-only scenarios, respecting
+S3's accepted consistency tolerance. Outcomes come from the existing `/assess`
+route; frontend arithmetic constructs inputs or presents returned-value
+accounting/differences, never an independent risk or EMI model. An individual
+comparison demonstrates model sensitivity, not causal effects, statistical
+significance, portfolio flip rates or a new model-performance evaluation.
+
 ## 8. Research experiment: Evidence Priority
 
 **Problem:** which missing *existing* credit/bureau input most affects uncertainty in assessment? The v1 product is sensitivity-ranked evidence acquisition, **not formal economic Expected Value of Information** unless credible utility/cost model exists.

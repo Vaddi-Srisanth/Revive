@@ -10,7 +10,7 @@ The app is one clear decision workflow, **not** a collection of disconnected AI 
 
 ## 2. Visual information architecture
 
-**Desktop:** top product bar + model/cohort chip (neutral text, not attention-grabbing status badge), five-step navigation: `Application → Assessment → Stability → Evidence → Alternatives → Decision Report`. **Mobile:** stacked sections with accessible progress and sticky assessment actions where useful. No login, chat widget, applicant identifiers or upload of real documents. The user can navigate backward without losing typed state, and restoring demo case clears stale results.
+**Desktop:** shared product bar/sidebar and model/cohort status. Current S4–S5 pages are `Overview → Loan Assessment → Assessment Results → Decision Stability`. Evidence, Alternatives and Decision Report remain later-slice plans and have no working navigation links yet. **Mobile:** stacked sections with accessible progress and sticky assessment actions where useful. No login, chat widget, applicant identifiers or upload of real documents. The user can navigate backward without losing typed state, and restoring demo case clears stale results.
 
 ```
 Landing/methodology
@@ -18,7 +18,7 @@ Landing/methodology
        ├── Validate locally and on API
        └── POST /api/v1/assess
             ├── Assessment: policy, historical charge-off risk, EMI, limitations
-            ├── Stability Lab: POST /api/v1/stability
+            ├── Stability Lab: one hypothetical POST /api/v1/assess
             ├── Evidence Priority: POST /api/v1/evidence/priority
             ├── Alternatives: POST /api/v1/alternatives
             └── Decision report (client-side, current assessment only)
@@ -62,13 +62,52 @@ The three advanced sections are **progressively disclosed** after a baseline ass
 
 **Error states:** when API offline, retain previous assessment only if explicitly labelled **stale** with original input hash/time; better default clear dependent results as soon as source inputs change. A failure never produces a green “approved” UI.
 
-### S3 — Decision Stability Lab
+### S3 — Decision Stability Lab (implementation slice S5)
 
-**Visible:** baseline income, loan amount, DTI and combined burden; signed income change control `−40%..+40%`; loan amount change within server bounds; scenario results for a user-selected case and optionally standard −5/−10/−20% stress cases. Display baseline vs scenario probability from actual API if available, numerical delta in **percentage points**, model support warnings, baseline vs scenario EMI/burden and whether illustrative policy status flipped.
+**Visible:** a timestamped original assessment and a clearly separate hypothetical
+scenario. Native number controls accept loan amount and annual income; an
+explicit obligations-mode selector enables existing DTI editing. Show real
+baseline/scenario historical risk, monthly EMI, existing monthly debt, combined
+burden and illustrative eligibility. Risk and burden differences use percentage
+points; monetary differences use signed USD amounts with their time units.
 
-**Invariants:** when income changes, existing monthly debt stays fixed, so `annual_inc` and `dti` update together; unchanged bureau features remain unchanged. New-loan payment is not included in model DTI. If no baseline risk, scenario risk is `Unavailable`; finance calculations may remain available when inputs suffice. No fabricated default-risk jump or claim that changing a loan amount causes a reduction in real-world defaults. Scenario traces should show effective inputs for easy verification.
+**Default accounting:** hold the baseline API's qualifying existing monthly debt
+fixed. An income change sends that debt and `dti:null`; FastAPI derives model
+DTI. **Explicit DTI mode:** entered DTI and scenario income replace the assumed
+existing obligations, with debt sent as null for backend derivation. Explain
+that this changes debt rather than adding it to the baseline. Zero-change and
+loan-only scenarios preserve the original accepted DTI/debt pair exactly.
 
-**Actions:** `Recalculate scenario`, `Reset to baseline`, `Compare scenarios`. Changing sliders invalidates displayed scenario results until a fresh API response arrives. Use `POST /api/v1/stability` not independent frontend probability arithmetic.
+**Invariants:** retain the other eight model features, unknown evidence and the
+36-month term. Proposed EMI never becomes model DTI. Disclose effective input
+values/source, changes and constants. Any displayed accounting DTI derived from
+returned backend debt/income is identified as display-only. EMI, burden, policy
+and model risk come only from actual `/assess` responses. Missing quantities
+stay unavailable; a risk difference requires both valid probabilities from the
+same model. Finance may remain comparable when unchanged bureau evidence
+withholds risk. Surface missing evidence and observed-support warnings for both
+assessments; never force a monotonic risk direction or imply causal improvement.
+
+**Actions:** `Compare scenario` and `Reset to baseline`. One scenario is submitted
+per action using Fetch to the unchanged `POST /api/v1/assess`; the earlier
+planned batch `/stability` route is not implemented. Edits/reset/new requests
+abort or invalidate older work, and a late response cannot restore stale output.
+The baseline stays visible while loading; errors provide retry guidance without
+inventing a scenario result. Reset clears the hypothetical result and restores
+baseline controls without replacing the original assessment.
+
+**Privacy/lifecycle:** scenario state remains page-local and is never saved as an
+assessment or persisted. Refresh resets to baseline. Recheck baseline identity,
+expiry and model compatibility before accepting a comparison. Direct navigation
+without a recoverable baseline shows an honest empty state. If manual cross-page
+handoff is unavailable, explain the privacy limitation and link to Assessment;
+the exact labeled fictional case can use only its existing bounded S4 fallback.
+No manually entered scenario may broaden that fallback.
+
+**Visuals:** start comparison bars at zero, use a fixed 0–100% risk scale and a
+common zero-based burden scale that does not hide values above 100%. Include
+exact textual values and deltas; no implied continuous response curve, causal
+claim, significance test or confidence interval from a single comparison.
 
 ### S4 — Evidence Priority
 
@@ -108,7 +147,7 @@ Export as **plain text or Markdown** (client-side `download_button`); PDF export
 | `SERVER_UNAVAILABLE` | Network/503 | Clear unsupported outputs, inform user, retry | Retry |
 | `STALE_RESULTS` | Inputs changed after an assessment | Explicit stale marker or clear all dependent results | Reassess |
 
-Only API response can set model `AVAILABLE`. Local derived visuals may render EMI previews, **never a model probability**. Preserve user form state when navigating, clear incompatible state when `model_version` changes.
+Only an API response can set model `AVAILABLE`. Current S4–S5 visuals use returned EMI, debt burden and risk; local arithmetic is limited to deterministic request construction, input-accounting displays and presentation differences, **never a model probability or a second EMI engine**. Preserve user form state when navigating, clear incompatible state when `model_version` changes.
 
 ## 5. Sample demonstration story (fictional data, no predetermined score)
 
@@ -118,7 +157,7 @@ Only API response can set model `AVAILABLE`. Local derived visuals may render EM
 
 1. Load Applicant A, explain historical US dataset and 36-month scope.
 2. Assess; show the **actual model result** and separately the demo policy outcome; do not rehearse a specific probability before training.
-3. Apply −10% income shock. Backend holds $1,000 existing obligations fixed, derives new income and DTI, returns actual scenario risk and policy effect.
+3. In fixed-payment mode set annual income to $54,000 (−10%). The backend holds $1,000 existing obligations fixed, derives DTI and returns actual scenario risk and policy outcomes. An explicitly edited DTI instead changes the assumed obligations; explain that different assumption before comparing.
 4. Mark FICO unknown, show withheld score and evidence priority; enter **680** again and refresh assessment (the case is fictional; no document was really verified).
 5. Compare 36-month amount candidates subject to minimum financing need (e.g., $9,000); explain EMI and total interest with 12% illustrative rate.
 6. Export report and explain selective-label limitation: funded-only outcomes; 27M+ rejected records have no observed subsequent repayment status.

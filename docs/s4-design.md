@@ -28,9 +28,9 @@ On narrow screens, collapse the sidebar into an accessible navigation control.
 | Decision Report | report.html | S7 |
 
 Use HTML/CSS and vanilla JavaScript with Fetch, event listeners and DOM updates.
-S4 completes the first three pages. Build shared navigation and tokens first,
-then metadata and assessment submission, then the results view and direct-load
-empty state. Verify mobile layout, keyboard access, stale-result invalidation,
+S4 completes the first three pages; S5 adds Decision Stability as the fourth
+functional page. Preserve shared navigation, tokens, metadata integration and
+the established assessment/result and direct-load-empty patterns. Verify mobile layout, keyboard access, stale-result invalidation,
 and 422/503/timeout states. Keep fictional demo state scoped to the active
 workspace and out of URLs and long-lived storage. Show only functional feature
 links. Display measured metrics and authentic API results with disclosures.
@@ -51,7 +51,9 @@ The proposed structure is `frontend/{index,assessment,results}.html`,
 `frontend/assets/css/{tokens,styles}.css`, shared `api.js`, `navigation.js` and
 `workspace.js` with a volatile `workspace-worker.js`, plus one script per page
 under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
-Do not create S5–S7 application files or modify the model/API contracts.
+That completed S4 boundary excluded later pages. The owner now authorizes only
+S5 `stability.html` as specified below; S6–S7 remain inactive. Do not modify the
+frozen model or existing S3 assessment contracts.
 
 Verify a fictional browser assessment against a direct local API response,
 metadata failure, loading, field validation/422, missing evidence, unfamiliar
@@ -84,9 +86,9 @@ workspaces cannot read one another and that edits invalidate late API results.
 
 ## S4 local implementation notes — November 13, 2026
 
-The approved visual identity and three-page scope are implemented for review;
-no S4 commit is authorized automatically. Fonts are self-hosted with upstream
-licenses. The manual-state worker requests extended lifetime and uses active
+The approved visual identity and three-page scope were accepted at S4 commit
+`95d93dc27c7b6e488b242710f8f66db595bc35fd`. These notes preserve the S4 baseline.
+Fonts are self-hosted with upstream licenses. The manual-state worker requests extended lifetime and uses active
 port ownership to fork copied-tab tokens before reading profiles. Unsupported
 or storage-denied browsers retain the real manual result inline on Assessment;
 worker loss yields an empty Results page. This documented fallback extends the
@@ -94,4 +96,39 @@ planning-only empty-state behavior without adding persistent manual storage.
 The Overview demo link uses a nonsensitive fixture-load fragment, never applicant
 values. A disabled, POST-only native form prevents data appearing in GET URLs
 before scripts initialize. See frontend/README.md and status.md for run/test
-instructions and verification boundaries. S5–S7 remain excluded.
+instructions and verification boundaries. S6–S7 remain excluded; the separately
+approved S5 extension follows.
+
+
+## S5 Decision Stability extension — November 13, 2026
+
+`stability.html` must feel like the same REVIVE workspace: unchanged five-color
+palette, light theme, Instrument fonts, shared sidebar/mobile navigation, spacing,
+buttons, visible focus, labels, error summaries and reduced-motion rules. Add
+only the real fourth page link; no interactive S6/S7 placeholders.
+
+Lead with the timestamped original assessment and a clearly labeled hypothetical
+scenario. Keep loan amount and annual income exact native number inputs; an
+explicit obligations selector separates fixed-payment income changes from edited
+hypothetical DTI. Explain replacement debt, unchanged bureau/category features,
+36 months, 12% nominal reducing-balance APR, excluded fees and illustrative 40%
+guideline alongside the comparison. Model risk, policy and affordability remain
+separate. Use neutral signed USD/pp changes, no invented risk bands or approval
+promises.
+
+Use actual `/assess` responses for scenario outputs. Comparison visuals start at
+zero, use a fixed 0–100% historical-risk scale and a common burden scale starting
+at zero and large enough for returned values. Provide textual numeric values and
+units for every visual; do not imply a smooth response curve or confidence
+interval from one measured scenario. Missing/withheld quantities never become
+zero or an empty bar that looks like zero risk.
+
+The baseline comes from the existing S4 workspace; scenario controls/results stay
+only in lab-page memory and never overwrite its saved assessment. Reset restores
+baseline controls; edits, newer requests, expiry, model/baseline changes and exit
+invalidate late responses. Refresh resets hypothetical state. Direct loads without
+a recoverable baseline show an honest empty state with Assessment/demo links. If
+manual cross-page handoff is unsupported, explain the privacy limitation; do not
+serialize a manual/scenario profile to recover it. Only the exact labeled S4
+fictional fixture may use its existing expiring session fallback. Record actual
+verification in status.md and stop for review before any S5 commit.

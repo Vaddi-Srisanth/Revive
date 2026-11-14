@@ -1,7 +1,7 @@
 # REVIVE — Product Requirements Document (PRD)
 
 **Document ID:** REVIVE-PRD-001  
-**Status:** Approved planning baseline; scientific and training gates explicitly unresolved  
+**Status:** Approved product baseline; S4 accepted and S5 implementation authorized. Current executed evidence is recorded in status.md; scientific limitations remain explicit.
 **Version:** 1.0 | **Date:** 2026-11-11  
 **Product name:** REVIVE — Explainable Loan Eligibility & Repayment Risk Intelligence  
 **Ownership:** Four-person hackathon team; designate a product/integration owner before code starts.  
@@ -77,7 +77,8 @@ Primary ML schema, 11 features, exact names defined in `TRD.md` and `ML_RESEARCH
 `loan_amnt`, `annual_inc`, `dti`, `emp_length`, `home_ownership`, `purpose`, `fico_range_low`, `delinq_2yrs`, `revol_util`, `inq_last_6mths`, `open_acc`.
 
 - `dti` is **existing-debt-to-monthly-income in percentage points**, historically excluding the new Lending Club loan and subject to dataset definition/availability. `20` means 20%, not 0.20.
-- For scenario recomputation, preferred input is the declared **existing monthly debt payment**. Derived model DTI = `100 * existing_monthly_debt / (annual_inc/12)` under the chosen demonstration convention. If only DTI is provided, the engine may infer baseline existing obligations and hold them fixed across income shocks; clearly state this assumption.
+- S5 reuses `POST /api/v1/assess` for one hypothetical scenario at a time. By default, anchor existing monthly debt to the original API response and hold it fixed when income changes; send `dti:null` so the backend derives the new ratio. If the original assessment supplied only DTI, the baseline API has inferred the debt under the demonstration convention.
+- An explicit **Set hypothetical DTI** mode replaces the existing-obligation assumption: send scenario income and DTI with `existing_monthly_debt_usd:null`, letting the backend derive replacement debt. Never add this debt to the original obligations. Keep the exact original financial pair for zero-change and loan-only scenarios, including the API's 0.5-percentage-point consistency tolerance. The remaining eight model features and 36-month term stay unchanged.
 - `loan_amnt` historically may be the posted/listed amount after lender adjustment, not always the untouched requested amount; disclose the limitation.
 - Credit history features may come from a bureau; they are not optional invented defaults. If a complete feature set is missing, support a clearly labelled provisional estimate only if the pipeline handles missing values and the review workflow requires verification; otherwise request evidence and withhold score.
 - Separate **historical model DTI** from **new-loan total debt burden**. Combined demo burden = `(existing obligations + illustrative EMI) / monthly income`; never feed it back into the historical DTI feature.
@@ -98,7 +99,7 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 1. Reviewer opens landing and sees methodology limitations and a **Load fictional demo applicant** button.
 2. Completes financial details and credit-history fields; clearly sees required versus verification-needed labels.
 3. Clicks **Assess loan**; backend validates, uses real pipeline and policy module, displays risk and eligibility **in separate panels**.
-4. Opens **Stability Lab**, changes income shock and/or amount; system recomputes related debt measures; charts real results with the corresponding assumptions and model support warnings.
+4. Opens **Stability Lab**, changes the hypothetical loan amount, annual income or explicitly selected existing-DTI assumption; the backend recomputes related debt measures. Compare actual baseline/scenario API results with signed USD and percentage-point differences, assumptions and support warnings. The original assessment stays intact; hypothetical results remain page-local.
 5. Marks a supported field as unknown; **Evidence Priority** ranks which missing field should be checked next, with a reason (estimated effect on decision stability) and uncertainty disclaimer.
 6. Restores the verified value; assessment recomputes; report records why status changed.
 7. Opens **Alternatives**; sees candidate 36-month amount scenarios, EMI, total interest, illustrative burden, possible policy review, and descriptive predicted risk changes.

@@ -2,7 +2,7 @@
 
 **Document ID:** REVIVE-PLAN-001 | **Version:** 1.0 | **Date:** 2026-11-11  
 **Approach:** contract-first, tested vertical slices; four-person parallel work only after shared interfaces are agreed.  
-**Status:** S0–S3 implemented locally; latest confirmed implementation commit is `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A documentation/private-package recovery is verified in this documentation closeout; S4 implementation awaits owner review. S4 and later features remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
+**Status:** S0–S4 completed locally; approved S4 commit is `95d93dc27c7b6e488b242710f8f66db595bc35fd`. S5 implementation is authorized on `feature/s5-decision-stability` and remains subject to owner review before committing. S6–S9 remain planned; no public deployment is claimed. Cross-references: [PRD.md](PRD.md), [TRD.md](TRD.md), [ML_RESEARCH.md](ML_RESEARCH.md), [APP_FLOW.md](APP_FLOW.md), [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md), [slice-spec.md](slice-spec.md), [status.md](status.md).
 
 ## 0. Work protocol and nonnegotiables
 
@@ -90,7 +90,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 6. S4 — Three-page browser frontend with local API integration
 
-**Planning only until owner review.** Use `docs/s4-design.md` as the authoritative UI specification. Implement `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. Show only functional navigation links. Do not implement S5–S7 routes or pages.
+**Completed at approved commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`.** The archived slice specification is `docs/slice-spec-s4.md`. Use `docs/s4-design.md` as the authoritative UI specification. Implement `frontend/index.html` (Overview), `assessment.html` (Loan Assessment) and `results.html` (Assessment Results), shared CSS and vanilla JavaScript. Show only functional navigation links. The original S4 scope excluded S5–S7; the current S5 authorization below adds only Decision Stability.
 
 **Tasks:** build tokens and accessible responsive navigation; fetch `/health` and `/api/v1/metadata`; populate supported categories and distinguish observed-support warnings from schema validation limits; submit exact typed assessment fields to `/api/v1/assess`; render genuine policy, historical risk, affordability, versions, evidence and limitations separately. Support USD, fixed 36 months, qualifying existing debt or DTI, all bureau fields, explicitly unknown evidence and a clearly labeled fictional applicant. Handle 422/503/timeouts, loading, missing evidence, unfamiliar categories, withheld predictions and stale-result invalidation. Never hardcode probabilities or duplicate server finance/inference logic.
 
@@ -100,11 +100,45 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 7. S5 — Decision Stability Lab
 
-**API:** `POST /api/v1/stability`. **Implementation:** same assessor/policy service; no duplicate fake risk logic. Implement signed shocks `-40..+40` with recorded fixed existing debt; support loan-amount variations; max 12 scenarios per request. Return effective feature values, model p if available, `delta_pp`, policy flip, observed-support warnings, affordabilities.
+**Current API approach:** reuse `POST /api/v1/assess` for one user-selected
+scenario per comparison. Existing validation, finance, support checks and the
+trusted model already support this path; a new batch route is unnecessary.
+The earlier proposed `/stability` route and 12-scenario batch remain
+unimplemented. Do not modify S3 behavior or introduce a frontend risk/EMI engine.
 
-**Tests:** zero-shock exactly same p and policy, −10% income uses consistent DTI formula, unchanged bureau fields, correct units, policy flip only on actually recomputed rule; no unsupported scenario silently accepted, no fabricated p increase. Evaluate stability behaviour on held-out cases as predeclared experiment.
+**Implementation:** add `stability.html`, pure scenario/comparison helpers, a
+safe DOM renderer and a page controller; extend shared four-page navigation and
+S4 patterns. Read the existing original assessment without overwriting it.
+Keep hypothetical controls/results only in page memory. Default income changes
+hold the returned existing debt fixed and send `dti:null`; explicit DTI mode
+sends entered DTI and debt null so the backend derives replacement obligations.
+Preserve the exact baseline financial pair for no-change/loan-only scenarios,
+including the 0.5-percentage-point S3 tolerance. Keep the remaining eight model
+features and 36-month term unchanged. Retain all missing-evidence/support and
+historical/noncausal caveats.
 
-**Exit:** reviewer can move a control and see authentic recomputation and finance changes. A scenario is hypothetical, not a causal or future guarantee.
+**Comparison:** display original/scenario actual risk, EMI, existing debt,
+combined burden and policy status. Use signed USD differences and risk/burden
+percentage-point differences computed before rounding. No missing value becomes
+zero. Charts start at zero and include text equivalents. Reset restores baseline
+controls and clears hypothetical output. Edits, reset, newer submissions,
+model changes, baseline loss and navigation invalidate stale asynchronous work.
+Refresh resets the scenario; unsupported manual handoff gives the documented
+empty/privacy state rather than persistent profile storage.
+
+**Tests:** zero changes preserve actual risk/policy; loan-only changes preserve
+financial inputs; −10% income uses fixed debt and backend-derived DTI; explicit
+DTI replaces obligations without double counting; bureau/null/zero fields stay
+unchanged. Cover invalid/WITHHELD/unavailable/support cases, actual policy flips,
+unrounded delta units, cancellation, reset, safe DOM, privacy and navigation.
+Run the complete suites and a fictional frontend-to-FastAPI/direct frozen-model
+parity check. The previously proposed held-out stability experiment is deferred
+and **NOT RUN**: S5 must not reopen the sealed 2014 holdout or change S2 evidence.
+
+**Exit:** a reviewer can use the native REVIVE controls and see authentic
+recomputation and financially consistent differences on desktop/mobile. Record
+actual fictional inputs/outputs and checks in status.md. Stop for owner review
+before committing S5; no S6/S7, push, merge, publication or deployment.
 
 ## 8. S6 — Evidence Priority Engine (high scientific scrutiny)
 

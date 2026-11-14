@@ -24,7 +24,7 @@
 | P-05 disclosure and uncertainty | ETH-01…ETH-04 | S4/S8 |
 | P-06 public URL | DEP-01…DEP-04 | S4/S8 |
 | P-07 evidence coverage | CI-01, complete gate | All |
-| P-08 stability | STAB-01…STAB-09 | S5 |
+| P-08 stability | STAB-01…STAB-12 | S5 |
 | P-09 evidence priority | EVID-01…EVID-08 | S6 |
 | P-10 alternatives | ALT-01…ALT-10 | S7 |
 | P-11 explainability | EXPL-01…EXPL-03 if added | P1/P2 |
@@ -108,9 +108,18 @@ Until model training, API-01 is **BLOCKED** rather than satisfied by mock predic
 | STAB-04 | Model p changes | `delta_pp = 100*(scenario_p-baseline_p)`; correct sign and units |
 | STAB-05 | Policy crosses burden guideline | `policy_flip` reflects actual changed status |
 | STAB-06 | Scenario out of support | Warning/refusal, no unsupported normal score |
-| STAB-07 | More than 12 scenarios | 422 |
-| STAB-08 | Missing critical baseline evidence | WITHHELD/no invented scenario probability |
-| STAB-09 | Held-out scenario evaluation | Report flip rate and risk changes with denominator and assumptions |
+| STAB-07 | Current single-scenario submission and replacement | One bounded `/assess` request per comparison; abort/invalidate superseded client work; no implemented batch route |
+| STAB-08 | Missing required evidence or financial anchor | WITHHELD/unavailable risk remains null; finance only where supported; no assumed zero debt or fabricated delta |
+| STAB-09 | Fictional runtime/direct-model parity | Actual recorded baseline/scenario outputs agree with trusted frozen-model inference; no held-out-data access or portfolio flip-rate claim |
+| STAB-10 | Explicit hypothetical DTI | Backend derives replacement debt from scenario income; original debt is not added again |
+| STAB-11 | Zero-change / loan-only with accepted DTI/debt tolerance | Exact original financial pair and unchanged features preserved; no silent rebasing |
+| STAB-12 | Edits/reset/expiry/navigation/version change and unsafe returned text | Stale work cannot render; scenarios remain page-local; safe text and accessible comparison/empty/error states |
+
+The earlier 12-scenario `/stability` batch is a future design, not an implemented
+S5 route; any later batch requires separate validation/caps. The original
+held-out 2014 stability benchmark is **deferred / NOT RUN** under the owner's
+sealed-holdout restriction. S5 runtime parity and synthetic tests are functional
+evidence, not a new scientific evaluation.
 
 ## 7. Evidence Priority: algorithm and benchmark
 
@@ -178,15 +187,21 @@ Until model training, API-01 is **BLOCKED** rather than satisfied by mock predic
 
 ## 11. Test commands and environments
 
-The commands below are **future commands**, not records of execution:
+Current local S4–S5 verification commands are below. Their presence is not a
+claim of execution; record actual results and environment in status.md.
+Use the unchanged pinned specifications with native Python 3.13.3, and the
+local same-origin setup in frontend/README.md.
 
 ```bash
-python -m pytest backend/tests ml -q
-# Browser tests under tests/ are added in S4; do not claim they exist yet.
-ruff check backend ml frontend tests
-uvicorn backend.app.main:app --reload
-# Use the same-origin proxy in docs/s3.5-hosting.md for S4 browser tests.
+python -m pytest backend/tests ml tests/frontend -q
+node --test tests/frontend/*.test.mjs
+python -m ruff check backend ml scripts tests/frontend
+python -m pip check
 ```
+
+Use synthetic fixtures for the automated suite. Separately verify fictional
+browser/API/direct-model parity only with the trusted hash-verified frozen
+artifact. Do not reopen the 2014 holdout for this S5 check.
 
 Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **separate offline scientific test suite** that requires locally authorised raw/derived data. Mark unavailable tests BLOCKED or NOT RUN rather than replacing data with fabricated values. Record exact Python/dependency versions, git SHA, model SHA, dataset hash and commands.
 
@@ -195,7 +210,7 @@ Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **sep
 | Endpoint | Warm P95 goal | Conditions |
 |---|---|---|
 | `/api/v1/assess` | Under 3 seconds | Real model loaded, excludes host cold start |
-| `/api/v1/stability` | Under 5 seconds | Up to 12 scenarios, preferably batched |
+| S5 scenario via `/api/v1/assess` | Existing assess target above | One selected scenario per comparison; no current batch route |
 | `/api/v1/evidence/priority` | Under 8 seconds | Capped candidate draws |
 | `/api/v1/alternatives` | Under 5 seconds | Up to 8 candidates |
 
@@ -208,7 +223,7 @@ Collect at least 30 warm requests per endpoint in a consistent environment, repo
 - **S2:** real trained model/calibration or honest block, manifest, untouched 2014 metrics.
 - **S3:** real `/assess`, health/metadata, Postman and API tests.
 - **S4:** three locally served HTML pages with a working browser frontend form→real API risk/policy display, 422/503/timeout handling, responsive keyboard navigation and stale-result invalidation. Kaggle publication and public deployment are separate later approval gates.
-- **S5:** true Stability Lab with correct DTI dependencies.
+- **S5:** functional `stability.html` using genuine `/assess` results, fixed-debt/explicit-DTI consistency, immutable baseline, correct USD/pp deltas, warnings/null states, responsive accessible UI and stale-response/privacy protection; fictional direct-model parity without reopening holdout data.
 - **S6:** benchmarked evidence ranker **or** clearly described required-fields fallback.
 - **S7:** constrained 36m alternatives and faithful report.
 - **S8:** independent public-URL test, security/ethics and complete demo.

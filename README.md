@@ -1,6 +1,6 @@
 # REVIVE
 
-REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and the local FastAPI assessment service at commit `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A was accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`. The three-page S4 frontend is implemented and verified locally; see [frontend/README.md](frontend/README.md) for the two-terminal setup and tests. Use fictional requests under `samples/`. See [status.md](status.md) for current evidence and limitations.
+REVIVE is a restricted educational demonstration of historical US charge-off risk and illustrative loan affordability. S0–S3 are implemented, including the frozen S2 model and the local FastAPI assessment service at commit `23c6eb85119c3084ee76028baa8745371d09c88c`. S3.5A was accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`. S4 is completed at `95d93dc27c7b6e488b242710f8f66db595bc35fd`. S5 adds the Decision Stability Lab on `feature/s5-decision-stability`, reusing the unchanged assessment API; its implementation and verification await owner review before committing. See [frontend/README.md](frontend/README.md) for the local setup, accounting modes and tests. Use fictional requests under `samples/`. See [status.md](status.md) for current evidence and limitations.
 
 ## Windows setup
 
@@ -11,8 +11,8 @@ python --version
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r ml/requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest backend/tests ml -q
-.\.venv\Scripts\python.exe -m ruff check backend ml
+.\.venv\Scripts\python.exe -m pytest backend/tests ml tests/frontend -q
+.\.venv\Scripts\python.exe -m ruff check backend ml scripts tests/frontend
 ```
 
 ## Native macOS verification

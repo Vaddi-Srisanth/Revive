@@ -1,9 +1,9 @@
 # REVIVE — Project Status and Decision Log
 
 **Document ID:** REVIVE-STATUS-001 | **Version:** 1.0 | **Last update:** 2026-11-13\
-**Phase:** S0–S3 implemented locally; S3.5A accepted at `291592b7b560116838ecf3e22e25a65a9fac8f51`; S4 local implementation, functional verification and product-quality review accepted.
-**Active slice:** **S4 closeout only; S5 is not active**.
-**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 implementation and local verification are recorded below on `feature/s4-frontend`; the owner approved the local S4 commit after final checks. Public deployment is not claimed.
+**Phase:** S0–S4 completed locally; accepted S4 commit `95d93dc27c7b6e488b242710f8f66db595bc35fd`. S5 implemented and verified locally; uncommitted and awaiting owner review.
+**Active slice:** **S5 — Decision Stability Lab; stop before committing**.
+**Evidence:** S3 implementation baseline `23c6eb85119c3084ee76028baa8745371d09c88c`; see the S2 closeout and faculty roadmap below. Earlier dashboards and work logs are preserved as historical records, not current completion claims. S4 closeout and S5 implementation/verification are recorded below. Current work is on `feature/s5-decision-stability`; owner approval is required before any S5 commit. Public deployment is not claimed.
 
 ## 1. Archived planning dashboard — 2026-11-11
 
@@ -122,11 +122,12 @@ Approved next active slice:
 
 ## 9. Next instruction for Codex/OpenCode
 
-Complete only the approved S4 final checks and local commit on
-`feature/s4-frontend`, then stop for owner review. The accepted parent baseline
-is `291592b7b560116838ecf3e22e25a65a9fac8f51`; implementation and review evidence
-are recorded below. Preserve all S0–S3 contracts and frozen scientific evidence.
-Do not begin S5–S7, retrain, reopen the 2014 holdout, push, publish or deploy.
+Review the uncommitted S5 Decision Stability implementation on
+`feature/s5-decision-stability`, based on accepted S4 commit
+`95d93dc27c7b6e488b242710f8f66db595bc35fd`. Implementation and actual verification
+are recorded below. Stop before staging or committing S5. Preserve all S0–S4
+history, S3 behavior and frozen scientific evidence. Do not begin S6/S7, retrain,
+reopen the 2014 holdout, push, merge, publish or deploy.
 
 ## 10. S1 implementation evidence (historical work log)
 
@@ -407,3 +408,106 @@ Final index validation must confirm the exact reviewed file list, staged
 whitespace and exclusion of private artifacts/data/secrets/screenshots before
 creating the approved local commit. Stop afterward for owner review; no push,
 merge, public deployment, Kaggle publication or later-slice work is authorized.
+
+
+## S5 local implementation and verification — 2026-11-13 (awaiting owner review)
+
+The owner accepted S4 commit `95d93dc27c7b6e488b242710f8f66db595bc35fd` and
+authorized S5 implementation without a commit. Created
+`feature/s5-decision-stability` from that clean baseline, preserved all existing
+branches/history and archived the completed S4 specification in
+`docs/slice-spec-s4.md`. The root slice specification now authorizes S5 only.
+
+Implemented `frontend/stability.html` using the approved S4 palette, Instrument
+fonts, shared layout/navigation and native accessible controls. Results links
+to the lab; all four current pages share functional navigation. The lab reads an
+immutable original workflow assessment and submits one hypothetical request
+through the unchanged `/api/v1/assess`. No new backend route, framework or
+dependency was needed. Scenario controls/results remain page-local and never
+replace or serialize the original assessment.
+
+Financial rules are explicit: default income changes hold the baseline API's
+existing monthly debt fixed and submit null DTI for backend derivation. Explicit
+DTI mode submits null debt so FastAPI derives replacement obligations from the
+new income/ratio, never adds them to the original debt. No-change and loan-only
+scenarios preserve the original DTI/debt pair exactly, including S3's accepted
+0.5-percentage-point consistency tolerance. The remaining eight model inputs
+and term stay unchanged. EMI, burden, policy and risk remain actual API outputs.
+Display-only input accounting and USD/percentage-point differences use unrounded
+values before presentation rounding; missing/withheld comparisons remain null.
+
+The comparison has a semantic table and zero-based visual bars, changed/constant
+features, accounting provenance, separate evidence/policy/support records and
+historical/noncausal limitations. Unsupported or withheld hypothetical outputs
+have a caution before the numeric table. Original missing evidence is actionable
+before any comparison. No risk bands, fabricated explanations, confidence
+intervals, causal claims or guaranteed approval are introduced.
+
+Edits/reset/newer requests/navigation cancel and invalidate stale work. Original
+expiry/replacement and model/policy mismatch cannot produce a current comparison.
+Recovered fictional-session baselines respect their original absolute expiry,
+including while inference is pending. Global clear removes original/scenario
+DOM values as well as local references. Timeout errors focus a clear retry
+message rather than an empty field-error summary. Refresh resets hypothetical
+controls to the baseline; unsupported manual handoff shows an honest empty state.
+
+### Actual fictional runtime results
+
+The original case is the unchanged fictional Applicant A: loan USD15,000, annual
+income USD60,000, qualifying existing debt USD1,000/month, model DTI20, FICO680,
+36 months; all remaining model attributes match the existing sample. All
+scenarios retain that evidence. APR remains 12% nominal annual reducing balance, fees
+excluded; the 40% burden guideline remains illustrative.
+
+| Case | Income USD/year | Loan USD | Effective DTI % | Existing debt USD/month | Historical risk % | Risk change pp | EMI USD/month | Burden % | Policy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Original / zero change | 60,000 | 15,000 | 20.00 | 1,000 | 15.54 | 0.00 | 498.21 | 29.96 | PASS |
+| Loan only | 60,000 | 12,000 | 20.00 | 1,000 | 14.74 | -0.80 | 398.57 | 27.97 | PASS |
+| Income, fixed debt | 54,000 | 15,000 | 22.22 | 1,000 | 16.35 | +0.81 | 498.21 | 33.29 | PASS |
+| Explicit DTI30 | 54,000 | 15,000 | 30.00 | 1,350 | 16.93 | +1.39 | 498.21 | 41.07 | REVIEW |
+| Loan + income | 54,000 | 12,000 | 22.22 | 1,000 | 15.51 | -0.02 | 398.57 | 31.08 | PASS |
+| Income36,000, fixed debt | 36,000 | 15,000 | 33.33 | 1,000 | 19.35 | +3.82 | 498.21 | 49.94 | REVIEW |
+
+For the income54,000 case, risk delta is exactly 0.8103898905505946pp, EMI delta
+USD0 and burden delta 3.3293658826505954pp. For loan12,000, EMI delta is
+USD-99.64292943855361/month. These are runtime examples, not new evaluation
+metrics, causal effects or evidence of improved real-world creditworthiness.
+
+Two genuine baselines and seven requests generated by the actual JavaScript
+helper were checked. All seven scored API probabilities matched trusted direct
+pipeline inference exactly on backend-prepared inputs; two missing-FICO profiles
+remained WITHHELD and were not directly scored. Baseline p was
+0.1553717735807111; income54,000 p was 0.16347567248621706; explicit DTI30 p was
+0.16927448351834726. The recorded requests, responses, deltas, parity checks,
+review screenshots and diagnostic logs remain outside the repository.
+
+### Verification and review boundary
+
+- Native macOS arm64 Python3.13.3, unchanged pinned specifications; Node26.11.1.
+- Complete Python suite: **188 passed**, 44 existing Joblib/NumPy warnings,
+  7.54s. Complete JavaScript suite: **98 passed** (50 existing S4 regressions
+  plus 48 S5 model/controller/renderer regressions).
+- Ruff, pip check, JavaScript syntax, whitespace, local links/assets, ignore and
+  sensitive-file checks passed. No new dependency or runtime pin.
+- Actual browser checks passed: complete Overview/Assessment/Results/Lab flow,
+  fictional and manual baselines, zero/income/loan/explicit-DTI scenarios, actual
+  policy transition, reset, refresh, baseline preservation, missing FICO, numeric
+  support warning, keyboard menu/error focus, latest-request ownership, backend
+  outage/retry, 12-second timeout and worker-denied privacy fallback. Desktop
+  1280px and mobile390px layouts had no horizontal overflow.
+- All 31 protected backend/ML/sample/CI/dependency files and 12 frozen/staging/
+  audit hashes are unchanged. Original ML protocol text and the S2 measured
+  addendum remain intact; the inserted S5 clarification defers the proposed
+  held-out stability experiment as NOT RUN. No holdout was opened, model trained,
+  recalibrated or modified; S3 inference behavior is unchanged.
+
+Remaining limitations: manual cross-page recovery depends on volatile worker
+lifetime; unsupported engines use the documented empty state and can use only
+the exact labeled fictional fallback. Scenarios are intentionally not restored
+after refresh. No formal screen-reader certification, exhaustive browser matrix
+or public hosting verification is claimed. Only fictional/synthetic cases were
+used; no portfolio stability benchmark or new scientific performance claim.
+
+S5 is implemented and verified locally, pending owner review before any staging
+or commit. S6/S7, public deployment, Kaggle publication, push and merge remain
+out of scope. Stop here for review.

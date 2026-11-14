@@ -1,12 +1,14 @@
-# REVIVE browser frontend — S4 local review
+# REVIVE browser frontend — S4–S5 local review
 
-Three real HTML pages use the unchanged S3 FastAPI service:
+Four real HTML pages use the unchanged S3 FastAPI service:
 
 - `index.html`: Overview, health, live model metadata and research scope.
 - `assessment.html`: all 11 model fields, fixed 36 months, debt/DTI source,
   explicit unknown evidence, fictional demo, validation and genuine Fetch calls.
 - `results.html`: historical risk or WITHHELD, independent illustrative policy,
   server-calculated affordability, evidence, warnings and provenance.
+- `stability.html`: original-versus-hypothetical model sensitivity, financial
+  assumptions, genuine API comparison, signed USD/pp differences and reset.
 
 ## Run locally
 
@@ -51,6 +53,40 @@ once and removes the fragment, so refresh preserves subsequent edits. No
 financial values appear in URLs. Native form fallback is POST with submission
 disabled until JavaScript handles it. All result DOM updates use text content.
 
+## Decision Stability accounting and lifecycle
+
+The lab uses one actual `POST /api/v1/assess` per comparison; no new stability
+API or frontend risk/EMI formula is introduced. Start with an existing original
+assessment, then use these explicit assumptions:
+
+- **Keep existing monthly payments fixed:** the anchor is the baseline API's
+  returned qualifying monthly debt. On an income change submit that debt and
+  `dti:null`; FastAPI derives the new model DTI. The proposed EMI is separate.
+- **Set hypothetical DTI:** submit scenario income and entered DTI with debt null.
+  FastAPI derives replacement existing obligations, not debt added on top of the
+  original. An absent financial anchor is never assumed to be zero.
+- **Zero changes / loan only:** retain the exact original DTI/debt pair, including
+  any accepted 0.5-percentage-point tolerance. Preserve all eight other model
+  features, null evidence, known zeroes, 36 months and the 12% nominal annual
+  reducing-balance assumption. Fees remain excluded; 40% is illustrative.
+
+Compare actual response values before display rounding. Risk difference is
+`100 * (scenario_probability - baseline_probability)` pp; burden difference is
+`scenario_burden_pct - baseline_burden_pct` pp. Monetary differences use signed
+USD in the appropriate annual/monthly units. If either value is unavailable,
+its difference remains unavailable. Display-only accounting DTI may be derived
+from returned existing debt and input income when the backend derived the ratio;
+this does not calculate an independent risk, EMI or eligibility result.
+
+The original assessment stays intact. Hypothetical controls/results remain only
+in lab-page memory, never `workspace.saveAssessment` or browser storage. Reset
+restores baseline controls and clears the hypothetical result. Refresh resets
+to baseline; edits, newer requests, navigation and expired/replaced/model-changed
+baselines invalidate stale work. Without a recoverable original, the lab shows
+an empty state with Assessment/demo links. Unsupported manual cross-page handoff
+has the same documented privacy limitation; it does not broaden fictional-only
+session storage. This is model sensitivity, not causal evidence or a credit offer.
+
 ## Verification
 
 ```bash
@@ -69,6 +105,8 @@ The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
 navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
 are part of the review. No formal assistive-technology audit or broad browser
-certification is claimed. S5–S7, public hosting and Kaggle publication are absent.
+certification is claimed. S6–S7, public hosting and Kaggle publication are absent.
 S4 implementation and local product-quality verification have been accepted.
+S5 implementation and local verification remain uncommitted for owner review;
+see status.md for actual test results and recorded fictional comparisons.
 Public hosting, Kaggle publication and later slices require separate approval.

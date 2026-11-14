@@ -22,10 +22,10 @@ flowchart TD
   ASSESS --> POLICY[Illustrative policy + EMI library]
   ASSESS --> MODEL[Trusted fitted Joblib bundle]
   ASSESS --> SUPPORT[Training-support / OOD checks]
-  API --> STAB[Stability scenario service]
+  UI --> SCENARIO[S5 page-local scenario request]
+  SCENARIO --> API
   API --> EVID[Evidence-priority service]
   API --> ALT[Alternatives service]
-  STAB --> ASSESS
   EVID --> MODEL
   EVID --> SUPPORT
   ALT --> ASSESS
@@ -33,7 +33,7 @@ flowchart TD
   TRAIN[Offline CSV → audit → chronological split → training/calibration] -->|versioned build artifact| MODEL
 ```
 
-All numeric calculations and inference happen server-side. The UI never derives its own risk probability and never fabricates a response during downtime. Response metadata is authoritative for model/policy version, target and disclaimer.
+Inference, EMI, combined debt burden and illustrative eligibility are calculated server-side. S5 constructs deterministic hypothetical requests and computes presentation differences from validated API outputs. It may display input-accounting DTI from the returned existing debt and scenario income when the request asked the backend to derive DTI; this is display-only accounting, not a second finance or inference engine. The UI never derives a risk probability or EMI and never fabricates a response during downtime. Response metadata is authoritative for model/policy version, target and disclaimer.
 
 ## 3. Stack and justified choices
 
@@ -80,6 +80,7 @@ revive/
 │   ├── index.html               # S4 Overview
 │   ├── assessment.html          # S4 Loan Assessment
 │   ├── results.html             # S4 Assessment Results
+│   ├── stability.html           # S5 Decision Stability Lab
 │   └── assets/                  # shared CSS and vanilla JavaScript
 ├── ml/
 │   ├── audit_raw.py
@@ -219,20 +220,57 @@ The above is an **incomplete-input example**; for a complete, valid request, `ri
 
 **Error behaviour:** 422 `{"detail":[{"loc":...,"msg":...,"type":...}]}` (native Pydantic for shape validation; canonical custom error codes if needed); 503 `{"error":{"code":"MODEL_UNAVAILABLE","message":"..."}}`; 500 logs internal correlation ID only, no user PII in client error. If app can still serve affordability with model unavailable, do so under a separately documented 503/fallback design—do not silently change the 200 contract.
 
-### 6.5 `POST /api/v1/stability`
+### 6.5 S5 Decision Stability through `POST /api/v1/assess`
 
-**Request:**
-```json
-{
-  "baseline": {"term_months":36,"loan_amnt":15000,"annual_inc":60000,"dti":20,"existing_monthly_debt_usd":1000,"emp_length":"5 years","home_ownership":"RENT","purpose":"debt_consolidation","fico_range_low":680,"delinq_2yrs":0,"revol_util":35,"inq_last_6mths":1,"open_acc":6},
-  "scenarios": [
-    {"scenario_id":"income_minus_10","income_shock_pct":-10},
-    {"scenario_id":"amount_minus_20","loan_amnt":12000}
-  ]
-}
-```
+The November 13, 2026 owner-approved S5 implementation reuses the existing
+assessment contract in sections 6.3–6.4. The earlier proposed `/api/v1/stability`
+batch route is **not implemented**; it remains 404. A batch adapter would require
+separate justification, explicit validation and a maximum of 12 scenarios if
+introduced later. The current lab compares one user-selected scenario per
+submission, using the existing request-size and timeout limits and cancelling
+superseded client work. There is no background scenario sweep.
 
-**Rules:** `income_shock_pct` is a **signed percentage change**; `-10` means income decreases 10%; bounds proposed `-40..+40` (must be inside supported income after transformation). `scenarios` max **12** per call; all scenario identifiers unique; optional candidate loan amount positive and inside product + model support. No other feature overrides in v1. If a baseline is incomplete, return assessed `risk.status=WITHHELD` plus scenario unavailable markers, never simulated probabilities. A valid response contains `baseline: AssessmentResponse`, `results: [{scenario_id, effective_inputs, assessment: AssessmentResponse, delta_pp: float|null, policy_flip: bool|null, warnings:[]}]`, `assumption_notes`. `delta_pp = 100 * (scenario_probability - baseline_probability)`; never interpret as causal risk reduction or confidence interval. 422 for invalid scenario definitions or mismatched 36-month term.
+The original assessment is an immutable input/response snapshot from the S4
+workflow. Scenario requests have a fresh opaque `request_id`; scenario responses
+remain in the lab page's memory and never replace the original assessment.
+
+**Financial modes:**
+
+- **Fixed existing payments (default):** anchor debt to the baseline API's
+  `affordability.existing_monthly_debt_usd`. On an income change send that debt
+  with `dti:null`; the unchanged backend derives model DTI. If no debt anchor is
+  available, request evidence or require the user to select explicit DTI mode;
+  never assume zero debt.
+- **Set hypothetical DTI:** send the scenario's annual income and entered DTI
+  with `existing_monthly_debt_usd:null`. The backend derives replacement monthly
+  debt. This changes the hypothetical existing-obligation assumption and does
+  not add another debt balance. Keep proposed EMI out of model DTI.
+- **Exact preservation:** for zero numeric changes and loan-only changes retain
+  the original DTI/debt pair exactly. S3 accepts a difference of up to 0.5
+  percentage point between supplied sources and preserves supplied DTI; an
+  unnecessary recomputation could otherwise change an unchanged model input.
+
+Only loan amount, annual income, existing DTI and its accounting debt source may
+change. The other eight model features, including null/zero evidence, and the
+36-month term remain unchanged. All schema, category and support checks still
+run in `/assess`. Unsupported numeric inputs retain the backend's warnings and
+REVIEW semantics; unfamiliar categories or missing evidence can withhold risk.
+Do not clip inputs or manufacture a supported score.
+
+Compare validated responses from the same model/policy contract. Probability
+change is `100 * (scenario_p - baseline_p)` **percentage points**; burden change
+is `scenario_burden_pct - baseline_burden_pct` **percentage points**. Monetary
+changes are signed differences in the relevant USD units. Compute differences
+before presentation rounding. If either quantity is missing/withheld, its
+comparison is unavailable, never zero. Eligibility changes describe the actual
+returned policy statuses, not a classifier-based approval decision.
+
+Controls, resets and edits invalidate hypothetical outputs and late requests.
+Refresh returns to the baseline; expired/replaced/model-incompatible baselines
+clear comparison state. Without a recoverable baseline, show an empty state and
+link to Assessment. Manual profiles remain volatile; the exact labeled fictional
+demo alone may use the existing expiring S4 session fallback. This is model
+sensitivity analysis, not a causal effect, confidence interval or credit offer.
 
 ### 6.6 `POST /api/v1/evidence/priority`
 
@@ -283,9 +321,9 @@ Not required for first deployment. V1 reports can be downloaded **client-side fr
 
 ## 9. Validation, error handling, performance and observability
 
-**Request limits:** `application/json` only, payload ≤64 KB; max 12 stability scenarios; max 8 alternatives; max 5 evidence fields; return typed error on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
+**Request limits:** `application/json` only, payload ≤64 KB. S5 submits one scenario through `/assess` at a time and cancels superseded client requests; no batch stability route exists. A future batch route must cap at 12 scenarios; planned alternatives cap at 8 and evidence requests at 5. Return typed errors on invalid payload. Rate limiting at host/proxy if supported; no unattended online model updates.
 
-**Expected latency budgets (targets, not claims):** `/assess` median <1 s, P95 <3 s warm; `/stability` P95 <5 s for 12 scenarios; evidence ranking P95 <8 s for capped set; these are budgets to measure on actual hosting and may be revised. Cold starts reported separately and never hidden.
+**Expected latency budgets (targets, not claims):** `/assess` (including each S5 scenario) median <1 s, P95 <3 s warm; a future `/stability` batch adapter would target P95 <5 s for at most 12 scenarios; evidence ranking P95 <8 s for a capped set. These are budgets to measure on actual hosting and may be revised. Cold starts reported separately and never hidden.
 
 **Logging:** request correlation ID, endpoint, duration, status, server and model version; **never log full applicant request, precise income/FICO or unmasked personal financial profile by default**. Demo loads synthetic/non-identifying cases. Retain no user inputs on server in v1. If adding telemetry later, obtain appropriate notices/consent and retention rules.
 
@@ -308,7 +346,7 @@ uvicorn backend.app.main:app --host 127.0.0.1 --reload
 # S4 browser integration requires the same-origin proxy described in docs/s3.5-hosting.md
 ```
 
-**Postman:** use base URL env, save example requests for `/health`, `/api/v1/metadata`, `/api/v1/assess`, `/api/v1/stability`, `/api/v1/evidence/priority`, `/api/v1/alternatives`, plus invalid input and missing-evidence cases. Postman collection under `tests/postman/` with synthetic-only values.
+**Postman:** use a base URL environment and synthetic requests for the implemented `/health`, `/api/v1/metadata` and `/api/v1/assess` routes, including S5 hypothetical inputs, invalid input and missing evidence. Do not claim future stability-batch, evidence or alternative routes work before implementation. Any collection under `tests/postman/` must use synthetic-only values.
 
 ## 11. Security, ethical scope and scientific boundaries
 
