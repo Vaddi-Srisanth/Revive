@@ -1,5 +1,51 @@
 # REVIVE — Project Status and Decision Log
 
+## Final-audit integration, flaky-test fix and research adjudications — November 15, 2026
+
+PR #1 (`3342ea7` from `final-audit/revive-complete`) was merged into this
+default branch after teammate review, with CI passing on all three operating
+systems. The merge adds the six reviewed audit changes only:
+feature-timing documentation, provenance clarification, two path
+de-identifications, a README breakpoint correction and Windows symlink test
+guards. No backend, frontend, model or training file changed.
+
+The one Ubuntu-only intermittent Node failure (`s7-controller.test.mjs:63`)
+was fixed structurally: the test now awaits a promise resolved directly by the
+metadata callback instead of a bounded 100-iteration settle loop, with an
+explicit 10-second failure if the callback never runs. Locally this gives
+20/20 stable single-file runs and a 225/225 full-suite pass; CI re-verification
+on this branch is recorded with this entry.
+
+Research-owner adjudications recorded 2026-11-15 (documentation updates in
+`ml/data_dictionary_review.md` and `docs/data-provenance.md`):
+
+- The five feature-timing findings (DTI era-dependent boundaries, historical
+  $35,000 loan amount cap, observed 660 FICO lower boundary, extreme
+  annual-income observation, rare home-ownership categories) are acknowledged
+  as documented historical dataset observations and limitations. The formal
+  feature-timing review gate remains OPEN pending independent review of
+  feature definitions, prediction-stage availability and unresolved timing
+  assumptions. No model, eligibility rule or evaluation change was made.
+- The authoritative outcome-observation cutoff remains UNVERIFIED and is
+  recorded as a research validity limitation. The observed March/April 2019
+  maxima are field-specific empirical observations, NOT a verified global
+  cutoff or guaranteed observation boundary.
+- Upstream LendingClub rights adjudication stays OPEN pending faculty review
+  under an interim private-academic-use risk control: keep the repository
+  private; do not redistribute the raw dataset; do not publicly distribute
+  derived model artifacts without appropriate review. This is an interim
+  risk-control decision, not legal clearance or final adjudication.
+- Faculty review is pending; target 2026-11-21. The overall provenance gate
+  remains OPEN.
+
+Release readiness: the end-to-end run that loads the private model and
+produces a real prediction is pending owner supply of
+`REVIVE_PRIVATE_MODEL.zip` on the review machine (the bundle is intentionally
+outside GitHub and was not found on this machine). The tracked repository
+size was audited at about 1.9 MB across 159 tracked files (no datasets,
+artifacts, virtual environments or credentials); submission-ZIP preparation
+follows the same private-bundle exclusion rules.
+
 ## Automatic assessment DTI — November 15, 2026
 
 The assessment also displays the actual backend nominal annual APR as a read-only interest-rate field. It clears if metadata is unavailable; no custom-rate input or financial/API rule changed.

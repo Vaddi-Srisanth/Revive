@@ -89,12 +89,48 @@ The rejected-row figure is an aggregate **count-only** measurement (streamed CSV
 | Performance-observation cutoff (declared) | **UNVERIFIED** | empirical bounds only: max `last_pymnt_d` 2019-03, max `last_credit_pull_d` 2019-04 |
 | Raw accepted/rejected counts | **VERIFIED** | 2,260,701 / 27,648,741 |
 | Selected cohort and per-year reconciliation | **VERIFIED** | §4 table (exact match, `historical_benchmark_matched: true`) |
-| Feature timing and units reviewer sign-off | **OPEN** | — |
-| Owner/reviewer approval | **OPEN** | — |
+| Feature timing and units reviewer sign-off | **OPEN** | owner acknowledgement recorded 2026-11-15; formal independent review still required |
+| Owner/reviewer approval | **PARTIAL** | owner adjudications recorded 2026-11-15 (§7); faculty review pending |
 
 ## 6. Closure criteria
 
-Provenance may be marked **CLOSED** only when: the exact local bundle is identified by hashes (**met**), usable rights are documented with saved evidence (**redistributor label verified; upstream adjudication open**), the observation cutoff is established from source evidence or explicitly adjudicated as an unresolved validity limitation by the research owner/faculty (**bounded, not closed**), and the selected-cohort and feature-timing conclusions are reviewed (**counts reviewed; timing sign-off open**). Until then, all model and product documents must keep the source-timing and rights caveats visible.
+Provenance may be marked **CLOSED** only when: the exact local bundle is identified by hashes (**met**), usable rights are documented with saved evidence (**redistributor label verified; upstream adjudication open**), the observation cutoff is established from source evidence or explicitly adjudicated as an unresolved validity limitation by the research owner/faculty (**bounded, not closed**), and the selected-cohort and feature-timing conclusions are reviewed (**counts reviewed; timing sign-off open**). Until then, all model and product documents must keep the source-timing and rights caveats visible. Owner adjudications recorded on 2026-11-15 (§7) document the limitations but leave this gate OPEN pending faculty review.
+
+## 7. Research-owner adjudications recorded (2026-11-15)
+
+The research owner recorded the following adjudications. None of them closes
+the provenance gate, and none constitutes verified legal clearance.
+
+- **Interim private-academic-use risk control — upstream rights OPEN pending
+  faculty review.** Keep the repository private; do not redistribute the raw
+  LendingClub dataset; do not publicly distribute model artifacts derived from
+  the dataset without appropriate review; keep Kaggle's displayed CC0 label
+  documented separately from unverified upstream rights; do not claim that
+  private academic use automatically resolves licensing or contractual
+  obligations. This is an interim risk-control decision, NOT verified legal
+  clearance or final rights adjudication.
+- **Outcome-observation cutoff — documented research validity limitation.**
+  The authoritative cutoff remains UNVERIFIED. The observed maxima
+  (`last_pymnt_d` = March 2019, `last_credit_pull_d` = April 2019) are
+  field-specific empirical observations, NOT a verified global cutoff or
+  guaranteed observation boundary. The implications for outcome maturity,
+  cohort selection and interpretation of the 36-month results must stay
+  visible. This closes only the documentation-and-acknowledgement task; it
+  does not establish a verified cutoff date or close the overall provenance
+  gate. Faculty review preserved where applicable.
+- **Five feature-timing findings — acknowledged as documented historical
+  dataset observations and limitations** (DTI era-dependent boundaries;
+  historical $35,000 loan amount cap; observed 660 FICO lower boundary;
+  extreme annual-income observation; rare home-ownership categories),
+  retained because their measurements are supported by the existing audit
+  evidence. This is NOT final scientific or faculty sign-off: the formal
+  feature-timing review gate remains OPEN until feature definitions,
+  prediction-stage availability and unresolved timing assumptions have been
+  independently reviewed. No change to the model, eligibility rules or
+  evaluation results is implied or made.
+
+Faculty review remains pending (target 2026-11-21). Until faculty review and
+final rights adjudication complete, the provenance gate stays OPEN.
 
 ## References
 

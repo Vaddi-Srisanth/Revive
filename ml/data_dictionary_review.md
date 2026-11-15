@@ -94,14 +94,16 @@ model selection was reopened.
 - [x] Confirm exact archive and accepted-member hashes.
 - [ ] Verify rights and as-of date evidence in `docs/data-provenance.md`
       (redistributor CC0 label captured 2026-11-15; upstream LendingClub
-      rights adjudication still open).
+      rights adjudication OPEN pending faculty review; interim
+      private-academic-use risk control recorded - not legal clearance).
 - [x] Review current `ml/audit_raw.py`; no modification required — the
       requested per-year × per-feature missing/sentinel/invalid table already
       exists in its output.
 - [x] Reconcile counts and documented feature missingness per year.
 - [x] Inspect aggregate outputs to confirm no identifiers or row-level records.
 - [ ] Obtain research owner sign-off before changing gate status in
-      `status.md`.
+      `status.md` (owner adjudications recorded 2026-11-15 as documented
+      limitations with gates kept OPEN; formal sign-off pending faculty).
 
 ## Feature-timing findings - measured 2026-11-15, classification pending review
 
@@ -151,3 +153,14 @@ behaviour):
 
 These findings remain outside the committed provenance gate until the research
 owner signs off; the pending items in the checklist above are unchanged.
+
+### Research-owner acknowledgement (2026-11-15)
+
+The research owner acknowledges all five measured findings as documented
+historical dataset observations and limitations, retained because the
+measurements are supported by the existing audit evidence. This is an
+acknowledgement, NOT final scientific or faculty sign-off: the formal
+feature-timing review gate remains OPEN until feature definitions,
+prediction-stage availability and unresolved timing assumptions have been
+independently reviewed. No model, eligibility rule or evaluation change is
+implied or made.
