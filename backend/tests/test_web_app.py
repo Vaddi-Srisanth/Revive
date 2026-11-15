@@ -100,7 +100,10 @@ def test_symlink_cannot_escape_asset_or_html_root(tmp_path):
     assets.mkdir(parents=True)
     private = tmp_path / "private.js"
     private.write_text("private-marker")
-    (assets / "api-client.js").symlink_to(private)
+    try:
+        (assets / "api-client.js").symlink_to(private)
+    except OSError:
+        pytest.skip("Creating symlinks is unavailable in this Windows account")
     (frontend / "index.html").symlink_to(private)
     with TestClient(create_web_app(loader=lambda: None, frontend_root=frontend)) as client:
         for path in ["/assets/js/api-client.js", "/", "/index.html"]:
@@ -115,7 +118,10 @@ def test_symlinked_assets_directory_cannot_escape_frontend(tmp_path):
     outside = tmp_path / "outside"
     (outside / "js").mkdir(parents=True)
     (outside / "js/api-client.js").write_text("private-marker")
-    (frontend / "assets").symlink_to(outside, target_is_directory=True)
+    try:
+        (frontend / "assets").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("Creating symlinks is unavailable in this Windows account")
     with TestClient(create_web_app(loader=lambda: None, frontend_root=frontend)) as client:
         assert client.get("/assets/js/api-client.js").status_code == 404
 
@@ -125,7 +131,10 @@ def test_allowed_filename_cannot_alias_unpublished_file_inside_assets(tmp_path):
     assets = frontend / "assets" / "js"
     assets.mkdir(parents=True)
     (assets / "private.json").write_text("private-marker")
-    (assets / "api-client.js").symlink_to(assets / "private.json")
+    try:
+        (assets / "api-client.js").symlink_to(assets / "private.json")
+    except OSError:
+        pytest.skip("Creating symlinks is unavailable in this Windows account")
     with TestClient(create_web_app(loader=lambda: None, frontend_root=frontend)) as client:
         response = client.get("/assets/js/api-client.js")
         assert response.status_code == 404 and "private-marker" not in response.text

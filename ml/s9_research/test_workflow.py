@@ -126,7 +126,10 @@ def test_output_refuses_production_ancestors_overwrite_and_symlinks(tmp_path, mo
     monkeypatch.setattr(w, "OUTPUT_ROOT", root)
     assert w.output_path(root / "new-run") == root / "new-run"
     (root / "existing").mkdir()
-    (root / "alias").symlink_to(tmp_path, target_is_directory=True)
+    try:
+        (root / "alias").symlink_to(tmp_path, target_is_directory=True)
+    except OSError:
+        pytest.skip("Creating symlinks is unavailable in this Windows account")
     for path in (root, root / "existing", root / "alias", root.parent / "s2-local-2026-11-12",
                  tmp_path / "data", root / ".." / "escaped", root / "nested" / "run"):
         with pytest.raises(ValueError, match="new run directly inside"):

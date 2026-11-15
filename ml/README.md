@@ -7,7 +7,7 @@ archives. Hosted CI has no access to the real archive.
 Run from the project root in PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ml.audit_raw 'C:\Users\joshi\Downloads\archive (2).zip' --member 'accepted_2007_to_2018q4.csv/accepted_2007_to_2018Q4.csv' --output data/data_audit.json
+.\.venv\Scripts\python.exe -m ml.audit_raw <path-to-local-archive-zip> --member 'accepted_2007_to_2018q4.csv/accepted_2007_to_2018Q4.csv' --output data/data_audit.json
 ```
 
 The scanner reads only the chosen accepted CSV member as records. It hashes the
