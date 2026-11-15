@@ -60,7 +60,8 @@ Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-
 
 ## 6. API, code and architecture rules
 
-- API v1 endpoints (exact): `GET /health`; `GET /api/v1/metadata`; `POST /api/v1/assess`; `POST /api/v1/stability`; `POST /api/v1/evidence/priority`; `POST /api/v1/alternatives`. Implement only endpoints in active slice; do not return mock 200 success for incomplete future modules.
+- API v1 endpoints (exact): `GET /health`; `GET /api/v1/metadata`; `POST /api/v1/assess`; `POST /api/v1/evidence/priority`; `POST /api/v1/alternatives`. Implement only endpoints in active slice; do not return mock 200 success for incomplete future modules.
+- Stability Lab compares the original assessment with a hypothetical scenario assessed through the existing `POST /api/v1/assess` endpoint. There is no dedicated stability endpoint.
 - Put Pydantic contracts and normalisation in `backend/app/schemas.py` and `input_validation.py`. Centralise model calls in `model_loading.py`, policies/finance in `eligibility_policy.py` and `loan_affordability.py`; no duplication in browser frontend.
 - API must return `risk.status=AVAILABLE|WITHHELD`, real probability or `null`, `eligibility.status=PASS|REVIEW|FAIL`, explicit next action, support warnings, target/model/policy version. HTTP 422 invalid typed input; 503 missing model; 200 permitted evidence-null draft with score withheld.
 - Frontend reads `/metadata`, sends typed requests to backend, handles unavailable/timeout/422, clears stale results on edit. No model training, API keys or invented risk numbers on frontend.
