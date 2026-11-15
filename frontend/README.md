@@ -210,8 +210,9 @@ fictional case. They are not new scientific evaluation and do not reopen 2014.
 
 The interface follows [the design contract](../docs/s4-design.md), with local
 Instrument fonts and their upstream licenses under `assets/fonts/`. Keyboard
-navigation, focus/error summaries, reduced-motion CSS and 390px/1280px layouts
-are part of the review. No formal assistive-technology audit or broad browser
+navigation, focus/error summaries and reduced-motion CSS are part of the review,
+with responsive breakpoints at 1600/1200/960/720/520px covering the reviewed
+viewports. No formal assistive-technology audit or broad browser
 certification is claimed. S0–S8 are accepted through local commit
 `68979427f12d96189f8e894b8e326def08057633`. The current academic cleanup preserves
 these behaviors with one local entry point and clearer source files. Isolated

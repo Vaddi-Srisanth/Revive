@@ -102,3 +102,52 @@ model selection was reopened.
 - [x] Inspect aggregate outputs to confirm no identifiers or row-level records.
 - [ ] Obtain research owner sign-off before changing gate status in
       `status.md`.
+
+## Feature-timing findings - measured 2026-11-15, classification pending review
+
+Measured per-issue-year input-feature aggregates (2011-2014 selected cohort;
+integrity summaries only, no outcome-linked analysis; local gitignored evidence
+`data/audit/feature_timing_aggregates.json`):
+
+| Metric | 2011 | 2012 | 2013 | 2014 |
+|---|---|---|---|---|
+| `dti` maximum | 29.99 | 34.99 | 34.99 | 39.99 |
+| rows above 34.99 | 0 | 0 | 0 | 3,610 |
+| `loan_amnt` maximum | 35,000 | 35,000 | 35,000 | 35,000 |
+| rows at the 35,000 maximum | 685 | 1,604 | 4,317 | 9,990 |
+| `fico_range_low` minimum | 660 | 660 | 660 | 660 |
+| rows below 660 | 0 | 0 | 0 | 0 |
+
+Additional development-fold observations: `annual_inc` contains an extreme
+self-reported value of 7,141,778; `home_ownership` NONE has 35 rows and OTHER
+has 40 rows in the development fold.
+
+Classification (historical dataset boundaries are NOT policy rules, and none of
+these findings change the frozen model, the 11-feature contract, or serving
+behaviour):
+
+1. `dti` era-dependent ceilings - **verified observation.** Development
+   (2011-2012) and validation (2013) never exceed 34.99; 2014 extends to 39.99.
+   Whether each era maximum reflects LendingClub acceptance policy or value
+   censoring is **plausible but not verified**. Consequence: scoring a `dti`
+   above 34.99 is extrapolation beyond development support; serving already
+   discloses this as an out-of-range warning without clipping.
+2. `loan_amnt` 35,000 maximum in every year - **verified observation**
+   (consistent with the historical 35k product cap; attribution unverified).
+   The share of rows at the maximum grows over time (about 4.9% to 6.1%).
+3. `fico_range_low` floor of 660 with zero rows below in any year - **verified
+   observation.** Interpretation as LendingClub's historical eligibility
+   minimum is **plausible but not verified**; it is a dataset support boundary,
+   not a REVIVE approval rule. Scoring below 660 is extrapolation and already
+   warned at serving time.
+4. `annual_inc` extreme value 7,141,778 - **verified observation** of an
+   extreme self-reported value; data-quality note only. Whether any special
+   treatment is warranted is a **research-owner/faculty decision**; the frozen
+   model applies none.
+5. `home_ownership` NONE (35) and OTHER (40) development rows - **verified
+   observation** of near-vanishing support categories, relevant to the
+   within-development-support caveat for alternatives. Unfamiliar categories
+   are already withheld at serving time.
+
+These findings remain outside the committed provenance gate until the research
+owner signs off; the pending items in the checklist above are unchanged.
