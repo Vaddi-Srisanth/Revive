@@ -1,5 +1,12 @@
 # REVIVE — Project Status and Decision Log
 
+## Automatic assessment DTI — November 15, 2026
+
+The assessment also displays the actual backend nominal annual APR as a read-only interest-rate field. It clears if metadata is unavailable; no custom-rate input or financial/API rule changed.
+
+Owner-requested live DTI preview now updates from monthly debt divided by annual income/12. Default mode shows a read-only value; missing/invalid inputs clear it. Explicit manual entry remains available. The browser submits monthly debt with null DTI, preserving authoritative backend derivation and genuine inference. JavaScript controller regression covers edits, zero debt, invalid income, draft synchronization, submission and manual-mode recovery. No production model or backend changes.
+
+
 ## HOD navigation and native setup verification — November 14, 2026
 
 The owner explicitly authorized finishing the work, reviewing it again, then

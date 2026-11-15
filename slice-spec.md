@@ -63,3 +63,7 @@ The owner now authorizes the reviewed source commit and push to the existing
 stop-before-commit/push instruction only for that reviewed source action. Do not
 merge, rename/change the default branch, create a release, deploy, incur costs,
 publish on Kaggle, expose private bundle bytes or change repository visibility.
+
+## Owner-requested form improvement — November 15, 2026
+
+Show live read-only DTI derived from annual income and monthly existing debt in the default debt-entry mode. Keep explicit manual/consistency modes, backend full-precision derivation, API contracts and frozen model unchanged.

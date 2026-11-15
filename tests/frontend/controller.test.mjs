@@ -218,3 +218,43 @@ test('changed or initially resolved model readiness cancels active assessments a
     assert.match(h.nodes.get('form-feedback').textContent, /model availability or version changed/);
   }
 });
+
+
+test('monthly debt automatically displays DTI and keeps server derivation authoritative', async () => {
+  let request;
+  const h = await harness({assess: async (value) => { request = value; return {synthetic: true}; }});
+  await h.execution;
+  const edit = async (field, value) => {
+    h.nodes.get(field).value = value;
+    await h.form.dispatch('input', {target: h.nodes.get(field)});
+  };
+  await edit('annual_inc', '60000'); await edit('existing_monthly_debt_usd', '1000');
+  assert.equal(h.nodes.get('dti').value, '20');
+  assert.equal(h.nodes.get('dti').readOnly, true);
+  assert.equal(h.nodes.get('dti-field').hidden, false);
+  await edit('annual_inc', '120000'); assert.equal(h.nodes.get('dti').value, '10');
+  await edit('existing_monthly_debt_usd', '0'); assert.equal(h.nodes.get('dti').value, '0');
+  for (const invalid of ['', '0', '-1', 'Infinity']) {
+    await edit('annual_inc', invalid); assert.equal(h.nodes.get('dti').value, '');
+  }
+  await edit('annual_inc', '60000'); await edit('existing_monthly_debt_usd', '1000');
+  assert.equal(h.state.draft.values.dti, '20');
+  await h.form.dispatch('submit');
+  assert.equal(request.dti, null);
+  assert.equal(request.existing_monthly_debt_usd, 1000);
+  h.nodes.get('debt-mode').value = 'dti';
+  await h.form.dispatch('change', {target: h.nodes.get('debt-mode')});
+  assert.equal(h.nodes.get('dti').readOnly, false);
+});
+
+
+test('fictional demo also shows automatic DTI while preserving its exact request', async () => {
+  let request;
+  const h = await harness({assess: async (value) => { request = value; return {synthetic: true}; }});
+  await h.execution; await h.nodes.get('load-demo').dispatch('click');
+  assert.equal(h.nodes.get('debt-mode').value, 'debt');
+  assert.equal(h.nodes.get('dti').value, '20');
+  assert.equal(h.nodes.get('dti').readOnly, true);
+  await h.form.dispatch('submit');
+  assert.equal(request.dti, 20); assert.equal(request.existing_monthly_debt_usd, 1000);
+});

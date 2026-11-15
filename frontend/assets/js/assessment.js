@@ -54,8 +54,22 @@ function errors(items) {
 // Enable the selected existing-obligation source and ignore hidden stale values during serialization.
 function debtMode() {
   const mode = byId('debt-mode').value;
-  show('debt-field', mode !== 'dti'); show('dti-field', mode !== 'debt');
-  byId('existing_monthly_debt_usd').disabled = mode === 'dti'; byId('dti').disabled = mode === 'debt';
+  show('debt-field', mode !== 'dti'); show('dti-field');
+  byId('existing_monthly_debt_usd').disabled = mode === 'dti';
+  const dti = byId('dti');
+  dti.disabled = false; dti.readOnly = mode === 'debt';
+  if (mode === 'debt') {
+    // Display only: submit monthly debt and let FastAPI derive the full-precision model DTI.
+    const incomeText = byId('annual_inc').value.trim();
+    const debtText = byId('existing_monthly_debt_usd').value.trim();
+    const income = Number(incomeText), debt = Number(debtText);
+    const ratio = (debt / income) * 1200;
+    dti.value = incomeText && debtText && income > 0 && debt >= 0 && Number.isFinite(income) && Number.isFinite(debt) && Number.isFinite(ratio)
+      ? String(Number(ratio.toFixed(4))) : '';
+  }
+  text('help-dti', mode === 'debt'
+    ? 'Calculated automatically: monthly debt ÷ (annual income ÷ 12) × 100. Excludes the proposed loan. Display rounded to 4 decimal places; the API uses full precision.'
+    : 'Enter a known existing DTI in percentage points: 20 means 20%. Excludes the proposed loan payment.');
   return mode;
 }
 function writeDraft(draft) {
@@ -68,11 +82,12 @@ function writeDraft(draft) {
     }
     input.value = value;
   }
-  byId('debt-mode').value = draft.debtMode || 'debt'; debtMode();
+  byId('debt-mode').value = isDemo ? 'debt' : draft.debtMode || 'debt'; debtMode();
 }
 // Changing inputs invalidates both the active network request and any displayed inline result.
 function cancel() { formRevision++; controller?.abort(); controller = null; submitting(false); show('inline-results', false); text('inline-results-announcement', ''); }
 async function changed() {
+  debtMode();
   cancel(); isDemo = false; workspaceLabel(false); clearErrors(); feedback('Inputs changed. Assess again to obtain a current API result.', 'neutral');
   const revision = formRevision;
   try { await workspace.saveDraft({values: values(), debtMode: debtMode()}, {isDemo: false}); }
@@ -106,6 +121,8 @@ async function refreshMetadata() {
       feedback('The backend model availability or version changed. Assess again to obtain a current API result.', 'neutral');
     }
     expectedModelVersion = metadata.model_version;
+    // Show the actual API finance assumption; this is not an additional model input.
+    if (byId('interest-rate')) byId('interest-rate').value = String(metadata.illustrative_apr * 100);
     for (const field of ['emp_length', 'home_ownership', 'purpose']) {
       const input = byId(field), previous = input.value;
       const categories = metadata.support?.categories?.[field];
@@ -119,6 +136,7 @@ async function refreshMetadata() {
     text('support-note', 'Category choices come from the local model metadata. Observed numeric ranges are support warnings, not automatic rejection limits. The API validates and computes DTI, EMI and affordability.');
   } catch (error) {
     if (!pageActive || generation !== metadataGeneration || error.code === 'STALE_READINESS') return;
+    if (byId('interest-rate')) { byId('interest-rate').value = ''; byId('interest-rate').placeholder = 'Backend unavailable'; }
     metadataStatus(readableError(error), 'unavailable'); text('support-note', 'Live model vocabulary is unavailable. Retry the local backend. Unknown evidence can be left blank; no values will be invented.');
   }
 }
@@ -126,7 +144,9 @@ byId('retry-metadata')?.addEventListener('click', refreshMetadata);
 // Submission flow: collect and validate inputs, claim the newest request, then accept only its genuine API response.
 form.addEventListener('submit', async (event) => {
   event.preventDefault(); clearErrors(); feedback();
-  const serialized = serializeApplication(values(), debtMode());
+  const mode = debtMode();
+  // Preserve the exact labelled fictional request used by the existing private demo fallback.
+  const serialized = serializeApplication(values(), isDemo && mode === 'debt' ? 'both' : mode);
   for (const field of fields) if (byId(field)?.validity.badInput) serialized.errors[field] = 'Enter a valid number or leave this field unknown.';
   if (Object.keys(serialized.errors).length) { errors(serialized.errors); return; }
   controller?.abort(); controller = new AbortController(); const activeController = controller;
