@@ -1,5 +1,10 @@
 """Create the API and verify the trusted model during application startup."""
 
+# HUMAN READING MAP
+# START HERE for backend startup: create_app builds routes and the lifespan verifies one trusted model.
+# The loader is injectable for synthetic tests; real startup checks the bundle and warms up the fictional fixture.
+# Requests reuse the loaded bundle. Startup never trains a model or opens the final holdout.
+
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -25,7 +30,7 @@ def create_app(loader=load_bundle, *, dev_docs=False):
                 # One verified bundle is shared by all requests in this process.
                 bundle = loader()
                 if bundle is not None:
-                    fixture = Path(__file__).resolve().parents[2] / "samples/applicant_a.json"
+                    fixture = Path(__file__).resolve().parents[2] / "data/samples/applicant_a.json"
                     application = AssessmentRequest.model_validate_json(fixture.read_bytes())
                     features, _, _, missing, _ = prepare_evidence(application)
                     unfamiliar, _ = support_checks(features, bundle.support)

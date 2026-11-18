@@ -70,7 +70,7 @@ def smoke(origin: str, *, timeout: float = 12) -> dict:
             or metadata.get("illustrative_apr") != 0.12
             or metadata.get("illustrative_max_burden_pct") != 40):
         raise ValueError("Unexpected model, units or illustrative policy context")
-    applicant = json.loads((ROOT / "samples/applicant_a.json").read_text())
+    applicant = json.loads((ROOT / "data/samples/applicant_a.json").read_text())
     applicant["request_id"] = uuid4().hex
     before = time.perf_counter()
     result = request("/api/v1/assess", applicant)

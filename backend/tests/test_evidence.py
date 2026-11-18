@@ -14,7 +14,7 @@ from backend.app.evidence_priority import review_evidence
 from backend.app.main import create_app
 from backend.app.schemas import EvidenceReviewRequest, EvidenceReviewResponse
 
-CASE = json.loads(Path("samples/applicant_a.json").read_text())
+CASE = json.loads(Path("data/samples/applicant_a.json").read_text())
 ROUTE = "/api/v1/evidence/priority"
 VERSION = "synthetic-evidence-v1"
 SUPPORT = {

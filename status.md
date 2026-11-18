@@ -1,5 +1,17 @@
 # REVIVE — Project Status and Decision Log
 
+## HOD organization and study packages — November 18, 2026
+
+Prepared on `codex/hod-organization`. Owner has now approved committing the reviewed project and editable study documents and pushing them to the existing default `codex/academic-cleanup` branch; ZIP files and private artifacts remain excluded. The owner-approved roles are Srisanth (backend), Mahija (ML/data), Mahathi (frontend, beginner JavaScript support), and Sipivistha (product, integration and local execution).
+
+Moved 26 existing source files into `machine_learning/`, `local_execution/` and `data/samples/`; preserved the private datasets, model bundle and scientific records in place. Expanded folder guides, code reading comments and actual-result explanations without changing model or finance formulas. The existing assessment HTML formatting was backed up and retained.
+
+Verification: 493 Python tests passed (44 existing dependency deprecation warnings), 227 JavaScript tests passed, Ruff and pip check passed, offline setup validation passed. All 12 protected SHA-256 values remain unchanged. A genuine local FastAPI smoke test returned probability 0.1553717735807111, EMI $498.2146471927679 and combined burden 29.96429294385536 percent for the approved fictional fixture. Missing FICO correctly withheld risk while retaining available financial calculations.
+
+Five editable Word study documents and four role-specific ZIPs plus one documents-only master ZIP are prepared. Each individual ZIP has source_code, that member's guide, and the identical common 210-question viva bank. Source extracts are study material, not standalone runnable distributions. Rendering and package checks are recorded outside Git. Mahija and Srisanth guides use accessible colour coding; Mahathi has a JavaScript beginner bridge.
+
+NOT RUN: live browser navigation and application print-preview verification (saved browser permission denial), and new-layout native Windows/Linux CI (pending the newly authorized source push). HTTP/model/controller tests do not substitute for browser E2E. Hosting, publication and faculty approvals remain separate gates. Owner source-publication approval received; final staged checks precede the commit and fast-forward push. No deployment or model publication is authorized.
+
 ## Final-audit integration, flaky-test fix and research adjudications — November 15, 2026
 
 PR #1 (`3342ea7` from `final-audit/revive-complete`) was merged into this
@@ -17,7 +29,7 @@ explicit 10-second failure if the callback never runs. Locally this gives
 on this branch is recorded with this entry.
 
 Research-owner adjudications recorded 2026-11-15 (documentation updates in
-`ml/data_dictionary_review.md` and `docs/data-provenance.md`):
+`machine_learning/data_dictionary_review.md` and `docs/data-provenance.md`):
 
 - The five feature-timing findings (DTI era-dependent boundaries, historical
   $35,000 loan amount cap, observed 660 FICO lower boundary, extreme
@@ -68,7 +80,7 @@ Comments explain important Python, JavaScript, HTML and CSS steps without changi
 their business calculations. Private/generated folders are excluded from the
 guide inventory; the root guide explains their roles without listing contents.
 
-The new `scripts/setup_local.py` creates a native `.venv-revive`, installs exact
+The new `local_execution/setup_local.py` creates a native `.venv-revive`, installs exact
 applicable pins from official PyPI and verifies/imports only the three approved
 owner-supplied ZIP files. It never deserializes a model or overwrites different
 existing private files. `--check` verifies the installation offline. The launcher
@@ -131,7 +143,7 @@ checks passed. The retired switch, container and proxy tests were removed with
 those implementations; current feature/security tests and new startup/import
 regressions remain.
 
-Actual `python scripts/run_app.py` startup serves frontend and API on
+Actual `python local_execution/run_app.py` startup serves frontend and API on
 `http://127.0.0.1:8000`. Ten exported Postman-compatible fictional requests passed
 over HTTP, including schema/debt validation, WITHHELD risk, genuine sensitivity,
 evidence and finance-only alternatives. Six direct page routes returned 200,
@@ -327,7 +339,7 @@ or calibration results.
 
 Verification on Python 3.13.3: `python -m pytest -q` passed 62 tests,
 `python -m ruff check backend ml` passed and `python -m pip check` reported
-no broken requirements. Two `python -m ml.build_dataset` runs with the
+no broken requirements. Two `python -m machine_learning.build_dataset` runs with the
 same archive and member published 320,563 rows each under ignored
 `data/s1-splits` and `data/s1-repro`. SHA-256 matched for all three CSVs and
 their audit report. Hosted CI was not run.
@@ -346,11 +358,11 @@ This section preserves the earlier synthetic-only stage. See the subsequent S2 c
 S1 commit 4f7b06d is the S2 branch baseline. The active root specification
 authorizes synthetic experiments and dependency checks. Real-data fitting
 and evaluation remain blocked by unresolved source permission and require
-explicit owner approval. See [S2 protocol](ml/S2_PROTOCOL.md).
+explicit owner approval. See [S2 protocol](machine_learning/S2_PROTOCOL.md).
 
 The S2 pre-commit changes add separate local training and final-evaluation
 grants, a local evaluation register, and CLI output restrictions. The real
-source-use gate remains closed. See ml/S2_PROTOCOL.md for the grant fields,
+source-use gate remains closed. See machine_learning/S2_PROTOCOL.md for the grant fields,
 operational limitations and pinned Joblib/NumPy warning.
 
 The owner identified the displayed Kaggle CC0 license as source-use evidence.
@@ -365,7 +377,7 @@ for restricted educational and retrospective research demonstration.
 Infrastructure commit: 81738eb7ccc0c38927cf2e0218ea1d158f22d53b.
 The single 2014 evaluation completed under revive-s2-final-2014-2026-11-12.
 The frozen manifest, model, authorization, register, and metrics are preserved
-locally. See ML_RESEARCH.md and ml/model_card.md for results and limitations.
+locally. See ML_RESEARCH.md and machine_learning/model_card.md for results and limitations.
 S3 completed locally. See the faculty roadmap update below.
 
 ## Faculty submission roadmap
@@ -445,14 +457,14 @@ worker loss produces an honest empty Results page. No manual profile is persiste
 Verification on native macOS arm64 Python 3.13.3 and Node 26:
 
 - `PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest
-  backend/tests ml tests/frontend -q -p no:cacheprovider` with a temporary
+  backend/tests machine_learning tests/frontend -q -p no:cacheprovider` with a temporary
   `--basetemp`: **185 passed**, 44 existing Joblib/NumPy deprecation warnings,
   6.85 seconds (137 existing tests and 48 new proxy/markup tests).
 - `node --test tests/frontend/core.test.mjs tests/frontend/view.test.mjs`:
   **28 passed**, including null/zero, validation, Fetch/timeout/422/503,
   WITHHELD, stale requests, demo expiry, worker loss, copied-token isolation,
   full navigation and rendered-result semantics.
-- `python -m ruff check --no-cache backend ml scripts tests/frontend` and
+- `python -m ruff check --no-cache backend machine_learning local_execution tests/frontend` and
   `python -m pip check`: PASS. No dependency or Python-version pins changed.
 - Browser checks at 1280x720 and 390x844: all three pages/navigation, no horizontal
   overflow, keyboard menu Enter/Escape, field labels, validation focus, direct-load
@@ -1057,7 +1069,7 @@ explicitly labelled a historical S0 snapshot; root AGENTS remains authoritative.
 - Native arm64 macOS Python **3.13.3**: full Python suite **503 passed** in
   4.81 seconds, with 44 pre-existing Joblib/NumPy warnings. Full JavaScript:
   **223 passed, zero failed**. Ruff and pip check: **PASS**.
-- The new bounded fictional `scripts/check_readiness.py` verifies HTTPS or
+- The new bounded fictional `local_execution/check_readiness.py` verifies HTTPS or
   loopback origins, no credentials/redirects, readiness/health/metadata, real
   fictional assessment, missing FICO WITHHELD, S6 and finance-only alternatives.
   Its failure/contract coverage includes 77 focused tests within the full suite.
@@ -1307,7 +1319,7 @@ changing scope. The current branch is `codex/academic-cleanup`, based on the
 accepted local S8 commit, with previous Git history preserved.
 
 The application now uses the simple local entry point
-`python scripts/run_app.py` at `http://127.0.0.1:8000`, with root
+`python local_execution/run_app.py` at `http://127.0.0.1:8000`, with root
 `requirements.txt` including both unchanged dependency specifications. One process
 serves six HTML pages/seven experiences and the existing FastAPI APIs. Backend
 module names describe affordability, model loading, input validation, eligibility,
@@ -1341,10 +1353,10 @@ payment, public deployment, model publication or visibility change is authorized
 
 - Full native Python **3.13.3** suite: **433 passed** in **4.44 seconds**, with
   **44 existing Joblib/NumPy deprecation warnings**. Command:
-  `python -m pytest backend/tests ml tests/frontend -q`.
+  `python -m pytest backend/tests machine_learning tests/frontend -q`.
 - Full JavaScript suite: **223 passed, zero failed**, using
   `node --test tests/frontend/*.test.mjs`. Ruff and `pip check`: **PASS**.
-- Actual `python scripts/run_app.py` startup served loopback port **8000**.
+- Actual `python local_execution/run_app.py` startup served loopback port **8000**.
   All **10** ordered fictional Postman-collection HTTP cases passed, including
   metadata/assessment, missing FICO, invalid term, inconsistent debt, a genuine
   hypothetical scenario, evidence and finance-only alternatives.
@@ -1394,7 +1406,7 @@ Commit/push and the final test/hash results are not yet claimed in this entry.
 
 ### Concrete native setup interface and platform correction
 
-The setup interface is `scripts/setup_local.py [--bundle PATH] [--check]`.
+The setup interface is `local_execution/setup_local.py [--bundle PATH] [--check]`.
 Its default owner-supplied ZIP is `REVIVE_PRIVATE_MODEL.zip` beside README;
 the ZIP is ignored and never uploaded with source. Setup creates native
 `.venv-revive`, installs root requirements and hash-verifies/imports exactly three

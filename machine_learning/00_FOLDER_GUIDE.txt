@@ -1,0 +1,46 @@
+REVIVE FOLDER GUIDE — machine_learning
+
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
+
+Mahija leads this component and the Data component. This is offline research and reproducibility source, not a live model-selection menu.
+
+WHAT IS IN THIS FOLDER
+
+README.md — Offline dataset audit
+
+S2_PROTOCOL.md — S2 protocol and research gate
+
+audit_raw.py — Offline streaming audit for the accepted Lending Club CSV.
+Find these functions/symbols: AuditError, sha256, HashedReader, NumericSummary, cli_output_path, normalize_feature, _header, audit, write_report, main
+
+authorization.py — Local owner authorization and output boundaries for S2 commands.
+Find these functions/symbols: output_path, grant_record, reject_holdout_alias, training_inputs, evaluate_once
+
+build_dataset.py — Build local, deterministic chronological CSV splits after reconciliation.
+Find these functions/symbols: build, main
+
+data_dictionary_review.md — S1 source and feature review
+
+evaluate.py — Guarded historical S2 evaluation and synthetic regression-test support. The real 2014 evaluation authorization is consumed. Keep its saved results; normal application work must not rerun the real holdout evaluation command.
+Find these functions/symbols: evaluate, prepare, publish_metrics, main
+
+model_card.md — REVIVE S2 model card
+
+requirements.txt — Reference/configuration; read its title and comments before changing it.
+s9_research/ — open its 00_FOLDER_GUIDE.txt for the next level.
+
+test_science.py — Tiny fictional archive tests for audit, temporal splitting, data-quality and path guards.
+Find these functions/symbols: archive_at, row, test_split_is_reproducible_and_excludes_leakage, test_count_discrepancy_never_publishes, test_missing_header_and_member, test_malformed_and_quality_anomalies, test_required_missing_value_blocks_publication, test_duplicate_across_splits_blocks_publication, test_invalid_numeric_source, test_invalid_values_do_not_contaminate_development_summary, local_cli, run_cli, test_cli_accepts_local_data_destination, test_cli_rejects_outside_data_without_writes, test_cli_rejects_link_escape, test_wrong_width_rows_are_counted, test_duplicate_header_rejected, test_ambiguous_member_rejected, test_failed_build_preserves_previous_output_and_cleans_scratch
+
+test_training.py — Synthetic training and authorization tests; no frozen production model or real holdout is refitted.
+Find these functions/symbols: fixture, test_environment_records_the_actual_installed_distribution, test_missing_cpu_distribution_outside_macos_is_not_silently_substituted, test_partition_is_disjoint_and_reproducible, test_schema_and_missingness, test_fold_preprocessing_and_target_validation, test_frozen_round_trip_and_hash_guards, test_selection_uses_inclusive_decimal_margins, test_real_data_path_rejected_before_opening, test_output_escape, test_register_consumes_authorization, test_training_grant_never_reads_test, test_selection_branches, test_reversed_positive_class, test_authorized_training_and_evaluation, test_no_winner_keeps_evidence_without_artifact, test_artifact_link_escape, test_real_holdout_cannot_be_reused_with_another_manifest, test_interrupted_report_is_not_published, test_malformed_register_fails_closed, test_approval_path_checked_before_open
+
+train_model.py — Offline S2 fitting and selection, retained for reproducibility and synthetic tests. The running application uses the already frozen model; it does not call these training commands. Real fitting requires the existing private authorization.
+Find these functions/symbols: environment, synthetic_input, load_data, partition, pipeline, probabilities, metrics, select_model, write_json, train, train_authorized, _train, main
+  pipeline: Build the offline preprocessing and estimator recipe. This function alone does not fit the model.
+  probabilities: Select the verified positive-class probability column and reject invalid values.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

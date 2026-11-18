@@ -6,6 +6,11 @@ outputs precede risk-only blockers. Remaining ties use the frozen feature order
 and issue code. These are not model-importance or value-of-information scores.
 """
 
+# HUMAN READING MAP
+# START HERE for explicit evidence dependency rules and deterministic ordering.
+# review_evidence lists affected outputs, reasons and next actions; prediction_not_run stays true.
+# This is operational decision impact, not empirical feature importance or measured optimal value of information.
+
 from typing import Any
 
 from .eligibility_policy import POLICY_VERSION, assess_affordability

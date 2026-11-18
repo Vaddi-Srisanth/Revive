@@ -4,6 +4,11 @@ Every payment, burden, policy and cost calculation uses the existing S3 helpers.
 No candidate model predictions, optimisation, refinancing or loan offers occur.
 """
 
+# HUMAN READING MAP
+# START HERE for bounded smaller-amount comparisons using unchanged term and rate.
+# candidate_amounts respects original amount, declared minimum need and observed amount support.
+# compare_amounts computes finance-only rows and costs; it never runs candidate ML inference.
+
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from math import isfinite
 

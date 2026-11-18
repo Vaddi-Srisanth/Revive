@@ -43,4 +43,4 @@ export async function readReadiness(workspace) {
 export function demoDraft() {
   return {values: Object.fromEntries(Object.entries(FICTIONAL_APPLICANT).map(([key, value]) => [key, String(value)])), debtMode: 'both'};
 }
-export function readableError(error) { return error?.message || 'The local service is unavailable. Run python scripts/run_app.py, then retry.'; }
+export function readableError(error) { return error?.message || 'The local service is unavailable. Run python local_execution/run_app.py, then retry.'; }

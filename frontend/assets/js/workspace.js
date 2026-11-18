@@ -81,6 +81,7 @@ function connectWorker(WorkerImpl, token, timeoutMs) {
 
 /** Only an opaque token and an exact, labelled fictional demo may enter sessionStorage. */
 // Open the tab-owned volatile workspace and fall back honestly when cross-page memory is unavailable.
+// In plain English: Provide bounded volatile manual state and the narrowly allowed exact-fictional fallback; do not persist real profiles.
 export async function createWorkspace({storage = getStorage(), SharedWorkerImpl = globalThis.SharedWorker,
   cryptoImpl = globalThis.crypto, now = () => Date.now(), timeoutMs = 1500, fresh = Boolean(globalThis.opener)} = {}) {
   let token = storageGet(storage, TOKEN_STORAGE_KEY);

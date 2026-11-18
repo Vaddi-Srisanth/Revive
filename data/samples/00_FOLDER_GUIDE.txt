@@ -1,0 +1,16 @@
+REVIVE FOLDER GUIDE — data/samples
+
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
+
+Mahija leads this component. Only README, this guide and fictional samples are shareable. Do not inspect, copy or redistribute ignored private data folders.
+
+WHAT IS IN THIS FOLDER
+
+applicant_a.json — Fictional API example or Postman collection; not a historical borrower export.
+
+applicant_missing_fico.json — Fictional API example or Postman collection; not a historical borrower export.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

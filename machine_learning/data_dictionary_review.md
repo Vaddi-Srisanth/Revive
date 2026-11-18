@@ -28,7 +28,7 @@ historical population restrict later claims.
 
 ## Verified raw-audit reconciliation (2026-11-15)
 
-The existing, unmodified `ml/audit_raw.py` was run against the identified
+The existing, unmodified `machine_learning/audit_raw.py` was run against the identified
 archive (SHA-256 `b412cf8d26e30a6302cd5665f03d772987368ff15404e6987a5f910a0981da20`;
 see `docs/data-provenance.md`). All documented figures reproduced exactly:
 
@@ -96,7 +96,7 @@ model selection was reopened.
       (redistributor CC0 label captured 2026-11-15; upstream LendingClub
       rights adjudication OPEN pending faculty review; interim
       private-academic-use risk control recorded - not legal clearance).
-- [x] Review current `ml/audit_raw.py`; no modification required — the
+- [x] Review current `machine_learning/audit_raw.py`; no modification required — the
       requested per-year × per-feature missing/sentinel/invalid table already
       exists in its output.
 - [x] Reconcile counts and documented feature missingness per year.

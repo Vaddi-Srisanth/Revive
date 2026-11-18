@@ -5,7 +5,7 @@ from accepted S7 `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`.
 The current verification record is [status.md](../status.md). A guide is not
 evidence that a public service or model publication exists.
 
-Start the current application with `python scripts/run_app.py`, open
+Start the current application with `python local_execution/run_app.py`, open
 `http://127.0.0.1:8000`, and use the same origin in Postman. See the
 [code walkthrough](CODE_WALKTHROUGH.md) for an exact feature/function map and
 three-minute explanation. The original S8 cloud/container observations below
@@ -94,7 +94,7 @@ from the existing measured-results record, not recomputed in S8. Higher occupied
 risk bands had few observations; the two above 40% had 44 and 4 cases. Do not
 claim 95% accuracy, protected-group fairness, bank readiness, SHAP explanations
 or validation for modern/Indian/rejected applicants. See
-[ML_RESEARCH.md](../ML_RESEARCH.md) and [the model card](../ml/model_card.md).
+[ML_RESEARCH.md](../ML_RESEARCH.md) and [the model card](../machine_learning/model_card.md).
 The 2014 holdout remains sealed; no retraining or recalibration is needed for
 this demonstration.
 
@@ -121,7 +121,7 @@ this demonstration.
 
 ## Complete fictional case and rehearsal
 
-Use [samples/applicant_a.json](../samples/applicant_a.json), which contains:
+Use [data/samples/applicant_a.json](../data/samples/applicant_a.json), which contains:
 
 ```json
 {"term_months":36,"loan_amnt":15000,"annual_inc":60000,"dti":20,"existing_monthly_debt_usd":1000,"emp_length":"5 years","home_ownership":"RENT","purpose":"debt_consolidation","fico_range_low":680,"delinq_2yrs":0,"revol_util":35,"inq_last_6mths":1,"open_acc":6}
@@ -189,7 +189,7 @@ separate from these dated prior checks.
 |---|---|
 | Source repository | Owner-selected [Revive source](https://github.com/Vaddi-Srisanth/Revive); verified private. Evaluator access requires owner-managed access or a separate visibility decision |
 | Accepted S7 source | `de8d13e81d6e063365f7470a91dcc2e2e477d2d5`; preserve full S0–S7 history |
-| Local application and optional hosting | Run `python scripts/run_app.py`; historical S8 container/resource evidence is preserved in [the archived runbook](archive/s8-deployment.md). Review [future hosting](FUTURE_HOSTING.md) before any public release |
+| Local application and optional hosting | Run `python local_execution/run_app.py`; historical S8 container/resource evidence is preserved in [the archived runbook](archive/s8-deployment.md). Review [future hosting](FUTURE_HOSTING.md) before any public release |
 | Live HTTPS frontend URL | **NOT DEPLOYED / pending separate owner approval**, provider/payment/private provisioning and external smoke verification |
 | Live API readiness/metadata | Same approved HTTPS origin; verify `/readyz`, `/health`, metadata and a real fictional assessment externally after deployment |
 | Kaggle Models URL and version | **NOT PUBLISHED**; deferred until nearer November 21, 2026, with separate owner approval |

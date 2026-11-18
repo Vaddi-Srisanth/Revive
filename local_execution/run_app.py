@@ -1,4 +1,9 @@
-"""Run the complete local REVIVE application: python scripts/run_app.py."""
+"""Run the complete local REVIVE application: python local_execution/run_app.py."""
+
+# HUMAN READING MAP
+# START HERE when running REVIVE: python local_execution/run_app.py.
+# Use the prepared native Python environment; do not run the offline training CLI for a demonstration.
+# One local process serves HTML and FastAPI, with loopback binding and request access logging disabled.
 
 import argparse
 import platform
@@ -10,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.setup_local import verify_native_environment  # noqa: E402
+from local_execution.setup_local import verify_native_environment  # noqa: E402
 
 LOCAL_ENV = ROOT / ".venv-revive"
 
@@ -44,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import uvicorn
     except ImportError:
-        print("REVIVE dependencies are missing. Run python scripts/setup_local.py first.", file=sys.stderr)
+        print("REVIVE dependencies are missing. Run python local_execution/setup_local.py first.", file=sys.stderr)
         return 1
 
     print(f"REVIVE: http://127.0.0.1:{args.port}/ (Ctrl+C to stop)", flush=True)

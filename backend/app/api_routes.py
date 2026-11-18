@@ -1,5 +1,11 @@
 """Existing typed assessment, evidence and alternatives HTTP routes."""
 
+# HUMAN READING MAP
+# START HERE for HTTP requests: register_api_routes attaches the actual endpoint handlers.
+# assess reads bounded JSON, validates AssessmentRequest, prepares evidence, calculates finance and then scores if allowed.
+# A missing required field can withhold risk without hiding a payment whose own inputs are known.
+# The evidence and alternatives routes are additive, bounded and do not invent candidate risk.
+
 import logging
 from math import isfinite
 from uuid import uuid4

@@ -133,6 +133,7 @@ function renderContext(doc, response, {assessment, draft, checkedAt}) {
 }
 
 /** Render only the validated server order; the browser never invents evidence priorities. */
+// In plain English: Explain operational findings and next evidence actions; do not label this learned feature importance.
 export function renderEvidence(doc, response, {assessment = null, draft = false, checkedAt = Date.now()} = {}) {
   validateEvidenceResponse(response);
   const context = {assessment, draft, checkedAt};

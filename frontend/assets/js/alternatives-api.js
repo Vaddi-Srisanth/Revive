@@ -176,6 +176,7 @@ export function buildAlternativesRequest(assessment, metadata, minimumNeed, requ
 }
 
 // Only the real alternatives endpoint supplies these financial rows; model-version conflicts stay explicit errors.
+// In plain English: Send the current bounded alternatives request and validate the genuine financial response.
 export async function getAlternatives(request, {assessment, metadata, ...options} = {}) {
   let response;
   try { response = await fetchJSON('/api/v1/alternatives', {...options, method: 'POST', body: request}); }

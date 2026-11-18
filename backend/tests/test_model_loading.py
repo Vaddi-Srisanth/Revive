@@ -58,7 +58,7 @@ import sys
 sys.modules['xgboost'] = None
 from backend.app.main import create_app
 from backend.app.model_loading import load_bundle
-from ml.train_model import pipeline
+from machine_learning.train_model import pipeline
 assert create_app and load_bundle
 assert pipeline('logistic').named_steps['model'].__class__.__name__ == 'LogisticRegression'
 try:

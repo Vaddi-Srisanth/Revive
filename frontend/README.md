@@ -18,8 +18,8 @@ S7 finance-only comparison route:
 ## Run locally
 
 Use normal Python **3.13.3**. Copy the owner's private `REVIVE_PRIVATE_MODEL.zip`
-beside the root README, then run `scripts/setup_local.py` and
-`scripts/run_app.py`. On macOS prefix those commands with `python3.13`; on
+beside the root README, then run `local_execution/setup_local.py` and
+`local_execution/run_app.py`. On macOS prefix those commands with `python3.13`; on
 Windows use `py -3.13`. The [root README](../README.md) has exact copy/setup/run
 steps. Setup creates native `.venv-revive`; the app launcher uses it automatically.
 A source pull alone cannot predict without the separately supplied private bundle.

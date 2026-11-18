@@ -1,5 +1,11 @@
 """Load the approved local bundle and score the exact feature contract."""
 
+# HUMAN READING MAP
+# START HERE for the single trusted serving model loader and predict method.
+# load_bundle checks manifest, runtime and audit identity, then verifies artifact bytes before Joblib can execute them.
+# ModelBundle.predict receives eleven ordered fields and returns the real class-one probability.
+# The private artifacts stay outside the frontend allowlist; no browser key or supplied model upload is used.
+
 import hashlib
 import io
 import json
@@ -11,7 +17,7 @@ import joblib
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from ml.train_model import LABELS, UNITS, environment, probabilities
+from machine_learning.train_model import LABELS, UNITS, environment, probabilities
 
 from .schemas import MODEL_FEATURES
 

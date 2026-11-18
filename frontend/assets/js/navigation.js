@@ -2,6 +2,7 @@
  * Shared navigation for all six pages: mobile menu, current-page marking and workspace reset.
  * These handlers change navigation state only; applicant data remains in the separate volatile workspace.
  */
+// In plain English: Wire page navigation and workspace clearing using accessible native controls.
 export function initNavigation({onReset} = {}) {
   // A browser back/forward cache entry must not resurrect an old financial display.
   window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });

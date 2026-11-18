@@ -22,7 +22,7 @@ from backend.app.loan_alternatives import compare_amounts
 from backend.app.main import create_app
 from backend.app.schemas import AmountComparisonRequest, AmountComparisonResponse
 
-CASE = json.loads(Path("samples/applicant_a.json").read_text())
+CASE = json.loads(Path("data/samples/applicant_a.json").read_text())
 ROUTE = "/api/v1/alternatives"
 VERSION = "synthetic-alternatives-v1"
 SUPPORT = {

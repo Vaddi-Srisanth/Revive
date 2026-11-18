@@ -70,8 +70,8 @@ sealed test digest and has no option to open the test CSV. Synthetic mode reject
 
 Run the following only with fictional fixture paths and an ignored output path:
 
-    python -m ml.train_model --synthetic --development DEV --validation VAL --test-sha256 HASH --output artifacts/s2-synthetic
-    python -m ml.evaluate --synthetic --manifest artifacts/s2-synthetic/model_manifest.json --manifest-sha256 HASH --test TEST --evaluation-authorization GRANT
+    python -m machine_learning.train_model --synthetic --development DEV --validation VAL --test-sha256 HASH --output artifacts/s2-synthetic
+    python -m machine_learning.evaluate --synthetic --manifest artifacts/s2-synthetic/model_manifest.json --manifest-sha256 HASH --test TEST --evaluation-authorization GRANT
 
 The CLI publishes selection metrics, validation indices and, when eligible,
 a manifest and Joblib file. Final metrics include the calibration table.
@@ -83,7 +83,7 @@ The owner creates a local training authorization only after approving the
 source-use evidence. Store it in ignored local storage. The JSON fields are
 purpose (local-educational-training), approved_by, use_basis and audit_sha256.
 The digest must come from the reviewed S1 audit. Invoke
-`python -m ml.train_model --training-authorization GRANT --output artifacts/RUN`.
+`python -m machine_learning.train_model --training-authorization GRANT --output artifacts/RUN`.
 The command uses the fixed development and validation paths under
 `data/s1-review-splits/`. It rejects file overrides and binds each input to
 its audit hash. The final-test digest comes from the audit metadata.
@@ -92,7 +92,7 @@ After reviewing the frozen model, the owner separately issues a JSON grant
 with purpose (final-evaluation), approved_by, authorization_id,
 manifest_sha256 and test_sha256. Obtain the approved manifest digest
 independently from the run directory. Invoke
-`python -m ml.evaluate --evaluation-authorization GRANT --manifest artifacts/RUN/model_manifest.json --manifest-sha256 HASH`.
+`python -m machine_learning.evaluate --evaluation-authorization GRANT --manifest artifacts/RUN/model_manifest.json --manifest-sha256 HASH`.
 Synthetic CLI evaluation also needs a final grant and uses --synthetic --test TEST.
 
 Both commands resolve their output paths under ignored artifacts/ before

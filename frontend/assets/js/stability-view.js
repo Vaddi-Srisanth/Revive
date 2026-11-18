@@ -188,6 +188,7 @@ function scenarioEvidenceNotice(doc, scenario) {
 
 /** Only validated API responses and deterministic comparison arithmetic reach this view. */
 // Show measured differences and accounting assumptions without claiming that the input change causes an outcome.
+// In plain English: Show the genuine paired results and measured differences without inventing outcomes.
 export function renderComparison(doc, baseline, scenario, model) {
   validateAssessmentResponse(baseline.response); validateAssessmentResponse(scenario.response);
   const host = find(doc, 'comparison-body'); if (!host) return;

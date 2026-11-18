@@ -1,29 +1,51 @@
 REVIVE FOLDER GUIDE — tests/frontend
 
-JavaScript and Python checks for browser contracts, privacy, stale requests and page structure.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
 
-IMMEDIATE CONTENTS
-- alternatives-api.test.mjs — Automated regression checks for alternatives api.
-- alternatives-view.test.mjs — Automated regression checks for alternatives view.
-- controller.test.mjs — Automated regression checks for controller.
-- core.test.mjs — Automated regression checks for core.
-- evidence-api.test.mjs — Automated regression checks for evidence api.
-- evidence-controller.test.mjs — Automated regression checks for evidence controller.
-- evidence-view.test.mjs — Automated regression checks for evidence view.
-- report-state.test.mjs — Automated regression checks for report state.
-- report-view.test.mjs — Automated regression checks for report view.
-- s7-controller.test.mjs — Automated regression checks for s7 controller.
-- stability-controller.test.mjs — Automated regression checks for stability controller.
-- stability-model.test.mjs — Automated regression checks for stability model.
-- stability-view.test.mjs — Automated regression checks for stability view.
-- test_markup.py — Automated regression checks for markup.
-- test_readiness.py — Automated regression checks for readiness.
-- test_run_app.py — Automated regression checks for run app.
-- view.test.mjs — Automated regression checks for view.
+WHAT IS IN THIS FOLDER
 
-- test_setup_local.py — Checks native environment creation, bounded trusted ZIP import, hash-before-write behavior and safe setup failures.
+alternatives-api.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+alternatives-view.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+controller.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+core.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+evidence-api.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+evidence-controller.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+evidence-view.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+report-state.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+report-view.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+s7-controller.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+stability-controller.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+stability-model.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+stability-view.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+test_markup.py — Privacy regressions for the browser's no-JavaScript/initial-loading path.
+Find these functions/symbols: Elements, test_native_form_never_serializes_financial_fields_in_a_get_url, test_pages_load_only_local_scripts_and_styles_without_inline_event_handlers, test_page_and_worker_module_imports_resolve_after_file_renames, test_lab_native_form_keeps_hypothetical_values_out_of_get_urls, test_navigation_links_only_to_the_six_implemented_pages, test_evidence_page_preserves_accessible_evidence_recovery_alongside_bounded_comparisons, test_alternatives_form_requires_a_declared_need_and_never_serializes_it_in_a_get_url, test_report_has_local_print_style_and_disabled_native_action_until_verified
+
+test_readiness.py — External smoke-client safeguards with synthetic HTTP responses; no network.
+Find these functions/symbols: SyntheticResponse, SyntheticOpener, transport, test_only_https_or_exact_loopback_http_origins_are_accepted, test_credentials_non_origins_and_unapproved_cleartext_fail_before_network, test_invalid_timeouts_fail_before_network, test_success_uses_only_public_fictional_case_and_bounded_json_requests, test_http_success_without_ready_payload_is_not_accepted, test_json_scalars_and_arrays_fail_safely_as_malformed_contracts, test_non_json_media_type_is_rejected, test_json_charset_media_type_is_supported, test_malformed_or_oversized_response_is_rejected, test_non_success_http_responses_do_not_continue, test_redirect_handler_never_sends_fictional_payload_to_another_origin, test_transport_failure_stops_without_additional_requests, test_changed_model_or_financial_context_is_rejected_before_assessment, test_missing_invalid_or_nonfinite_risk_never_becomes_a_success, test_missing_fico_must_remain_withheld_and_null, test_malformed_nested_risk_is_rejected_as_a_validation_error, test_cli_failure_is_sanitized_and_does_not_print_response_or_origin
+
+test_run_app.py — The simple local launcher needs no container, cloud, or mode configuration.
+Find these functions/symbols: no_real_environment_delegation, test_invalid_ports_fail_before_starting_a_server, test_valid_local_ports, test_one_command_serves_the_complete_app_on_loopback_without_access_logs, test_port_override_does_not_enable_public_binding, test_wrong_python_version_fails_before_startup, test_local_installation_keeps_both_original_dependency_specs, test_launcher_uses_native_setup_environment_without_activation, test_foreign_environment_fails_without_falling_back, test_missing_uvicorn_has_setup_instructions
+
+test_setup_local.py — Synthetic first-run setup checks; no network, real bundle or model loading.
+Find these functions/symbols: isolated_local_environment, trusted_synthetic_bundle, archive, test_interpreter_layout_supports_both_platform_families, fake_environment, test_native_environment_probe_checks_version_system_architecture_and_prefix, test_foreign_or_partial_environment_is_preserved, test_copied_legacy_venv_is_never_selected, test_new_native_environment_creation_uses_native_platform_link_mode, test_native_environment_creation_failure_is_clear, test_exact_flat_zip_is_read_without_extraction, test_zip_traversal_or_nested_model_name_is_rejected, test_extra_records_cannot_enter_serving_bundle, test_duplicate_zip_entry_is_rejected, test_zip_symlink_is_rejected, test_zip_uncompressed_size_and_archive_size_are_bounded, test_corrupt_or_missing_zip_fails_clearly, test_each_private_file_hash_is_verified_before_any_target_write, test_import_is_idempotent_and_never_deserializes, test_existing_different_private_work_prevents_all_import_writes, test_symlink_destination_cannot_escape_project, test_wrong_installed_ml_runtime_prevents_import, test_pip_is_pinned_binary_only_official_and_does_not_disable_tls, test_offline_dependency_check_rejects_missing_or_different_pins, test_wrong_python_fails_before_bundle_environment_or_network, test_missing_bundle_does_not_create_environment_or_contact_pypi, test_setup_relaunches_in_native_environment_without_activation, test_setup_check_is_offline_read_only_and_needs_no_zip, test_setup_dependency_failure_has_no_traceback_or_private_writes, test_quoted_home_bundle_path_is_expanded_before_reading, test_real_native_environment_has_working_python_and_pip
+
+view.test.mjs — Node regression tests with explicitly synthetic browser/API fixtures. Run with node --test.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

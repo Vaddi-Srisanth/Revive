@@ -52,6 +52,7 @@ function errors(items) {
   show('form-errors'); summary.tabIndex = -1; summary.focus();
 }
 // Enable the selected existing-obligation source and ignore hidden stale values during serialization.
+// In plain English: Choose the evidence source. Automatic mode previews existing DTI from annual income and monthly debt while backend derivation stays authoritative.
 function debtMode() {
   const mode = byId('debt-mode').value;
   show('debt-field', mode !== 'dti'); show('dti-field');
@@ -68,8 +69,8 @@ function debtMode() {
       ? String(Number(ratio.toFixed(4))) : '';
   }
   text('help-dti', mode === 'debt'
-    ? 'Calculated automatically: monthly debt ÷ (annual income ÷ 12) × 100. Excludes the proposed loan. Display rounded to 4 decimal places; the API uses full precision.'
-    : 'Enter a known existing DTI in percentage points: 20 means 20%. Excludes the proposed loan payment.');
+    ? 'Existing qualifying debt payments as a share of monthly income. Calculated automatically: monthly debt ÷ (annual income ÷ 12) × 100. Excludes mortgage and the proposed loan payment.'
+    : 'The share of monthly income already used for qualifying existing debt payments. Enter a known percentage: 20 means 20%. Excludes mortgage and the proposed loan payment.');
   return mode;
 }
 function writeDraft(draft) {
@@ -85,7 +86,9 @@ function writeDraft(draft) {
   byId('debt-mode').value = isDemo ? 'debt' : draft.debtMode || 'debt'; debtMode();
 }
 // Changing inputs invalidates both the active network request and any displayed inline result.
+// In plain English: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
 function cancel() { formRevision++; controller?.abort(); controller = null; submitting(false); show('inline-results', false); text('inline-results-announcement', ''); }
+// In plain English: Invalidate the old result when a form value changes; abort pending work and save only allowed volatile draft state.
 async function changed() {
   debtMode();
   cancel(); isDemo = false; workspaceLabel(false); clearErrors(); feedback('Inputs changed. Assess again to obtain a current API result.', 'neutral');
@@ -101,6 +104,7 @@ async function reset() {
 initNavigation({onReset: reset});
 form.addEventListener('input', (event) => { if (event.target.tagName !== 'SELECT') changed(); });
 form.addEventListener('change', (event) => { if (event.target.tagName === 'SELECT') changed(); });
+// In plain English: Load only the clearly labeled fictional applicant; a genuine API request is still required for a prediction.
 async function loadDemo() {
   cancel(); isDemo = true; writeDraft(demoDraft()); workspaceLabel(true); clearErrors();
   const revision = formRevision;
@@ -111,6 +115,7 @@ async function loadDemo() {
 }
 byId('load-demo').addEventListener('click', loadDemo);
 // Supported categories come from the actual model metadata; unknown values are never silently substituted.
+// In plain English: Read actual model availability, support and finance assumptions from FastAPI before interpreting results.
 async function refreshMetadata() {
   const generation = ++metadataGeneration;
   try {

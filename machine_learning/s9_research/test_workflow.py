@@ -7,9 +7,9 @@ import pandas as pd
 import pytest
 from sklearn.pipeline import Pipeline
 
-from ml.audit_raw import FEATURES, sha256
-from ml.s9_research import workflow as w
-from ml.train_model import load_data, partition, probabilities
+from machine_learning.audit_raw import FEATURES, sha256
+from machine_learning.s9_research import workflow as w
+from machine_learning.train_model import load_data, partition, probabilities
 
 
 def fictional(seed=42, size=120):

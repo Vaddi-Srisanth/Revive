@@ -38,6 +38,7 @@ export function validateSection(kind, data, assessment) {
   return data;
 }
 // Assemble only current recorded results; missing, stale and unverifiable sections retain honest statuses.
+// In plain English: Validate original context and eligible current sections before a report can be rendered.
 export function buildReportSnapshot(state, {now = Date.now(), backend = {status: 'UNAVAILABLE', message: 'Backend status has not been verified.'}} = {}) {
   const assessment = state?.assessment;
   if (!assessment || state.pending || !finite(assessment.createdAt) || assessment.createdAt > now

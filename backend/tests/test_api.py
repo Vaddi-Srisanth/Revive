@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.main import create_app
 
-CASE = json.loads(Path("samples/applicant_a.json").read_text())
+CASE = json.loads(Path("data/samples/applicant_a.json").read_text())
 ROUTE = "/api/v1/assess"
 
 

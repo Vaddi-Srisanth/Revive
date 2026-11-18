@@ -1,16 +1,16 @@
 REVIVE FOLDER GUIDE — docs/archive
 
-Older planning and hosting records. These are history, not current startup instructions.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
 
-HISTORICAL ONLY: old filenames/commands describe their original checkpoint.
-Follow root README.md, AGENTS.md and status.md for current operation.
+WHAT IS IN THIS FOLDER
 
-IMMEDIATE CONTENTS
-- planning-s0/ — The nine original S0 planning copies, kept together for history. Root documents are current.
-- README.md — Archive index explaining historical records versus current instructions.
-- s8-deployment.md — The full historical S8 Docker/hosting record, preserved for audit only.
+README.md — Historical project records
+planning-s0/ — open its 00_FOLDER_GUIDE.txt for the next level.
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+s8-deployment.md — REVIVE — S8 deployment readiness runbook
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

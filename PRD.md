@@ -113,7 +113,7 @@ Product policy is **not** inferred from Lending Club rejection labels or present
 
 ### Academic cleanup and research boundary — November 14, 2026
 
-Use one local entry point, `python scripts/run_app.py`, to serve the same six
+Use one local entry point, `python local_execution/run_app.py`, to serve the same six
 HTML pages/seven experiences and FastAPI on `http://127.0.0.1:8000`. No runtime
 mode file, cloud configuration or model selector is required. Existing API,
 finance, privacy and frozen-model behavior remain unchanged; clearer file names

@@ -70,6 +70,7 @@ const fixedDebtNote = 'Existing monthly debt is held fixed at the baseline API a
 const explicitDtiNote = 'The entered DTI replaces the existing-obligation assumption. FastAPI derives hypothetical debt from scenario income and DTI; it does not add that debt to the original obligations.';
 
 // Copy the baseline first, change only the permitted controls and leave debt normalization to FastAPI.
+// In plain English: Create a financially consistent hypothetical request from the original; keep unrelated model features unchanged.
 export function buildScenario(baselineAssessment, controls = {}, {requestId} = {}) {
   const baseline = verified(baselineAssessment);
   const input = {...baselineControls(baseline), ...controls};
@@ -115,6 +116,7 @@ export function buildScenario(baselineAssessment, controls = {}, {requestId} = {
 }
 
 // Differences are display arithmetic on genuine results: dollars for money and percentage points for percentages.
+// In plain English: Measure baseline versus scenario differences, including percentage-point changes, without causal claims.
 export function compareAssessments(baselineAssessment, scenarioAssessment, {debtMode = 'fixed-debt'} = {}) {
   const baseline = verified(baselineAssessment), scenario = verified(scenarioAssessment);
   if (baseline.response.risk.model_version !== scenario.response.risk.model_version) {

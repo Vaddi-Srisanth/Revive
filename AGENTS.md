@@ -70,9 +70,9 @@ Build **REVIVE**, a demonstrative US historical loan-eligibility and charge-off-
 
 ## 7. Data security, privacy, and repository hygiene
 
-Never commit raw accepted/rejected loan files, full borrower records, credentials, `.env`, private access tokens, personally identifying info, or unlicensed external data. Use a `samples/` path with **fictional** non-identifying records. `.gitignore` large dataset/archive files and generated artifacts unless a deployment-specific release review explicitly approves trusted model bytes. Minimise runtime request logging; no saving the user's financial inputs on backend for v1. No identity-document upload, credit bureau scraping, bank logins, real customer onboarding, or real loan decision automation.
+Never commit raw accepted/rejected loan files, full borrower records, credentials, `.env`, private access tokens, personally identifying info, or unlicensed external data. Use a `data/samples/` path with **fictional** non-identifying records. `.gitignore` large dataset/archive files and generated artifacts unless a deployment-specific release review explicitly approves trusted model bytes. Minimise runtime request logging; no saving the user's financial inputs on backend for v1. No identity-document upload, credit bureau scraping, bank logins, real customer onboarding, or real loan decision automation.
 
-**Git branches and ownership:** ML owner `ml/`, backend owner `backend/`, frontend owner `frontend/`, integration owner shared docs/CI/release; obtain approval before modifying another owner's canonical contract. Integration owner merges and keeps cross-module assertions consistent. Do not commit as another team member or rewrite Git history without permission.
+**Git branches and ownership:** ML owner `machine_learning/`, backend owner `backend/`, frontend owner `frontend/`, integration owner shared docs/CI/release; obtain approval before modifying another owner's canonical contract. Integration owner merges and keeps cross-module assertions consistent. Do not commit as another team member or rewrite Git history without permission.
 
 ## 8. Testing and claim discipline
 
@@ -121,7 +121,7 @@ Follow the faculty submission gates in IMPLEMENTATION_PLAN.md. Publication and d
 
 ## Current academic application entry point — November 14, 2026
 
-The owner-approved cleanup uses `python scripts/run_app.py` on loopback port
+The owner-approved cleanup uses `python local_execution/run_app.py` on loopback port
 8000, with root `requirements.txt` aggregating the unchanged backend/ML pins.
 One `backend.app.web_app:create_web_app` application serves the six approved
 HTML pages/seven experiences and the existing API. `main.py` owns startup;

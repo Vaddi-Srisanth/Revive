@@ -1,3 +1,13 @@
+# Active work — HOD organization and viva preparation
+
+Owner-approved November 18, 2026. Work on `codex/hod-organization` from `97a1932`. Preserve the backed-up assessment formatting edit and all scientific artifacts. Organize source into frontend, backend, machine_learning, data and local_execution; improve plain-language explanations without changing model, finance or API contracts. Add detailed source comments and folder TXT guides.
+
+Confirmed roles: Srisanth backend; Mahija machine learning and data; Mahathi frontend with a beginner JavaScript bridge; Sipivistha product/research/integration/local execution. Deliver four personal Word guides, the common 210-question Word bank, four individual study ZIPs (source code + personal DOCX + shared DOCX) and one five-document master ZIP. No private datasets, model binaries, evaluation registers or credentials in study packages. No commit, push, merge, deployment or publication before owner review.
+
+Owner approval November 18, 2026: commit the reviewed project and editable study documents, exclude every ZIP and private file, and fast-forward the existing canonical/default `codex/academic-cleanup` branch. Preserve all history and visibility; no deployment or model publication.
+
+Earlier slice records follow for traceability.
+
 # Active slice — Academic cleanup and local demonstration
 
 Owner-approved cleanup, November 14, 2026. Branch `codex/academic-cleanup` starts
@@ -9,7 +19,7 @@ Preserve the isolated research workflow and actual exploratory results.
 ## Goal and authorized edits
 
 - Provide root `requirements.txt` including the backend/ML pinned dependency
-  specifications, and one `python scripts/run_app.py` entry point serving all
+  specifications, and one `python local_execution/run_app.py` entry point serving all
   six HTML pages/seven experiences and FastAPI on loopback port 8000.
 - Use clear backend module names and separate route registration from startup;
   rename shared frontend API/contract/UI helpers and update imports without
@@ -48,7 +58,7 @@ real key functions and HOD navigation; existing font license/source text remains
 Never walk private/ignored/generated directories to create guides, and do not
 expose borrower, approval, model or credential contents.
 
-Use `scripts/setup_local.py` with normal Python 3.13.3 on macOS/Windows and an
+Use `local_execution/setup_local.py` with normal Python 3.13.3 on macOS/Windows and an
 owner-supplied private `REVIVE_PRIVATE_MODEL.zip` (or `--bundle PATH`). Create
 native `.venv-revive`; `--check` verifies existing setup without installing.
 The Mac XGBoost distribution-name correction stays at version 3.2.0 and does not

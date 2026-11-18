@@ -1,6 +1,6 @@
 # REVIVE code walkthrough
 
-Run `python scripts/run_app.py`, then open `http://127.0.0.1:8000`. One local
+Run `python local_execution/run_app.py`, then open `http://127.0.0.1:8000`. One local
 process serves the six HTML pages/seven experiences and FastAPI. This guide maps
 the actual implementation, not planned modules or optional cloud infrastructure.
 
@@ -15,15 +15,15 @@ functions to read when the HOD asks about a feature. No IDE is required.
 |---|---|---|---|
 | Frontend startup | [frontend/index.html](../frontend/index.html), [overview.js](../frontend/assets/js/overview.js) | HTML module script and top-level module startup | Opens Overview, initializes navigation and reads real backend status; other HTML pages load their matching controllers |
 | CSS styling | [tokens.css](../frontend/assets/css/tokens.css), [styles.css](../frontend/assets/css/styles.css), [print.css](../frontend/assets/css/print.css) | CSS variables, page/component selectors and print rules | Defines the five approved colors, local fonts, responsive layout, focus states and printable report layout |
-| Private native setup | [scripts/setup_local.py](../scripts/setup_local.py) | `main`, `read_private_zip`, `verified_bundle`, `import_private_bundle` | Creates native `.venv-revive`, installs pins and imports exactly three independently hash-approved private files without model deserialization |
-| Local startup | [scripts/run_app.py](../scripts/run_app.py) | `main`, `local_port` | Uses the prepared native environment, checks Python 3.13.3 and starts one loopback UI/API process; default port 8000 |
+| Private native setup | [local_execution/setup_local.py](../local_execution/setup_local.py) | `main`, `read_private_zip`, `verified_bundle`, `import_private_bundle` | Creates native `.venv-revive`, installs pins and imports exactly three independently hash-approved private files without model deserialization |
+| Local startup | [local_execution/run_app.py](../local_execution/run_app.py) | `main`, `local_port` | Uses the prepared native environment, checks Python 3.13.3 and starts one loopback UI/API process; default port 8000 |
 | Web pages/assets | [backend/app/web_app.py](../backend/app/web_app.py) | `create_web_app`, `public_file`, `WebSecurityHeaders` | Serves six explicit HTML routes/approved assets and readiness; denies private/source paths and adds security headers |
 | API startup | [backend/app/main.py](../backend/app/main.py) | `create_app` | Loads the trusted bundle once, checks the fictional readiness fixture and registers business routes |
 | Route orchestration | [backend/app/api_routes.py](../backend/app/api_routes.py) | `register_api_routes`, `checked_prediction` | Implements health/metadata/assessment/evidence/alternatives routes and checks genuine probability shape |
 | Strict contracts | [backend/app/schemas.py](../backend/app/schemas.py) | `AssessmentRequest`, `AssessmentResponse`, `EvidenceReviewRequest`, `AmountComparisonRequest` | Defines existing typed inputs/outputs, bounds and null/zero semantics |
 | Model integrity/inference | [backend/app/model_loading.py](../backend/app/model_loading.py) | `load_bundle`, `verified_bytes`, `ModelBundle` | Checks manifest/audit/model SHA-256 and runtime before trusted Joblib loading, then validates the fitted feature order and classes; predicts from the frozen model only |
-| Risk prediction | [backend/app/model_loading.py](../backend/app/model_loading.py), [ml/train_model.py](../ml/train_model.py) | `ModelBundle.predict`, `probabilities` | Builds the exact eleven-column input and calls the saved pipeline's `predict_proba`; returns the probability for class 1, never a fabricated fallback |
-| Model preprocessing | [ml/train_model.py](../ml/train_model.py) | `pipeline` | Defines scaling, development-fitted utilisation imputation and categorical encoding for offline training; inference reuses the already fitted transformations inside the frozen artifact |
+| Risk prediction | [backend/app/model_loading.py](../backend/app/model_loading.py), [machine_learning/train_model.py](../machine_learning/train_model.py) | `ModelBundle.predict`, `probabilities` | Builds the exact eleven-column input and calls the saved pipeline's `predict_proba`; returns the probability for class 1, never a fabricated fallback |
+| Model preprocessing | [machine_learning/train_model.py](../machine_learning/train_model.py) | `pipeline` | Defines scaling, development-fitted utilisation imputation and categorical encoding for offline training; inference reuses the already fitted transformations inside the frozen artifact |
 | Input/evidence preparation | [backend/app/input_validation.py](../backend/app/input_validation.py) | `prepare_evidence`, `support_checks` | Resolves DTI/debt sources, missing required facts and observed-support warnings without guessing evidence |
 | Financial calculations | [backend/app/loan_affordability.py](../backend/app/loan_affordability.py) | `monthly_emi`, `combined_burden_pct`, `model_dti_pct`, `total_interest` | Calculates precise 36-month payments, existing-obligation DTI, combined burden and borrowing cost |
 | Illustrative eligibility | [backend/app/eligibility_policy.py](../backend/app/eligibility_policy.py) | `assess_affordability` | Keeps educational PASS/REVIEW/FAIL policy separate from historical model probability |
@@ -42,11 +42,11 @@ functions to read when the HOD asks about a feature. No IDE is required.
 | Printing | [frontend/assets/js/report.js](../frontend/assets/js/report.js), [print.css](../frontend/assets/css/print.css) | Print button handler, `load`, `verify` | Rechecks report freshness and opens browser printing; no report database or automatic external transmission |
 | Shared DOM/navigation | [frontend/assets/js/ui-components.js](../frontend/assets/js/ui-components.js), [navigation.js](../frontend/assets/js/navigation.js) | `readReadiness`, `readableError`, `initNavigation` | Shares safe status/text/error rendering and responsive navigation/reset behavior |
 | Postman demonstration | [tests/postman/revive-local.postman_collection.json](../tests/postman/revive-local.postman_collection.json) | Collection requests/tests in order | Exercises real fictional health/metadata/assessment/scenario/evidence/alternatives and existing error cases |
-| Isolated research | [ml/s9_research/workflow.py](../ml/s9_research/workflow.py) | `compare`, `candidates`, `protocol` | Retains offline dev/validation experiments; never imported by the serving app and never selects the live model |
-| CSV audit and preparation | [ml/audit_raw.py](../ml/audit_raw.py), [ml/build_dataset.py](../ml/build_dataset.py) | `audit`, `normalize_feature`, `build` | Reads the historical source CSV offline, checks cohort/quality and creates hash-recorded chronological splits; the live application does not read borrower CSV rows |
-| CSV loading for training | [ml/train_model.py](../ml/train_model.py) | `load_data` | Uses `pandas.read_csv`, enforces the exact feature/target columns and supported missing-value rules, then separates features from labels |
-| Training and calibration | [ml/train_model.py](../ml/train_model.py) | `train_authorized`, `_train`, `partition`, `pipeline` | Checks approved development/validation inputs, fits preprocessing only on allowed training folds, calibrates separately and records frozen artifacts; not executed during cleanup or application startup |
-| Evaluation safeguards | [ml/evaluate.py](../ml/evaluate.py), [ml/authorization.py](../ml/authorization.py) | `prepare`, `evaluate_once` | Verifies a trusted frozen release and consumes an authorized evaluation attempt once; the existing 2014 evaluation is historical and must not be rerun |
+| Isolated research | [machine_learning/s9_research/workflow.py](../machine_learning/s9_research/workflow.py) | `compare`, `candidates`, `protocol` | Retains offline dev/validation experiments; never imported by the serving app and never selects the live model |
+| CSV audit and preparation | [machine_learning/audit_raw.py](../machine_learning/audit_raw.py), [machine_learning/build_dataset.py](../machine_learning/build_dataset.py) | `audit`, `normalize_feature`, `build` | Reads the historical source CSV offline, checks cohort/quality and creates hash-recorded chronological splits; the live application does not read borrower CSV rows |
+| CSV loading for training | [machine_learning/train_model.py](../machine_learning/train_model.py) | `load_data` | Uses `pandas.read_csv`, enforces the exact feature/target columns and supported missing-value rules, then separates features from labels |
+| Training and calibration | [machine_learning/train_model.py](../machine_learning/train_model.py) | `train_authorized`, `_train`, `partition`, `pipeline` | Checks approved development/validation inputs, fits preprocessing only on allowed training folds, calibrates separately and records frozen artifacts; not executed during cleanup or application startup |
+| Evaluation safeguards | [machine_learning/evaluate.py](../machine_learning/evaluate.py), [machine_learning/authorization.py](../machine_learning/authorization.py) | `prepare`, `evaluate_once` | Verifies a trusted frozen release and consumes an authorized evaluation attempt once; the existing 2014 evaluation is historical and must not be rerun |
 
 `stability.html` uses the existing assessment endpoint for one scenario. Evidence
 and Alternatives share `explore.html`; there is no seventh HTML file. The report
@@ -71,7 +71,7 @@ flowchart TD
     Browser --> Workspace[Bounded volatile workspace]
     Workspace --> Report[Current available report sections]
     Report --> Print[User initiated browser printing]
-    Research[Isolated ml/s9_research] --> Private[Ignored aggregate research records only]
+    Research[Isolated machine_learning/s9_research] --> Private[Ignored aggregate research records only]
 ```
 
 ## Three-minute HOD explanation

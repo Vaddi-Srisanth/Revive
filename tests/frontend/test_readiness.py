@@ -7,10 +7,10 @@ from urllib.error import HTTPError
 
 import pytest
 
-from scripts import check_readiness as readiness
+from local_execution import check_readiness as readiness
 
 ORIGIN = "https://approved.example"
-CASE = json.loads((Path(__file__).resolve().parents[2] / "samples/applicant_a.json").read_text())
+CASE = json.loads((Path(__file__).resolve().parents[2] / "data/samples/applicant_a.json").read_text())
 
 
 class SyntheticResponse:
@@ -47,8 +47,8 @@ class SyntheticOpener:
 @pytest.fixture
 def transport(tmp_path, monkeypatch):
     root = tmp_path / "synthetic-smoke-root"
-    (root / "samples").mkdir(parents=True)
-    (root / "samples/applicant_a.json").write_text(json.dumps(CASE))
+    (root / "data/samples").mkdir(parents=True)
+    (root / "data/samples/applicant_a.json").write_text(json.dumps(CASE))
     monkeypatch.setattr(readiness, "ROOT", root)
     responses = [
         SyntheticResponse({"status": "ready"}),

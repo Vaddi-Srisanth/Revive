@@ -22,13 +22,38 @@ const REASONS = {
   REQUIRED_EVIDENCE_MISSING: 'Required evidence is missing.',
   UNFAMILIAR_CATEGORY: 'A category is outside the development vocabulary.',
 };
+/** Explain validated financial outputs, without attributing risk to individual features. */
+// In plain English: Translate validated request and response numbers into separate finance, policy and missing-evidence sentences without inventing model causes.
+export function explainAssessment({request, response}) {
+  validateAssessmentResponse(response);
+  const a = response.affordability;
+  const known = value => typeof value === 'number' && Number.isFinite(value);
+  const income = known(request.annual_inc) && request.annual_inc > 0 ? request.annual_inc / 12 : null;
+  let finance = 'Monthly affordability cannot be fully explained until income, qualifying existing debt and the proposed payment are available. Unknown values have not been replaced with zero.';
+  if (known(income) && known(a.existing_monthly_debt_usd) && known(a.emi_usd) && known(a.combined_burden_pct)) {
+    const combined = a.existing_monthly_debt_usd + a.emi_usd;
+    if (Number.isFinite(combined)) finance = `The applicant earns approximately ${formatMoney(income)} per month before deductions. Existing monthly debt payments are ${formatMoney(a.existing_monthly_debt_usd)}. The proposed loan adds ${formatMoney(a.emi_usd)} per month, bringing combined payments to approximately ${formatMoney(combined)}, or ${a.combined_burden_pct.toFixed(2)}% of monthly income.`;
+  }
+  const check = response.eligibility.checks.find(item => item.code === 'AFFORDABILITY');
+  const burden = known(a.combined_burden_pct) ? a.combined_burden_pct.toFixed(2) + '%' : 'not available';
+  let policy = `The returned illustrative policy outcome is ${response.eligibility.status}. Read the individual checks; this is not a bank approval or rejection.`;
+  if (check?.result === 'PASS') policy += ` The affordability check passes: the calculated combined burden is ${burden}, within REVIVE's illustrative 40% guideline.`;
+  else if (check?.result === 'REVIEW') policy += ` The affordability check needs review: the calculated combined burden is ${burden}, above REVIVE's illustrative 40% guideline. This alone does not establish inability to repay.`;
+  else policy += ' The combined-burden check could not be completed from the available financial evidence.';
+  if (response.eligibility.status === 'REVIEW' && check?.result === 'PASS') policy += ' The overall case still needs review because other evidence or support checks are unresolved.';
+  const missing = response.evidence.missing_fields.map(featureLabel);
+  const evidence = response.risk.status === 'WITHHELD'
+    ? `The historical risk estimate is withheld${missing.length ? ' because required evidence is missing: ' + missing.join(', ') : '; review the model-support and withholding reasons'}. ${known(a.emi_usd) ? 'The monthly payment remains available because its formula does not depend on the credit score.' : 'The payment is also unavailable where financial inputs are missing.'}`
+    : 'Required evidence was supplied for this estimate; completeness does not verify authenticity or suitability for real lending.';
+  return {finance, policy, evidence};
+}
 // Translate the validated API contract into display labels; WITHHELD remains unavailable rather than zero risk.
 export function assessmentView(response) {
   validateAssessmentResponse(response);
   const available = response.risk.status === 'AVAILABLE';
   return {
     probability: available ? formatPercent(response.risk.predicted_chargeoff_probability * 100) : 'Withheld',
-    riskDescription: available ? 'Estimated historical P(Charged Off), class 1. This is not an approval decision or a prediction validated for current applicants.' : 'No model probability is available for this assessment. Review the missing evidence and support warnings below.',
+    riskDescription: available ? `The model estimates a historical charge-off probability of approximately ${(response.risk.predicted_chargeoff_probability * 100).toFixed(2)}% for this profile. This statistical estimate reflects patterns in historical US lending data, not a guarantee of future repayment. This is not an approval decision or a prediction validated for current applicants.` : 'No model probability is available for this assessment. Review the missing evidence and support warnings below.',
     reasons: response.risk.reason_codes.map((code) => REASONS[code] || code),
     emi: formatMoney(response.affordability.emi_usd), debt: formatMoney(response.affordability.existing_monthly_debt_usd),
     burden: formatPercent(response.affordability.combined_burden_pct), apr: formatPercent(response.affordability.illustrative_apr * 100),
@@ -91,9 +116,14 @@ export function renderResultsState(root, name, {notice = '', focus = false} = {}
 }
 
 // Fill the separate risk, policy, finance and evidence regions from the same recorded response.
+// In plain English: Put actual API results into the Results page using safe text nodes, keeping risk and illustrative policy separate.
 export function renderAssessment(root, assessment) {
   const {request, response, createdAt, isDemo} = assessment;
   const view = assessmentView(response);
+  const explanation = explainAssessment(assessment);
+  set(root, 'financial-explanation', explanation.finance);
+  set(root, 'policy-explanation', explanation.policy);
+  set(root, 'missing-evidence-explanation', explanation.evidence);
   set(root, 'risk-status', response.risk.status === 'AVAILABLE' ? 'Historical model estimate' : 'Prediction withheld');
   const riskStatus = find(root, 'risk-status'); if (riskStatus) riskStatus.dataset.state = response.risk.status.toLowerCase();
   set(root, 'risk-value', view.probability); set(root, 'risk-description', view.riskDescription);
@@ -132,9 +162,11 @@ export function renderAssessment(root, assessment) {
 
 /** A complete, structured result stays on the page when volatile handoff is unavailable. */
 // Render the same substantive result on Assessment when manual cross-page transfer is unavailable.
+// In plain English: Display the complete genuine result on Assessment when manual cross-page volatile transfer is unavailable.
 export function renderInlineAssessment(container, assessment) {
   const {response, createdAt, isDemo} = assessment;
   const view = assessmentView(response);
+  const explanation = explainAssessment(assessment);
   container.replaceChildren();
   const section = (key, title) => {
     const node = element(container, 'section', undefined, 'inline-result-section');
@@ -158,6 +190,7 @@ export function renderInlineAssessment(container, assessment) {
   finance.append(metrics, element(container, 'p', `${view.apr} nominal annual APR · reducing balance · ${response.affordability.term_months} months · fees excluded.`),
     list(container, response.affordability.assumptions, 'No additional assumptions returned.'));
   container.append(finance);
+  finance.append(element(container, 'p', explanation.finance), element(container, 'p', explanation.policy), element(container, 'p', explanation.evidence));
   const evidence = section('evidence', 'Evidence and model support');
   evidence.append(element(container, 'h4', 'Missing evidence'), list(container, response.evidence.missing_fields.map(featureLabel), 'No required evidence is missing.'),
     element(container, 'h4', 'Missing-value notes'), list(container, response.evidence.warnings, 'No missing-value adjustments were needed.'),

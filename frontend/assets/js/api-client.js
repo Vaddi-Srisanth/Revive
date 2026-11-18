@@ -92,6 +92,7 @@ function validationErrors(payload) {
 }
 
 // All page features use this one transport: allowlisted relative route, JSON body and no browser credentials.
+// In plain English: Send a bounded request to an allowed backend route, check the HTTP response and parse JSON; errors do not create fallback risk.
 export async function fetchJSON(path, {method = "GET", body, signal, timeoutMs = 12000, fetchImpl = globalThis.fetch} = {}) {
   if (!PATHS.has(path) || !["GET", "POST"].includes(method)) throw new ApiError("Unsupported local API route.", {code: "INVALID_ROUTE"});
   // A single deadline covers the connection and response body; cancelling also rejects delayed mock/transport work.

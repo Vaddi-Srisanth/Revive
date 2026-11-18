@@ -1,53 +1,104 @@
 REVIVE FOLDER GUIDE — frontend/assets/js
 
-Vanilla JavaScript for forms, real API calls, results, comparisons and private temporary state.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
+Mahathi leads this component. HTML collects evidence; CSS controls appearance; JavaScript events and Fetch connect to FastAPI. It never trains or computes a risk prediction.
 
-HOD ASKS: Where is browser behavior?
-Start with assessment.js + api-client.js, then stability-model.js.
-Evidence/Alternatives use their *-api.js and *-view.js files.
-Report state and rendering are in report-state.js and report-view.js.
+WHAT IS IN THIS FOLDER
 
-IMMEDIATE CONTENTS
-- alternatives-api.js — Builds/validates the bounded alternatives contract and current context.
-  Key functions/classes: validateAlternativesResponse; buildAlternativesRequest; getAlternatives.
-- alternatives-view.js — Renders genuine smaller-amount costs, burdens and tradeoffs.
-  Key functions/classes: signedComparisonMoney; signedComparisonPp; renderAlternativesBaseline; createAlternativesTable.
-- alternatives.js — Handles explicit minimum need and finance-only comparison requests.
-  Key functions/classes: initAlternatives.
-- api-client.js — Shared same-origin Fetch, response validation, timeout and cancellation.
-  Key functions/classes: ApiError; validateAssessmentResponse; validateHealth; validateMetadata.
-- assessment.js — Form events, field errors, fictional demo loading and genuine assessment submission.
-- evidence-api.js — Builds and validates context-bound evidence API requests/responses.
-  Key functions/classes: validateEvidenceResponse; evidenceSignature; evidenceSource; buildEvidenceRequest.
-- evidence-view.js — Renders actual ranked findings, reasons and correction links safely.
-  Key functions/classes: renderEvidence; clearEvidence.
-- evidence.js — Handles the current original/draft evidence review workflow.
-- loan-contract.js — Typed request construction, exact model feature names and fictional fixture recognition.
-  Key functions/classes: serializeApplication; isExactFictionalApplicant.
-- navigation.js — Shared navigation controls and clear-workspace action.
-  Key functions/classes: initNavigation.
-- overview.js — Overview readiness and fictional-demo navigation.
-- report-state.js — Assembles a report only from matching, current, genuinely available sections.
-  Key functions/classes: assessmentKey; validateSection; buildReportSnapshot; validateReportSnapshot.
-- report-view.js — Safely renders the report, assumptions and missing sections.
-  Key functions/classes: renderReport; clearReport.
-- report.js — Loads/verifies report state and handles user-initiated Print / Save as PDF.
-- results-view.js — Renders actual assessment risk, policy, finance and caveats.
-  Key functions/classes: formatAssessmentTime; assessmentView; renderResultsState; renderAssessment.
-- results.js — Loads a current assessment or shows an honest empty/error state.
-- stability-model.js — Constructs financially consistent hypothetical inputs and display differences.
-  Key functions/classes: baselineControls; buildScenario; compareAssessments.
-- stability-view.js — Renders original/scenario values, honest comparison charts and limitations.
-  Key functions/classes: renderBaseline; renderComparison; clearComparison.
-- stability.js — Handles scenario controls, real requests, reset and stale response protection.
-- ui-components.js — Shared safe text, status, readiness and error rendering.
-  Key functions/classes: text; show; list; metadataStatus.
-- workspace-worker.js — Temporary in-memory applicant/analysis state, expiry and tab ownership.
-  Key functions/classes: emptyState; WorkspaceStore; WorkspaceConnections.
-- workspace.js — Browser connection to the bounded temporary workspace, including honest recovery limits.
-  Key functions/classes: createWorkspace.
+alternatives-api.js — Responsible Alternatives request/response boundary for bounded smaller loan amounts. FastAPI computes EMI and policy; this module checks returned values, deltas and their original-assessment context.
+Find these functions/symbols: option, validateAlternativesResponse, buildAlternativesRequest, getAlternatives
+  getAlternatives: Send the current bounded alternatives request and validate the genuine financial response.
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+alternatives-view.js — Render genuine financial comparisons and provide the table reused by the printable report. Smaller amounts are tradeoffs, not offers; alternative historical risk is explicitly not computed.
+Find these functions/symbols: signedComparisonMoney, signedComparisonPp, element, list, record, financialMetrics, renderAlternativesBaseline, createAlternativesTable, describeAlternative, optionNotes, renderAlternatives, clearAlternatives
+  renderAlternatives: Explain returned smaller amounts, their payment tradeoffs and the fact that candidate risk was not computed.
+
+alternatives.js — Responsible Alternatives controller embedded in Explore, using the existing shared workspace connection. A stated minimum need is required before requesting genuine server calculations; edits invalidate old comparisons.
+Find these functions/symbols: initAlternatives, state, feedback, errors, cancel, clearResult, empty, current, schedule, load
+  cancel: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
+
+api-client.js — The browser API boundary. It sends typed requests to FastAPI and validates the returned contracts. It never loads a model or invents a score; timeout and cancellation prevent stale work from being shown.
+Find these functions/symbols: validateAssessmentResponse, validateHealth, validateMetadata, validationErrors, fetchJSON, getHealth, getMetadata, assessApplication
+  fetchJSON: Send a bounded request to an allowed backend route, check the HTTP response and parse JSON; errors do not create fallback risk.
+
+assessment.js — Loan Assessment controller: collect form values, validate them, call FastAPI and display its genuine result. Editing cancels the old request. Manual financial details are kept only in volatile browser memory.
+Find these functions/symbols: submitting, values, feedback, clearErrors, errors, debtMode, writeDraft, cancel, changed, reset, loadDemo, refreshMetadata
+  debtMode: Choose the evidence source. Automatic mode previews existing DTI from annual income and monthly debt while backend derivation stays authoritative.
+  cancel: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
+  changed: Invalidate the old result when a form value changes; abort pending work and save only allowed volatile draft state.
+  loadDemo: Load only the clearly labeled fictional applicant; a genuine API request is still required for a prediction.
+  refreshMetadata: Read actual model availability, support and finance assumptions from FastAPI before interpreting results.
+
+evidence-api.js — Evidence Priority request/response boundary. It checks the server contract and binds findings to the correct inputs. Priority rules run on FastAPI; the browser does not learn rankings or guess missing evidence.
+Find these functions/symbols: validateEvidenceResponse, evidenceSignature, evidenceSource, buildEvidenceRequest, getEvidencePriority
+  getEvidencePriority: Request the backend evidence review with current assessment/version references.
+
+evidence-view.js — Render validated Evidence Priority findings in the exact order returned by FastAPI. Safe text nodes, correction links and explicit affected outputs explain a rule-based review without inventing risk.
+Find these functions/symbols: element, record, list, labeledSection, inputLabel, renderSummary, renderItem, renderContext, renderEvidence, clearEvidence
+  renderEvidence: Explain operational findings and next evidence actions; do not label this learned feature importance.
+
+evidence.js — Explore page controller for Evidence Priority, sharing its workspace with Responsible Alternatives. It reads the current original or draft, calls the evidence API and rejects changed or expired input contexts.
+Find these functions/symbols: state, clearDetails, cancel, empty, correctionError, expiryReached, scheduleLease, stillCurrent, displayEvidence
+  cancel: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
+
+loan-contract.js — The form-to-API contract: exact model field names, a labelled fictional applicant and typed input conversion. Monetary calculations and inference belong to FastAPI; the browser only checks input shape and debt consistency.
+Find these functions/symbols: numeric, fraction, inconsistentDebt, serializeApplication, isExactFictionalApplicant
+  serializeApplication: Convert form strings to exact typed API keys; blank evidence stays null and zero stays a known number.
+
+navigation.js — Shared navigation for all six pages: mobile menu, current-page marking and workspace reset. These handlers change navigation state only; applicant data remains in the separate volatile workspace.
+Find these functions/symbols: initNavigation
+  initNavigation: Wire page navigation and workspace clearing using accessible native controls.
+
+overview.js — Overview page controller: read live backend metadata and open the fictional demonstration workflow. Late asynchronous work is ignored after navigation or a newer user action.
+Find these functions/symbols: refresh
+
+report-state.js — Validate and assemble a report snapshot from the original assessment and optional computed sections. Section identity, timestamps and expiry prevent missing or stale results being presented as current evidence.
+Find these functions/symbols: assessmentKey, validateSection, buildReportSnapshot, validateReportSnapshot
+  buildReportSnapshot: Validate original context and eligible current sections before a report can be rendered.
+
+report-view.js — Render a validated decision report using inert DOM text, semantic headings and financial tables. This file explains recorded outputs; it performs no fresh inference and does not certify a lending decision.
+Find these functions/symbols: element, record, list, section, utc, inputValue, unavailable, renderHeader, renderOriginal, renderEvidenceSection, renderStabilitySection, renderAlternativesSection, renderReport, clearReport
+  renderReport: Render only validated recorded report sections; missing or stale sections stay explicitly unavailable.
+
+report.js — Decision Report controller: load current verified sections and invoke the browser print dialog. It rechecks source identity and expiry before printing; no PDF service or report database receives applicant data.
+Find these functions/symbols: state, empty, schedule, verify, load
+
+results-view.js — DOM rendering for genuine assessment outputs and the same-page manual-result fallback. Historical risk, illustrative policy and affordability stay separate; null risk is displayed as withheld.
+Find these functions/symbols: formatAssessmentTime, explainAssessment, assessmentView, find, set, element, list, fillList, row, inputValue, renderResultsState, renderAssessment, renderInlineAssessment
+  explainAssessment: Translate validated request and response numbers into separate finance, policy and missing-evidence sentences without inventing model causes.
+  renderAssessment: Put actual API results into the Results page using safe text nodes, keeping risk and illustrative policy separate.
+  renderInlineAssessment: Display the complete genuine result on Assessment when manual cross-page volatile transfer is unavailable.
+
+results.js — Assessment Results controller: open the current verified response from the volatile workspace. A backend outage may display a clearly labelled earlier response, but never creates a fallback prediction.
+Find these functions/symbols: display
+
+stability-model.js — Build one hypothetical request and compare two genuine API responses for the Stability Lab. The name model here means a browser comparison helper, not an ML estimator or a causal explanation.
+Find these functions/symbols: verified, accountingDti, dtiSource, baselineControls, numberInput, buildScenario, compareAssessments
+  buildScenario: Create a financially consistent hypothetical request from the original; keep unrelated model features unchanged.
+  compareAssessments: Measure baseline versus scenario differences, including percentage-point changes, without causal claims.
+
+stability-view.js — Render the original/scenario comparison, units, warnings and honest zero-based charts. Every displayed score comes from a validated API response; formatting never changes the underlying values.
+Find these functions/symbols: element, list, record, section, inputValue, inputDelta, baselineEvidenceNotice, renderBaseline, comparisonTable, chart, evidencePanel, scenarioEvidenceNotice, renderComparison, clearComparison
+  renderComparison: Show the genuine paired results and measured differences without inventing outcomes.
+
+stability.js — Stability Lab controller: recover an unchanged original, collect hypothetical inputs and request a new API assessment. Revision, expiry and request-identity checks protect against stale results while keeping the baseline read-only.
+Find these functions/symbols: signature, state, feedback, busy, cancel, clearErrors, showErrors, controls, mode, restoreControls, empty, sameBaseline, scheduleExpiry, checkBaseline, loadBaseline
+  cancel: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
+
+ui-components.js — Small shared DOM and backend-status helpers used by the page controllers. Text is written as textContent, and readiness generations stop an older status check replacing a newer one.
+Find these functions/symbols: text, show, list, metadataStatus, workspaceLabel, readReadiness, demoDraft, readableError
+
+workspace-worker.js — The bounded in-memory workspace shared between pages when the browser supports its lifetime. Token ownership isolates tabs, revisions reject late writes and a short lease expires financial state.
+Find these functions/symbols: emptyState
+
+workspace.js — Connect page controllers to the volatile workspace and handle unsupported worker recovery honestly. Only an opaque token and the exact labelled fictional demo may enter sessionStorage; manual profiles never do.
+Find these functions/symbols: getStorage, storageGet, storageSet, storageRemove, randomToken, readDemo, connectWorker, createWorkspace, call, demoState
+  createWorkspace: Provide bounded volatile manual state and the narrowly allowed exact-fictional fallback; do not persist real profiles.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+New shared explanation: describeAlternative(baseline, option) describes the actual returned amount and EMI changes. Both the screen and printable report reuse it; no risk calculation is added.

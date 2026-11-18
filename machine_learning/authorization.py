@@ -1,5 +1,12 @@
 """Local owner authorization and output boundaries for S2 commands."""
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Local owner authorization and output boundaries for S2 commands.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import json
 import os
 import re
@@ -7,7 +14,7 @@ from datetime import UTC, datetime
 from hashlib import sha256 as digest
 from pathlib import Path
 
-from ml.audit_raw import sha256
+from machine_learning.audit_raw import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"

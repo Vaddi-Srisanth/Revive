@@ -3,9 +3,9 @@
  * This file explains recorded outputs; it performs no fresh inference and does not certify a lending decision.
  */
 import {MODEL_FEATURES, featureLabel} from './loan-contract.js';
-import {assessmentView, formatMoney} from './results-view.js';
+import {assessmentView, explainAssessment, formatMoney} from './results-view.js';
 import {validateReportSnapshot} from './report-state.js';
-import {createAlternativesTable, signedComparisonMoney, signedComparisonPp} from './alternatives-view.js';
+import {createAlternativesTable, describeAlternative, signedComparisonMoney, signedComparisonPp} from './alternatives-view.js';
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const money = value => finite(value) ? formatMoney(value) : 'Not available';
@@ -73,6 +73,7 @@ function renderHeader(doc, host, snapshot) {
 // Keep the original inputs, historical risk, illustrative eligibility and payment calculations visibly distinct.
 function renderOriginal(doc, host, snapshot) {
   const a = snapshot.assessment, response = a.response, view = assessmentView(response);
+  const explanation = explainAssessment(a);
   const requested = section(doc, 'inputs', '01 / Original submitted details');
   const fields = element(doc, 'dl', undefined, 'report-inputs');
   for (const field of [...MODEL_FEATURES, 'existing_monthly_debt_usd']) fields.append(record(doc, featureLabel(field), inputValue(field, a.request[field], response)));
@@ -91,6 +92,7 @@ function renderOriginal(doc, host, snapshot) {
   amounts.append(record(doc, 'Illustrative EMI · USD / month', money(response.affordability.emi_usd)),
     record(doc, 'Existing qualifying debt · USD / month', money(response.affordability.existing_monthly_debt_usd)), record(doc, 'Combined debt burden', percent(response.affordability.combined_burden_pct)));
   finance.append(amounts, list(doc, response.affordability.assumptions), element(doc, 'p', '36 months. Assumed 12% nominal annual APR, monthly reducing balance, fees excluded. This rate is not a lender quotation. Combined burden adds existing obligations and the proposed EMI; model DTI excludes the proposed EMI. The 40% burden guideline is illustrative.'));
+  finance.append(element(doc, 'p', explanation.finance), element(doc, 'p', explanation.policy), element(doc, 'p', explanation.evidence));
   host.append(finance);
 }
 function renderEvidenceSection(doc, host, snapshot) {
@@ -156,6 +158,7 @@ function renderAlternativesSection(doc, host, snapshot) {
     if (data.comparison_status === 'INCOMPLETE') node.append(element(doc, 'p', 'Financial evidence is incomplete. Available payment calculations do not imply that combined burden or an actual approval is known.', 'report-section-note'));
     if (data.reasons.length) node.append(list(doc, data.reasons));
     node.append(createAlternativesTable(doc, data, {className: 'report-table'}));
+    for (const option of data.alternatives) node.append(element(doc, 'p', describeAlternative(data.baseline, option)));
     for (const option of [data.baseline, ...data.alternatives]) {
       node.append(element(doc, 'h4', option.label), list(doc, [...option.tradeoffs, ...option.support_warnings, ...option.eligibility.checks.map(check => check.result + ' · ' + check.explanation)]));
     }
@@ -166,6 +169,7 @@ function renderAlternativesSection(doc, host, snapshot) {
 
 /** A report is a validated snapshot of actual results, never a fresh prediction. */
 // Render a read-only snapshot and preserve historical limitations in the printable document.
+// In plain English: Render only validated recorded report sections; missing or stale sections stay explicitly unavailable.
 export function renderReport(doc, snapshot) {
   validateReportSnapshot(snapshot);
   const host = find(doc, 'report-document'); if (!host) return;

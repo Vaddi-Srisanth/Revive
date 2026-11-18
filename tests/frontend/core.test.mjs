@@ -34,7 +34,7 @@ const deferred = () => {
 };
 
 test("fictional applicant is immutable and exactly matches approved sample", async () => {
-  const sample = JSON.parse(await readFile(new URL("../../samples/applicant_a.json", import.meta.url), "utf8"));
+  const sample = JSON.parse(await readFile(new URL("../../data/samples/applicant_a.json", import.meta.url), "utf8"));
   assert.deepEqual(FICTIONAL_APPLICANT, sample);
   assert.ok(Object.isFrozen(FICTIONAL_APPLICANT));
   assert.ok(isExactFictionalApplicant(sample));

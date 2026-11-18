@@ -1,5 +1,10 @@
 """Serve the local frontend and trusted assessment API from one origin."""
 
+# HUMAN READING MAP
+# START HERE for the same-origin web application factory and public-file allowlist.
+# Only named HTML pages and approved CSS/JS/fonts can be served. Repository files are not a public static root.
+# public_file rechecks resolved paths; readiness depends on verified model startup, not merely an HTML response.
+
 from collections.abc import Callable
 from pathlib import Path
 

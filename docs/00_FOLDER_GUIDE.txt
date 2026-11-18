@@ -1,24 +1,40 @@
 REVIVE FOLDER GUIDE — docs
 
-Current walkthrough, design, demonstration and saved slice specifications.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
 
-IMMEDIATE CONTENTS
-- archive/ — Older planning and hosting records. These are history, not current startup instructions.
-- CODE_WALKTHROUGH.md — Feature-to-file/function map, data-flow diagram and short HOD explanation.
-- FUTURE_HOSTING.md — Optional later hosting/private provisioning gates; not required to run locally.
-- hod-demonstration.md — The exact fictional walkthrough, dated actual outputs and saved scientific metrics.
-- s3.5-academic.md — Academic submission and separate Kaggle publication decisions.
-- s3.5-hosting.md — Historical local/hosting handoff; use the current root README for startup.
-- s4-design.md — The approved light visual identity, controls, navigation and privacy behavior.
-- slice-spec-s2.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s3.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s4.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s5.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s6.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s7.md — Archived completed slice specification; retained as dated history.
-- slice-spec-s8.md — Archived completed slice specification; retained as dated history.
+WHAT IS IN THIS FOLDER
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+CODE_WALKTHROUGH.md — REVIVE code walkthrough
+
+FUTURE_HOSTING.md — Optional future hosting
+archive/ — open its 00_FOLDER_GUIDE.txt for the next level.
+
+data-provenance.md — REVIVE — Data Provenance, Rights, and Observation-Cutoff Evidence
+
+hod-demonstration.md — REVIVE — HOD demonstration and submission guide
+
+s3.5-academic.md — REVIVE academic handout
+
+s3.5-hosting.md — S3.5 hosting handoff
+
+s4-design.md — S4–S8 browser design contract
+
+slice-spec-s2.md — REVIVE active slice — S2 synthetic model training
+
+slice-spec-s3.md — Active slice S3 — Local FastAPI assessment
+
+slice-spec-s4.md — Archived S4 — Three-page local browser frontend
+
+slice-spec-s5.md — Archived slice S5 — Decision Stability Lab
+
+slice-spec-s6.md — Archived slice S6 — Evidence Priority Engine
+
+slice-spec-s7.md — Active slice S7 — Responsible Loan Alternatives and Decision Report
+
+slice-spec-s8.md — Active slice S8 — Deployment readiness and HOD demonstration
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

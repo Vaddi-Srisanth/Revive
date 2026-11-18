@@ -40,17 +40,17 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 2. S0 — Project setup and contract checkpoint (completed slice definition)
 
-**Goal:** establish shared API vocabulary and reproducible development before manipulating 1.3M outcome labels. **Inputs:** planning pack, professor's teaching example, audited CSV reports. **Implementation changes:** create repository tree, `.gitignore`, `.env.example`, `README.md`, `backend/app/schemas.py`, package initialisation, `backend/app/loan_affordability.py` tests, CI skeleton, `samples/applicant_a.json` containing **fictional** values. Basic Pydantic models compile; no actual `/predict` or scored user interface yet.
+**Goal:** establish shared API vocabulary and reproducible development before manipulating 1.3M outcome labels. **Inputs:** planning pack, professor's teaching example, audited CSV reports. **Implementation changes:** create repository tree, `.gitignore`, `.env.example`, `README.md`, `backend/app/schemas.py`, package initialisation, `backend/app/loan_affordability.py` tests, CI skeleton, `data/samples/applicant_a.json` containing **fictional** values. Basic Pydantic models compile; no actual `/predict` or scored user interface yet.
 
 **Runtime:** Python 3.13.3. **Decisions to verify:** package lock choice; whether `term_months` must equal 36 at risk stage; schema supports `null` evidence; DTI and monthly debt relationship; API namespace `/api/v1`; output enums; 12% monthly amortisation. In `ML_RESEARCH.md`, confirm how selected 11 fields map to Pydantic types and features; avoid importing a model in schema tests.
 
 **Test gate:** `pytest` passes schema and EMI tests with source-controlled expected numeric cases. `ruff check` passes. GitHub Actions does not require raw Kaggle file or model artifact to run S0 tests. Create fixture result marked `EXAMPLE_UNSCORED` when any output shape examples needed. **Forbidden:** invented `risk_probability`, a placeholder classifier packaged as deployable, fully implemented S1–S8 endpoints, raw data in repo.
 
-**Exit:** team can take `samples/applicant_a.json`, validate its types, calculate demo EMI and explain `dti=20` means 20%. Update active slice to S1 after review.
+**Exit:** team can take `data/samples/applicant_a.json`, validate its types, calculate demo EMI and explain `dti=20` means 20%. Update active slice to S1 after review.
 
 ## 3. S1 — Raw-data, label, leakage and support audit
 
-**Inputs:** team-held `archive (2).zip`; existing report archive and `cohort_audit.csv`/`feature_audit.csv`/`REVIVE_Feature_Quality.csv`. **Code:** `ml/audit_raw.py`, `ml/build_dataset.py` (reproducible streaming), tests against synthetic datasets with edge cases. **Generated:** trusted local `data_audit.json`, cleaned selected table under ignored local data directory, `data_dictionary_review.md` or ML research addendum. Never commit raw loan rows to public Git or share model-training PII without licence review.
+**Inputs:** team-held `archive (2).zip`; existing report archive and `cohort_audit.csv`/`feature_audit.csv`/`REVIVE_Feature_Quality.csv`. **Code:** `machine_learning/audit_raw.py`, `machine_learning/build_dataset.py` (reproducible streaming), tests against synthetic datasets with edge cases. **Generated:** trusted local `data_audit.json`, cleaned selected table under ignored local data directory, `data_dictionary_review.md` or ML research addendum. Never commit raw loan rows to public Git or share model-training PII without licence review.
 
 **Tasks:**
 1. Verify compressed archive contents, exact source/version/licensing, file and filtered-table hashes, dates/snapshot boundary.
@@ -65,7 +65,7 @@ Without a valid calibrated model and manifest, a polished UI would risk hardcode
 
 ## 4. S2 — Statistical ML and calibrated artifact
 
-**Code:** `ml/train_model.py`, `ml/evaluate.py`, pipeline unit tests and reproducible config. **Models:** DummyClassifier/prevalence, Logistic Regression baseline, XGBoost challenger; Random Forest optional. **Preprocessing:** numeric imputation from training folds only, missing indicator for `revol_util`, `Unknown` employment state, one-hot categorical vocab, scaling only if required by estimator; no post-loan features. `ColumnTransformer` and fitted estimator/calibrator must be persisted as one trusted deployable bundle or manifest-governed parts.
+**Code:** `machine_learning/train_model.py`, `machine_learning/evaluate.py`, pipeline unit tests and reproducible config. **Models:** DummyClassifier/prevalence, Logistic Regression baseline, XGBoost challenger; Random Forest optional. **Preprocessing:** numeric imputation from training folds only, missing indicator for `revol_util`, `Unknown` employment state, one-hot categorical vocab, scaling only if required by estimator; no post-loan features. `ColumnTransformer` and fitted estimator/calibrator must be persisted as one trusted deployable bundle or manifest-governed parts.
 
 **Strict order:**
 1. Dev 2011–2012 (57,571) supplies model fitting and hyperparameter selection with internal CV/holdouts.
@@ -298,7 +298,7 @@ uncommitted runtime-mode switch and unnecessary cloud/container launch machinery
 from default application operation. The private backup records the earlier draft.
 
 **Application:** use root `requirements.txt` and one
-`python scripts/run_app.py` process at `http://127.0.0.1:8000`. Serve all six HTML
+`python local_execution/run_app.py` process at `http://127.0.0.1:8000`. Serve all six HTML
 files/seven experiences and unchanged business APIs on that origin. Use clearer
 backend/frontend module names and imports without changing calculations, schemas,
 privacy or model behavior. Provide an exact feature-to-function code walkthrough.
@@ -318,7 +318,7 @@ Stop before committing, pushing, merging, cloud deployment or Kaggle publication
 
 ## 12. Parallel workflow, branch strategy and conflict prevention
 
-- ML owner owns `ml/` and model artifact manifest creation; backend consumes published contract, not ML-internal column guesses.
+- ML owner owns `machine_learning/` and model artifact manifest creation; backend consumes published contract, not ML-internal column guesses.
 - Backend owner owns `backend/` and endpoint response schemas; frontend owner works from checked-in `schemas.py`, documented JSON and tests, not duplicated business logic.
 - Frontend owner owns `frontend/`; fixture data can be used in local design tests **labelled synthetic**, but never claimed live.
 - Integration owner owns CI, Postman, `.env.example`, release checklist and merge queue; may not rewrite scientific results to match pitch.

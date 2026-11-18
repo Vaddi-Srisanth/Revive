@@ -81,6 +81,11 @@ export function createAlternativesTable(doc, response, {className = 'alternative
   table.append(body); return table;
 }
 
+/** Describe only returned financial changes; no candidate risk is implied. */
+export function describeAlternative(baseline, option) {
+  return `Changing the requested amount from ${money(baseline.loan_amnt)} to ${money(option.loan_amnt)} changes the illustrative monthly repayment from ${money(baseline.emi_usd)} to ${money(option.emi_usd)}. Other stated financial assumptions remain unchanged. Less borrowing also provides less money; historical risk was not recalculated.`;
+}
+
 function optionNotes(doc, option) {
   const section = element(doc, 'section', undefined, 'alternatives-option-notes');
   const id = 'alternatives-notes-' + option.option_id;
@@ -99,6 +104,7 @@ function optionNotes(doc, option) {
 
 /** Finance-only comparisons never display a manufactured alternative risk estimate. */
 // Display the server-selected smaller amounts with explicit tradeoffs and no invented candidate prediction.
+// In plain English: Explain returned smaller amounts, their payment tradeoffs and the fact that candidate risk was not computed.
 export function renderAlternatives(doc, response, {assessment = null, checkedAt = Date.now()} = {}) {
   validateAlternativesResponse(response);
   const baseline = find(doc, 'alternatives-baseline');
@@ -118,6 +124,7 @@ export function renderAlternatives(doc, response, {assessment = null, checkedAt 
   if (response.comparison_status === 'INCOMPLETE') host.append(element(doc, 'p', 'Financial evidence is incomplete. Payment-only values may be available, while unknown combined burden and differences remain unavailable. Review the original evidence before interpreting an illustrative policy outcome.', 'alternatives-notice'));
   if (response.reasons.length) host.append(list(doc, response.reasons, 'alternatives-tradeoffs'));
   host.append(createAlternativesTable(doc, response));
+  for (const option of response.alternatives) host.append(element(doc, 'p', describeAlternative(response.baseline, option)));
   for (const option of [response.baseline, ...response.alternatives]) host.append(optionNotes(doc, option));
   const context = element(doc, 'section', undefined, 'alternatives-context');
   const heading = element(doc, 'h4', 'Assumptions and limitations'); heading.id = 'alternatives-limits-heading';

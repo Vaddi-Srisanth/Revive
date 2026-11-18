@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import pytest
 
 from backend.app import model_loading
-from scripts import setup_local as setup
+from local_execution import setup_local as setup
 
 
 @pytest.fixture(autouse=True)
@@ -253,9 +253,9 @@ def test_pip_is_pinned_binary_only_official_and_does_not_disable_tls(monkeypatch
 
 def test_offline_dependency_check_rejects_missing_or_different_pins(tmp_path, monkeypatch):
     (tmp_path / "backend").mkdir()
-    (tmp_path / "ml").mkdir()
+    (tmp_path / "machine_learning").mkdir()
     (tmp_path / "backend/requirements.txt").write_text("fastapi==1.2.3\nunused==0.1 ; sys_platform == 'nonexistent'\n")
-    (tmp_path / "ml/requirements.txt").write_text("numpy==2.5.4\n")
+    (tmp_path / "machine_learning/requirements.txt").write_text("numpy==2.5.4\n")
     monkeypatch.setattr(setup, "ROOT", tmp_path)
     monkeypatch.setattr(setup, "version", lambda name: {"fastapi": "1.2.3", "numpy": "2.5.4"}[name])
     setup.check_dependencies()

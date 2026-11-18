@@ -1,35 +1,54 @@
 REVIVE FOLDER GUIDE — backend/app
 
-The actual FastAPI server, frozen model loading, finance and decision-support rules.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
+Srisanth leads this component. It validates requests, loads the trusted model, calculates finance and returns independent risk/policy/evidence outputs.
 
-HOD ASKS: Where are predictions, EMI and evidence handled?
-Start with api_routes.py; follow its imports into model_loading.py,
-loan_affordability.py, eligibility_policy.py and evidence_priority.py.
+WHAT IS IN THIS FOLDER
 
-IMMEDIATE CONTENTS
-- __init__.py — Python package marker; business calculations and workflows live in the named modules.
-- api_routes.py — Registers health, metadata, assessment, evidence and alternatives HTTP routes.
-  Key functions/classes: register_api_routes; checked_prediction.
-- eligibility_policy.py — Illustrative PASS/REVIEW/FAIL policy, kept separate from model risk.
-  Key functions/classes: assess_affordability.
-- evidence_priority.py — Deterministic missing-evidence and review findings; not learned importance.
-  Key functions/classes: review_evidence.
-- input_validation.py — Prepares evidence, reconciles DTI/debt inputs and checks observed model support.
-  Key functions/classes: prepare_evidence; support_checks.
-- loan_affordability.py — Precise monthly EMI, DTI, combined burden, repayment and interest formulas.
-  Key functions/classes: monthly_emi; model_dti_pct; combined_burden_pct; total_interest.
-- loan_alternatives.py — Supported smaller-loan amounts and finance-only comparisons; no new candidate risk.
-  Key functions/classes: candidate_amounts; compare_amounts.
-- main.py — Creates FastAPI and verifies model readiness once during startup.
-  Key functions/classes: create_app.
-- model_loading.py — Checks trusted model/manifest/audit hashes and runtime before loading the frozen pipeline.
-  Key functions/classes: load_bundle; verified_bytes; compatible_runtime_environment; ModelBundle.
-- schemas.py — Strict input and output types; this is the API contract.
-  Key functions/classes: AssessmentRequest; AssessmentResponse; EvidenceReviewRequest; AmountComparisonRequest.
-- web_app.py — Serves the approved HTML/assets, readiness and safe headers without exposing private folders.
-  Key functions/classes: create_web_app; public_file; WebSecurityHeaders.
+__init__.py — Application modules: validate inputs, load the frozen model and calculate loan illustrations.
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+api_routes.py — Existing typed assessment, evidence and alternatives HTTP routes.
+Find these functions/symbols: invalid, unavailable, checked_prediction, register_api_routes
+  checked_prediction: Reject invalid probabilities before any result reaches the browser.
+  register_api_routes: Attach the real HTTP endpoints. Follow assess for Submit, evidence_priority for missing-evidence review and alternatives for finance-only comparisons.
+
+eligibility_policy.py — Illustrative affordability policy, independent of charge-off predictions.
+Find these functions/symbols: assess_affordability
+  assess_affordability: Calculate the payment and debt burden, then produce an illustrative review guideline result separately from model risk.
+
+evidence_priority.py — Bounded evidence priorities from existing decision dependencies, without inference. Priority is an explicit policy: blocking evidence first, then review findings, then supported missing-value caveats. Within a tier, unavailable financial outputs precede risk-only blockers. Remaining ties use the frozen feature order and issue code. These are not model-importance or value-of-information scores.
+Find these functions/symbols: _effects, _issue, _sort_key, review_evidence
+  review_evidence: Order unresolved findings by explicit operational output consequences, not learned feature importance.
+
+input_validation.py — Map assessment evidence to the historical predictor contract.
+Find these functions/symbols: prepare_evidence, support_checks
+  prepare_evidence: Convert valid supplied evidence into the eleven model fields while keeping missing values and qualifying debt accounting explicit.
+
+loan_affordability.py — Pure USD loan calculations: monthly EMI, existing DTI, repayment cost and combined burden.
+Find these functions/symbols: _number, _finite_result, monthly_emi, total_repaid, total_interest, model_dti_pct, existing_monthly_debt_from_dti, combined_burden_pct
+  monthly_emi: Receive amount, nominal annual rate and term; return the reducing-balance monthly payment without fees.
+  combined_burden_pct: Add existing monthly payments and new EMI once, then compare with monthly income.
+
+loan_alternatives.py — Bounded finance-only comparisons of smaller requested loan amounts. Every payment, burden, policy and cost calculation uses the existing S3 helpers. No candidate model predictions, optimisation, refinancing or loan offers occur.
+Find these functions/symbols: AlternativeSupportUnavailable, _loan_bounds, candidate_amounts, _delta, _option, compare_amounts
+  compare_amounts: Compare bounded smaller amounts financially without running candidate risk inference.
+
+main.py — Create the API and verify the trusted model during application startup.
+Find these functions/symbols: create_app
+  create_app: Create the API and load one verified model during startup; it does not train on requests.
+
+model_loading.py — Load the approved local bundle and score the exact feature contract.
+Find these functions/symbols: verified_bytes, ModelBundle, compatible_runtime_environment, load_bundle, limit_native_threads
+  load_bundle: Check trusted hashes and runtime before loading the frozen Joblib; never load an arbitrary supplied pickle.
+
+schemas.py — Typed API inputs and outputs. Unknown evidence stays null; numeric zero remains valid.
+Find these functions/symbols: _nonblank, Contract, VersionedResponse, AssessmentRequest, StabilityScenario, StabilityRequest, EvidencePriorityRequest, AlternativesRequest, PolicyCheck, Eligibility, Risk, Affordability, EvidenceSummary, Support, AssessmentResponse, StabilityResult, StabilityResponse, RankedField, EvidencePriorityResponse, AlternativeOption, AlternativesResponse, EvidenceReviewRequest, EvidenceOutputEffect, EvidenceIssue, EvidenceReviewResponse, AmountComparisonRequest, AmountComparisonDelta, AmountComparisonOption, AmountComparisonResponse
+
+web_app.py — Serve the local frontend and trusted assessment API from one origin.
+Find these functions/symbols: WebSecurityHeaders, public_file, create_web_app
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

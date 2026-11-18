@@ -4,6 +4,13 @@ The real 2014 evaluation authorization is consumed. Keep its saved results;
 normal application work must not rerun the real holdout evaluation command.
 """
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Guarded historical S2 evaluation and synthetic regression-test support.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import argparse
 import hashlib
 import io
@@ -15,8 +22,8 @@ from tempfile import TemporaryDirectory
 import joblib
 from threadpoolctl import threadpool_limits
 
-from ml.audit_raw import FEATURES, LABELS, sha256
-from ml.authorization import (
+from machine_learning.audit_raw import FEATURES, LABELS, sha256
+from machine_learning.authorization import (
     HOLDOUT_ID,
     REGISTER,
     S1_DIRECTORY,
@@ -26,7 +33,7 @@ from ml.authorization import (
     output_path,
     reject_holdout_alias,
 )
-from ml.train_model import (
+from machine_learning.train_model import (
     ARTIFACT,
     FOLDS,
     GRIDS,

@@ -1,0 +1,24 @@
+REVIVE FOLDER GUIDE — machine_learning/s9_research
+
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
+
+Mahija leads this component and the Data component. This is offline research and reproducibility source, not a live model-selection menu.
+
+WHAT IS IN THIS FOLDER
+
+README.md — S9 isolated experimental ML comparison
+
+__init__.py — Isolated, offline S9 experiments; never imported by the serving application.
+
+__main__.py — Command entry for optional offline experiments; importing the live application never runs this.
+
+test_workflow.py — Synthetic tests only; never read the project's real partitions or model.
+Find these functions/symbols: fictional, csv_fixture, test_fixed_baseline_forest_and_pca_controls, test_stacking_folds_have_disjoint_oof_and_no_validation, test_training_preprocessing_never_fit_on_validation, test_probabilities_are_repeatable_and_positive_class_is_one, test_metrics_calibration_zero_and_one_are_real_scores, test_metrics_reject_invalid_outputs, test_feature_schema_rejected_before_fit, test_output_refuses_production_ancestors_overwrite_and_symlinks, test_run_writes_protocol_before_fit_and_reads_only_approved_two_inputs, test_input_tamper_blocks_before_fit_or_output, test_failed_fit_retains_protocol_and_failed_state, test_missing_grant_fails_without_opening_any_data, test_no_holdout_input_or_production_model_cli_option
+
+workflow.py — Development/validation-only experiments. No production model or holdout reads.
+Find these functions/symbols: output_path, candidates, measured_metrics, compare, protocol, write_json, run, main
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

@@ -54,7 +54,7 @@ than replacing schema validation. Keep missing values distinct from zero.
 The proposed structure is `frontend/{index,assessment,results}.html`,
 `frontend/assets/css/{tokens,styles}.css`, shared `api-client.js`, `navigation.js` and
 `workspace.js` with a volatile `workspace-worker.js`, plus one script per page
-under `frontend/assets/js/`, a local proxy helper under `scripts/`, and focused browser checks under `tests/frontend/`.
+under `frontend/assets/js/`, a local proxy helper under `local_execution/`, and focused browser checks under `tests/frontend/`.
 That completed S4 boundary excluded later pages. S5 `stability.html` is now
 accepted at `ca32624155d825d8604e2107029bf6da5f212b1f`, and S6 at
 `92a8e9357a699bd4fe02385f9fe1ee92e6d9e646`. The owner authorizes the S7 Explore/

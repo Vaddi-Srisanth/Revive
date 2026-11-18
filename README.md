@@ -5,6 +5,16 @@ and illustrative loan affordability. A vanilla JavaScript frontend calls FastAPI
 which uses one trusted frozen Logistic Regression model. It is not a lending
 service, an approval guarantee or a model validated for Indian applicants.
 
+## Find the code by responsibility
+
+- `frontend/`: HTML pages, shared CSS, browser events, Fetch and safe result rendering.
+- `backend/`: FastAPI routes, strict schemas, trusted model loading, finance and evidence rules.
+- `machine_learning/`: offline audit, preprocessing, training, evaluation and isolated research.
+- `data/`: public workflow guide and fictional samples only; private historical files stay ignored.
+- `local_execution/`: native setup, local startup and readiness verification.
+
+Each source folder has an expanded `00_FOLDER_GUIDE.txt`. The four personalized guides and shared 210-question bank are in `viva_preparation/`. Each study ZIP contains three items: relevant source code, the member guide and the common viva-question guide. These are study extracts, not standalone runnable applications.
+
 ## Get it running on macOS or Windows
 
 1. Install the normal 64-bit **Python 3.13.3** release from
@@ -28,15 +38,15 @@ service, an approval guarantee or a model validated for Indian applicants.
 **macOS:**
 
 ```bash
-python3.13 scripts/setup_local.py
-python3.13 scripts/run_app.py
+python3.13 local_execution/setup_local.py
+python3.13 local_execution/run_app.py
 ```
 
 **Windows PowerShell:**
 
 ```powershell
-py -3.13 scripts/setup_local.py
-py -3.13 scripts/run_app.py
+py -3.13 local_execution/setup_local.py
+py -3.13 local_execution/run_app.py
 ```
 
 If your exact Python 3.13.3 installation is already named `python`, that command
@@ -50,9 +60,9 @@ JavaScript and FastAPI. No separate frontend server, mode switch, Docker, Render
 or Node installation is required to use the app. Missing/invalid model files
 produce an honest unavailable state; there is no substitute prediction.
 
-To keep the private ZIP elsewhere, use `scripts/setup_local.py --bundle PATH`.
+To keep the private ZIP elsewhere, use `local_execution/setup_local.py --bundle PATH`.
 To check an already prepared environment/model without installing anything, use
-`scripts/setup_local.py --check` with the same Python prefix shown above. Do not
+`local_execution/setup_local.py --check` with the same Python prefix shown above. Do not
 send the ZIP to Kaggle or GitHub as part of setup.
 
 The normal frozen Logistic demonstration does not import optional XGBoost training
@@ -95,7 +105,7 @@ used by later sensitivity, evidence and alternative requests.
 | POST | `{{base_url}}/api/v1/alternatives` | Bounded finance-only comparisons |
 
 For the assessment POST, choose **Body → raw → JSON** and use the fictional
-[sample request](samples/applicant_a.json). Missing FICO must yield WITHHELD/null,
+[sample request](data/samples/applicant_a.json). Missing FICO must yield WITHHELD/null,
 not zero risk; negative or contradictory financial inputs give validation errors.
 See [the technical contract](TRD.md) for exact evidence/alternatives bodies.
 Development API documentation is optional local configuration, not a dependency
@@ -116,7 +126,7 @@ text files remain with the fonts.
 - [HOD demonstration](docs/hod-demonstration.md): exact fictional case, actual
   stored scientific metrics and limitations.
 - [Frontend guide](frontend/README.md): navigation, privacy and financial semantics.
-- [Research workflow](ml/s9_research/README.md): isolated experimental comparison;
+- [Research workflow](machine_learning/s9_research/README.md): isolated experimental comparison;
   its estimators are never selectable in the application.
 - [Optional future hosting](docs/FUTURE_HOSTING.md): separate approval gates;
   public deployment and Kaggle publication have not happened.

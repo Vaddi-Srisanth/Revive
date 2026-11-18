@@ -57,7 +57,7 @@ certification, causal effect or improvement in real lending is claimed.
 Use exact Python3.13.3 and the unchanged project requirements:
 
 ```bash
-python -m ml.s9_research --output artifacts/s9-research/unique-run-name --include-stacking --include-pca
+python -m machine_learning.s9_research --output artifacts/s9-research/unique-run-name --include-stacking --include-pca
 ```
 
 The existing private grant defaults to `data/s2-approvals/research.json`. The
@@ -143,8 +143,8 @@ the actual aggregate research measurements above.
 ## Focused verification
 
 ```bash
-python -m pytest ml/s9_research -q
-python -m ruff check ml/s9_research
+python -m pytest machine_learning/s9_research -q
+python -m ruff check machine_learning/s9_research
 ```
 
 Tests use labelled synthetic frames and temporary fixture paths. They cover

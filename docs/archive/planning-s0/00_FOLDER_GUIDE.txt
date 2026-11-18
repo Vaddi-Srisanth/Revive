@@ -1,22 +1,29 @@
 REVIVE FOLDER GUIDE — docs/archive/planning-s0
 
-The nine original S0 planning copies, kept together for history. Root documents are current.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
 
-HISTORICAL ONLY: old filenames/commands describe their original checkpoint.
-Follow root README.md, AGENTS.md and status.md for current operation.
+WHAT IS IN THIS FOLDER
 
-IMMEDIATE CONTENTS
-- AGENT_RULES.md — Historical S0 agent rules; current authority is root AGENTS.md.
-- APP_FLOW.md — Historical S0 planning copy; current authority is the same-named root document.
-- IMPLEMENTATION_PLAN.md — Historical S0 planning copy; current authority is the same-named root document.
-- ML_RESEARCH.md — Historical S0 planning copy; current authority is the same-named root document.
-- PRD.md — Historical S0 planning copy; current authority is the same-named root document.
-- slice-spec.md — Historical S0 planning copy; current authority is the same-named root document.
-- status.md — Historical S0 planning copy; current authority is the same-named root document.
-- TESTING.md — Historical S0 planning copy; current authority is the same-named root document.
-- TRD.md — Historical S0 planning copy; current authority is the same-named root document.
+AGENT_RULES.md — AGENTS.md — REVIVE Coding Agent Constitution
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+APP_FLOW.md — REVIVE — Application Flow, UX States and Demo Narrative
+
+IMPLEMENTATION_PLAN.md — REVIVE — Implementation Plan: Verified Vertical Slices
+
+ML_RESEARCH.md — REVIVE — ML Research Protocol and Dataset Contract
+
+PRD.md — REVIVE — Product Requirements Document (PRD)
+
+TESTING.md — REVIVE — Engineering, Scientific and Release Testing Protocol
+
+TRD.md — REVIVE — Technical Requirements & Architecture (TRD)
+
+slice-spec.md — REVIVE — ACTIVE SLICE SPECIFICATION
+
+status.md — REVIVE — Project Status and Decision Log
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

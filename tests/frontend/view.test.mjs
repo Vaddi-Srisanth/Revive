@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assessmentView, formatMoney, formatAssessmentTime, renderAssessment, renderInlineAssessment, renderResultsState} from '../../frontend/assets/js/results-view.js';
+import {assessmentView, explainAssessment, formatMoney, formatAssessmentTime, renderAssessment, renderInlineAssessment, renderResultsState} from '../../frontend/assets/js/results-view.js';
 
 // These fixtures are synthetic UI test responses, never application predictions.
 const result = (status = 'AVAILABLE', probability = 0) => ({
@@ -132,4 +132,24 @@ test('inline renderer keeps server text as text, without interpreting markup', (
   renderInlineAssessment(container, saved);
   assert.match(container.textContent, /<img src=x onerror=alert\(1\)>/);
   assert.equal(container.querySelectorAll('img').length, 0);
+});
+
+
+test('plain financial explanation uses actual validated numbers and separate policy reasons', () => {
+  const a = assessment(); a.request.annual_inc = 60000;
+  Object.assign(a.response.affordability, {emi_usd: 498.2146471927679, existing_monthly_debt_usd: 1000, combined_burden_pct: 29.96429294385536});
+  let text = explainAssessment(a);
+  assert.match(text.finance, /\$5,000.00/); assert.match(text.finance, /\$1,498.21/); assert.match(text.finance, /29.96%/);
+  assert.match(text.policy, /within REVIVE's illustrative 40%/);
+  a.response.eligibility.status = 'REVIEW'; text = explainAssessment(a);
+  assert.match(text.policy, /other evidence or support checks/);
+  a.response.eligibility.checks[0].result = 'REVIEW'; a.response.affordability.combined_burden_pct = 51.23456;
+  text = explainAssessment(a); assert.match(text.policy, /51.23%/); assert.match(text.policy, /does not establish inability/);
+});
+test('plain explanations preserve zero debt, missing income and withheld risk without inventing causes', () => {
+  const a = assessment(result('WITHHELD', null)); a.response.affordability.emi_usd = 400;
+  let text = explainAssessment(a); assert.match(text.evidence, /FICO/); assert.match(text.evidence, /payment remains available/);
+  a.request.annual_inc = null; text = explainAssessment(a); assert.match(text.finance, /Unknown values/); assert.doesNotMatch(text.finance, /\$0.00/);
+  a.request.annual_inc = 60000; a.response.affordability.combined_burden_pct = 8; text = explainAssessment(a);
+  assert.match(text.finance, /Existing monthly debt payments are \$0.00/);
 });

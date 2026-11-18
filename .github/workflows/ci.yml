@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - run: python -m pytest backend/tests ml tests/frontend -q
+      - run: python -m pytest backend/tests machine_learning tests/frontend -q
       # Node 24 expands its quoted glob itself, including on Windows PowerShell.
       - run: node --test "tests/frontend/*.test.mjs"
-      - run: python -m ruff check backend ml scripts tests/frontend
+      - run: python -m ruff check backend machine_learning local_execution tests/frontend

@@ -12,7 +12,7 @@ from backend.app.eligibility_policy import POLICY_VERSION
 from backend.app.schemas import MODEL_FEATURES
 from backend.app.web_app import FRONTEND_ASSETS, HTML_PAGES, create_web_app
 
-CASE = json.loads(Path("samples/applicant_a.json").read_text())
+CASE = json.loads(Path("data/samples/applicant_a.json").read_text())
 
 
 class FictionalBundle:
@@ -79,7 +79,7 @@ def test_only_enumerated_assets_have_correct_mime_and_cache(client, asset):
 
 @pytest.mark.parametrize("path", [
     "/frontend/", "/frontend/README.md", "/README.md", "/AGENTS.md", "/.git/config",
-    "/.env", "/samples/applicant_a.json", "/backend/app/main.py", "/ml/train_model.py",
+    "/.env", "/data/samples/applicant_a.json", "/backend/app/main.py", "/machine_learning/train_model.py",
     "/artifacts/revive_risk_pipeline.joblib", "/data/data_audit.json",
     "/model_manifest.json", "/revive_risk_pipeline.joblib", "/data_audit.json",
     "/assets/", "/assets/fonts/", "/assets/fonts/SOURCES.txt",

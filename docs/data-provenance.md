@@ -6,7 +6,7 @@
 
 | Gate component | Status |
 |---|---|
-| Archive identity and raw-data reproduction (accepted + rejected counts, cohort reconciliation) | **VERIFIED 2026-11-15** via the existing, unmodified `ml/audit_raw.py` |
+| Archive identity and raw-data reproduction (accepted + rejected counts, cohort reconciliation) | **VERIFIED 2026-11-15** via the existing, unmodified `machine_learning/audit_raw.py` |
 | Source licence evidence | **Redistributor label VERIFIED** (owner capture 2026-11-15: "CC0: Public Domain"); **upstream LendingClub rights NOT INDEPENDENTLY VERIFIED**; dataset version/date evidence PENDING ("Not specified" on page) |
 | Declared outcome-observation cutoff | **UNVERIFIED** — empirically bounded only (see §3) |
 
@@ -55,7 +55,7 @@
 
 ## 4. Defensibility of the REVIVE cohort — VERIFIED reconciliation
 
-The documented modelling cohort selects funded, resolved, 36-month loans issued 2011–2014 with exactly two terminal labels: `Fully Paid` (0) and `Charged Off` (1). The 2026-11-15 run of the existing, unmodified `ml/audit_raw.py` against the identified archive reproduced **every** documented figure exactly (report: `data/audit/accepted_report.json`, local and gitignored):
+The documented modelling cohort selects funded, resolved, 36-month loans issued 2011–2014 with exactly two terminal labels: `Fully Paid` (0) and `Charged Off` (1). The 2026-11-15 run of the existing, unmodified `machine_learning/audit_raw.py` against the identified archive reproduced **every** documented figure exactly (report: `data/audit/accepted_report.json`, local and gitignored):
 
 | Benchmark | Documented | Measured 2026-11-15 |
 |---|---|---|

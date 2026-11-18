@@ -1,5 +1,12 @@
 """Development/validation-only experiments. No production model or holdout reads."""
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Development/validation-only experiments. No production model or holdout reads.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import argparse
 import json
 from datetime import UTC, datetime
@@ -26,9 +33,15 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
 
-from ml.audit_raw import CATEGORIES, FEATURES, NUMERIC, sha256
-from ml.authorization import APPROVALS, training_inputs
-from ml.train_model import environment, load_data, partition, pipeline, probabilities
+from machine_learning.audit_raw import CATEGORIES, FEATURES, NUMERIC, sha256
+from machine_learning.authorization import APPROVALS, training_inputs
+from machine_learning.train_model import (
+    environment,
+    load_data,
+    partition,
+    pipeline,
+    probabilities,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_ROOT = ROOT / "artifacts" / "s9-research"

@@ -1,5 +1,12 @@
 """Offline streaming audit for the accepted Lending Club CSV."""
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Offline streaming audit for the accepted Lending Club CSV.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import argparse
 import csv
 import hashlib

@@ -23,6 +23,7 @@ function state(name) {
   for (const item of ['loading', 'empty', 'error', 'content']) show('evidence-' + item, item === name);
 }
 function clearDetails() { byId('evidence-validation-details')?.remove(); }
+// In plain English: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
 function cancel() { controller?.abort(); controller = null; clearTimeout(leaseTimer); }
 function empty(message = 'No original assessment or draft is available. Start with fictional inputs on Assessment.') {
   cancel(); source = null; sourceState = null; fallbackDeadline = null; clearEvidence(document); clearDetails();

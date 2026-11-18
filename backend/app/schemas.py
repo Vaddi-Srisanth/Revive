@@ -1,5 +1,11 @@
 """Typed API inputs and outputs. Unknown evidence stays null; numeric zero remains valid."""
 
+# HUMAN READING MAP
+# START HERE for exact API field names, units and allowed values.
+# AssessmentRequest validates incoming evidence; AssessmentResponse keeps risk, finance, policy and evidence separate.
+# Some types preserve earlier specifications; a type existing here does not mean a corresponding route is registered.
+# Strict types, forbidden extra fields and null semantics are part of the existing public contract.
+
 from fractions import Fraction
 from typing import Annotated, Literal, Self
 

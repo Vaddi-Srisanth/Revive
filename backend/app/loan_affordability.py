@@ -1,5 +1,11 @@
 """Pure USD loan calculations: monthly EMI, existing DTI, repayment cost and combined burden."""
 
+# HUMAN READING MAP
+# START HERE for deterministic money calculations, independent of the ML prediction.
+# monthly_emi computes reducing-balance payments; model_dti_pct concerns existing obligations only.
+# combined_burden_pct adds proposed EMI to existing debt once and converts annual income to monthly units.
+# Validate finite ranges first; keep full precision internally and round only when displaying.
+
 from math import expm1, isfinite, log1p
 
 

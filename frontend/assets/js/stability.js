@@ -44,6 +44,7 @@ function busy(value) {
   if (value) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
 }
 // Each edit advances a revision and aborts old work so a late response cannot overwrite new controls.
+// In plain English: Mark pending work obsolete and clear the associated result so late responses cannot appear current.
 function cancel(message = '') {
   workspace.clearSection?.('stability').catch(() => {});
   revision++; controller?.abort(); controller = null;

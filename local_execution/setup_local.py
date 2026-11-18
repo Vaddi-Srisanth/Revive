@@ -1,8 +1,14 @@
 """Prepare a native local environment and import only the trusted private bundle.
 
-Run ``python scripts/setup_local.py`` with Python 3.13.3. The ZIP is supplied
+Run ``python local_execution/setup_local.py`` with Python 3.13.3. The ZIP is supplied
 privately by the owner; this script never downloads a model or deserializes it.
 """
+
+# HUMAN READING MAP
+# START HERE for first installation, before the run_app command.
+# The owner supplies only the trusted private serving ZIP. Read and verify its approved files before writing.
+# Native environment creation is OS-aware; incompatible existing work is preserved rather than silently replaced.
+# The --check path verifies existing pins and file hashes offline without deserializing the model.
 
 import argparse
 import hashlib
@@ -205,7 +211,7 @@ def check_dependencies() -> None:
     """Check exact applicable package pins offline, including backend dependencies."""
     from packaging.requirements import Requirement
 
-    for path in (ROOT / "backend/requirements.txt", ROOT / "ml/requirements.txt"):
+    for path in (ROOT / "backend/requirements.txt", ROOT / "machine_learning/requirements.txt"):
         for line in path.read_text().splitlines():
             line = line.strip()
             if not line or line.startswith("#"):
@@ -249,10 +255,10 @@ def main(argv: list[str] | None = None) -> int:
             check_dependencies()
             import_private_bundle(read_private_zip(args.bundle), root=ROOT)
         print("REVIVE setup verified the pinned environment and all three trusted private files. No model was deserialized.")
-        print("Start the application: python scripts/run_app.py")
+        print("Start the application: python local_execution/run_app.py")
         return 0
     except ImportError:
-        print("REVIVE dependencies are missing. Run python scripts/setup_local.py with Python 3.13.3 and the trusted private ZIP.", file=sys.stderr)
+        print("REVIVE dependencies are missing. Run python local_execution/setup_local.py with Python 3.13.3 and the trusted private ZIP.", file=sys.stderr)
     except subprocess.CalledProcessError:
         print("REVIVE dependency installation/check failed. Check your network, Python 3.13.3 and available pinned wheels; TLS verification was not disabled.", file=sys.stderr)
     except (OSError, ValueError, subprocess.SubprocessError) as error:

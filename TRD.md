@@ -71,9 +71,9 @@ REVIVE/
 │   └── web_app.py               # exact frontend routes and safe headers
 ├── backend/tests/
 ├── frontend/                    # six HTML pages + CSS/fonts/vanilla JS
-├── ml/                          # frozen S2 methodology + isolated S9 research
-├── scripts/run_app.py           # one local UI/API entry point
-├── samples/applicant_a.json     # fictional readiness/demo request
+├── machine_learning/                          # frozen S2 methodology + isolated S9 research
+├── local_execution/run_app.py           # one local UI/API entry point
+├── data/samples/applicant_a.json     # fictional readiness/demo request
 ├── tests/frontend/              # component and contract regression
 ├── tests/postman/revive-local.postman_collection.json
 ├── docs/                        # walkthrough, design/HOD/archives
@@ -494,7 +494,7 @@ approved assets alongside the existing FastAPI business routes. It preserves
 `503 {"status":"unavailable"}`. It does not expose private paths or replace
 existing health behavior.
 
-The single entry point is `python scripts/run_app.py`, defaulting to loopback
+The single entry point is `python local_execution/run_app.py`, defaulting to loopback
 `http://127.0.0.1:8000`. The same origin serves frontend and API; JavaScript uses
 relative allowlisted API paths. There is no deployment-mode text file, dynamic
 hosted-origin configuration, second frontend server or new model loader. Existing
@@ -542,8 +542,8 @@ remain explicitly archived, not current startup commands.
 ## 10. Native local setup and optional hosting
 
 Use normal Python 3.13.3. On macOS, run
-`python3.13 scripts/setup_local.py`; on Windows, run
-`py -3.13 scripts/setup_local.py`. The owner separately supplies
+`python3.13 local_execution/setup_local.py`; on Windows, run
+`py -3.13 local_execution/setup_local.py`. The owner separately supplies
 `REVIVE_PRIVATE_MODEL.zip`, copied beside README or selected by `--bundle PATH`.
 Setup creates native `.venv-revive`, installs root `requirements.txt`, and imports
 only the approved three serving files after independent pinned SHA-256 checks.
@@ -551,7 +551,7 @@ It does not deserialize supplied bytes, train or upload.
 `--check` verifies existing setup without installation. Pulling source alone does
 not include the private model and must not be represented as prediction-ready.
 
-`python scripts/run_app.py` remains the single application entry point (use the
+`python local_execution/run_app.py` remains the single application entry point (use the
 platform Python prefix above when needed). It automatically uses `.venv-revive`
 and serves `http://127.0.0.1:8000/` with the existing API. See README for simple
 copy/setup/run instructions and the ordered local Postman collection. There is

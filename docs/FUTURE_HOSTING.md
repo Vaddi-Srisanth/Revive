@@ -1,6 +1,6 @@
 # Optional future hosting
 
-The academic application runs locally with `python scripts/run_app.py`; hosting
+The academic application runs locally with `python local_execution/run_app.py`; hosting
 is not required for its local demonstration or Postman checks. No public service,
 payment, source-visibility change, private model upload or Kaggle publication is
 authorized by the current cleanup.

@@ -9,9 +9,9 @@ from zipfile import ZipFile
 
 import pytest
 
-from ml import audit_raw, build_dataset
-from ml.audit_raw import FEATURES, AuditError, audit
-from ml.build_dataset import build
+from machine_learning import audit_raw, build_dataset
+from machine_learning.audit_raw import FEATURES, AuditError, audit
+from machine_learning.build_dataset import build
 
 MEMBER = "accepted.csv"
 FIELDS = (*FEATURES, "issue_d", "term", "loan_status", "id", "int_rate", "recoveries")

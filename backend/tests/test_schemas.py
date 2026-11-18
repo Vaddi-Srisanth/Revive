@@ -19,7 +19,7 @@ from backend.app.schemas import (
     StabilityResponse,
 )
 
-SAMPLES = Path(__file__).resolve().parents[2] / "samples"
+SAMPLES = Path(__file__).resolve().parents[2] / "data/samples"
 
 
 def test_fictional_samples():

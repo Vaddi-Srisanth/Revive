@@ -1,0 +1,15 @@
+REVIVE VIVA PREPARATION — OPEN THIS FIRST
+
+Srisanth: backend. Mahija: machine learning and data. Mahathi: frontend. Sipivistha: product, research, integration and local execution. These assignments were confirmed by the owner.
+
+READ FIRST
+REVIVE_[Name]_Viva_Preparation.docx — the member’s editable Word study guide. Each covers the full project, deeper specialization, 25 code exercises, 20 role questions, 15 cross-role questions, 15 difficult questions, spoken scripts, glossary and a revision sheet. Mahathi has a JavaScript beginner bridge.
+REVIVE_Viva_Questions.docx — the SAME common bank of 210 distinct questions, short/deeper answers and answered follow-ups for everyone.
+
+STUDY PACKAGES
+Srisanth.zip / Mahija.zip / Mahathi.zip / Sipivistha.zip — each contains exactly three top-level items: source_code/, the member’s Word guide and the common Word question bank. Source paths inside source_code/ match the project. These are lightweight study extracts, NOT runnable complete apps.
+REVIVE_Master_Viva_Documents.zip — exactly the four personal guides and the common question bank; no source repository.
+
+The shared architecture is frontend → FastAPI backend → trusted frozen pipeline and pure finance → genuine JSON → safe result display. Offline machine_learning never trains from a submitted form. local_execution starts the one local app. data/samples are fictional; private data and artifacts are excluded.
+
+Do not present this package as faculty sign-off, proof of fairness or a deployed prediction service. Keep limitations visible and use actual file/function references.

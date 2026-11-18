@@ -1,14 +1,18 @@
 REVIVE FOLDER GUIDE — backend
 
-The Python server and its automated checks.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
+Srisanth leads this component. It validates requests, loads the trusted model, calculates finance and returns independent risk/policy/evidence outputs.
 
-IMMEDIATE CONTENTS
-- __init__.py — Python package marker; business calculations and workflows live in the named modules.
-- app/ — The actual FastAPI server, frozen model loading, finance and decision-support rules.
-- requirements.txt — Existing exact pinned dependencies for this part of the project; root requirements includes them.
-- tests/ — Python checks for server behavior, formulas, missing evidence and safe page serving.
+WHAT IS IN THIS FOLDER
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+__init__.py — Backend package: the browser sends requests to the FastAPI application here.
+app/ — open its 00_FOLDER_GUIDE.txt for the next level.
+
+requirements.txt — Reference/configuration; read its title and comments before changing it.
+tests/ — open its 00_FOLDER_GUIDE.txt for the next level.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

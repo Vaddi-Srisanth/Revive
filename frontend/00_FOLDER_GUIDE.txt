@@ -1,18 +1,27 @@
 REVIVE FOLDER GUIDE — frontend
 
-The six HTML pages. Evidence Priority and Alternatives share one page, so there are seven experiences.
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
 
-This guide is for manual navigation in Finder or File Explorer.
-Open the named file in a text editor to read it; use the root README to run the app.
+Mahathi leads this component. HTML collects evidence; CSS controls appearance; JavaScript events and Fetch connect to FastAPI. It never trains or computes a risk prediction.
 
-IMMEDIATE CONTENTS
-- assessment.html — Loan Assessment form for the eleven model fields and finance sources.
-- assets/ — Files loaded by the HTML pages: appearance, fonts and JavaScript behavior.
-- explore.html — Evidence Priority and Responsible Alternatives, together on one page.
-- index.html — Overview and entry point to the fictional demonstration.
-- README.md — Browser setup, page behavior, financial semantics and privacy limitations.
-- report.html — Decision Report with current available sections and browser printing.
-- results.html — Historical risk or WITHHELD, separate policy and affordability results.
-- stability.html — Original versus hypothetical Decision Stability comparison.
+WHAT IS IN THIS FOLDER
 
-00_FOLDER_GUIDE.txt is this navigation note. It does not contain private model bytes or applicant data.
+README.md — REVIVE browser frontend — academic local application
+
+assessment.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+assets/ — open its 00_FOLDER_GUIDE.txt for the next level.
+
+explore.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+
+index.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+
+report.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+
+results.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+
+stability.html — A real browser page. Start at <main>, then find labelled form controls and the final module script.
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

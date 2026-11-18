@@ -6,9 +6,16 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from ml.audit_raw import FEATURES
-from ml.evaluate import evaluate
-from ml.train_model import SEED, load_data, partition, pipeline, sha256, train
+from machine_learning.audit_raw import FEATURES
+from machine_learning.evaluate import evaluate
+from machine_learning.train_model import (
+    SEED,
+    load_data,
+    partition,
+    pipeline,
+    sha256,
+    train,
+)
 
 
 def fixture(path: Path, seed: int, size: int = 80) -> Path:
@@ -33,7 +40,7 @@ def test_environment_records_the_actual_installed_distribution(monkeypatch, syst
                                                               expected):
     from importlib.metadata import PackageNotFoundError
 
-    from ml import train_model
+    from machine_learning import train_model
 
     def installed_version(name):
         if name == "xgboost-cpu" and not cpu_present:
@@ -51,7 +58,7 @@ def test_environment_records_the_actual_installed_distribution(monkeypatch, syst
 def test_missing_cpu_distribution_outside_macos_is_not_silently_substituted(monkeypatch, system):
     from importlib.metadata import PackageNotFoundError
 
-    from ml import train_model
+    from machine_learning import train_model
 
     def missing_distribution(_name):
         raise PackageNotFoundError("synthetic-missing-package")
@@ -133,7 +140,7 @@ def test_frozen_round_trip_and_hash_guards(tmp_path, monkeypatch):
     def unexpected_load(*args, **kwargs):
         pytest.fail("Joblib loaded before validation")
 
-    monkeypatch.setattr("ml.evaluate.joblib.load", unexpected_load)
+    monkeypatch.setattr("machine_learning.evaluate.joblib.load", unexpected_load)
     companion = output / "validation_indices.json"
     original_companion = companion.read_bytes()
     companion.write_bytes(original_companion + b"tamper")
@@ -154,7 +161,7 @@ def test_frozen_round_trip_and_hash_guards(tmp_path, monkeypatch):
 
 
 def test_selection_uses_inclusive_decimal_margins():
-    from ml.train_model import select_model
+    from machine_learning.train_model import select_model
 
     results = {
         "dummy": {"brier": 0.25, "average_precision": 0.25},
@@ -170,14 +177,14 @@ def test_selection_uses_inclusive_decimal_margins():
 
 
 def test_real_data_path_rejected_before_opening():
-    from ml.train_model import synthetic_input
+    from machine_learning.train_model import synthetic_input
 
     with pytest.raises(ValueError, match="real-data gate"):
         synthetic_input(Path("data/s1-review-splits/test.csv"))
 
 
 def test_output_escape(tmp_path, monkeypatch):
-    from ml import authorization
+    from machine_learning import authorization
 
     monkeypatch.setattr(authorization, "ARTIFACTS", tmp_path / "artifacts")
     assert authorization.output_path(tmp_path / "artifacts" / "run").name == "run"
@@ -188,7 +195,7 @@ def test_output_escape(tmp_path, monkeypatch):
 
 
 def test_register_consumes_authorization(tmp_path):
-    from ml.authorization import evaluate_once
+    from machine_learning.authorization import evaluate_once
 
     register = tmp_path / "register.jsonl"
     grant = {"manifest_sha256": "a" * 64, "test_sha256": "b" * 64, "authorization_id": "review"}
@@ -201,7 +208,7 @@ def test_register_consumes_authorization(tmp_path):
 
 
 def test_training_grant_never_reads_test(tmp_path, monkeypatch):
-    from ml import authorization
+    from machine_learning import authorization
 
     paths = {role: tmp_path / f"{role}.csv" for role in ("development", "validation", "test")}
     for role in ("development", "validation"):
@@ -245,7 +252,7 @@ def test_training_grant_never_reads_test(tmp_path, monkeypatch):
     ((.2, .4), (.21, .5), "logistic"),
 ])
 def test_selection_branches(logistic, boosted, winner):
-    from ml.train_model import select_model
+    from machine_learning.train_model import select_model
 
     def score(pair):
         return dict(zip(("brier", "average_precision"), pair, strict=True))
@@ -260,7 +267,7 @@ def test_selection_branches(logistic, boosted, winner):
 def test_reversed_positive_class():
     import numpy as np
 
-    from ml.train_model import probabilities
+    from machine_learning.train_model import probabilities
 
     class Reversed:
         classes_ = [1, 0]
@@ -277,8 +284,8 @@ def test_authorized_training_and_evaluation(tmp_path, monkeypatch):
 
     from sklearn.calibration import CalibratedClassifierCV
 
-    from ml import authorization, train_model
-    from ml import evaluate as evaluation
+    from machine_learning import authorization, train_model
+    from machine_learning import evaluate as evaluation
 
     data = tmp_path / "inputs"
     data.mkdir()
@@ -369,7 +376,7 @@ def test_authorized_training_and_evaluation(tmp_path, monkeypatch):
 
 
 def test_no_winner_keeps_evidence_without_artifact(tmp_path, monkeypatch):
-    from ml import train_model
+    from machine_learning import train_model
 
     paths = [fixture(tmp_path / f"{index}.csv", index) for index in range(3)]
     monkeypatch.setattr(train_model, "select_model", lambda results: None)
@@ -385,7 +392,7 @@ def test_artifact_link_escape(tmp_path, monkeypatch, root_link):
     import os
     import subprocess
 
-    from ml import authorization
+    from machine_learning import authorization
 
     root = tmp_path / "artifacts"
     outside = tmp_path / "outside"
@@ -418,7 +425,7 @@ def test_artifact_link_escape(tmp_path, monkeypatch, root_link):
 
 
 def test_real_holdout_cannot_be_reused_with_another_manifest(tmp_path):
-    from ml.authorization import evaluate_once
+    from machine_learning.authorization import evaluate_once
 
     register = tmp_path / "register.jsonl"
     grant = {"manifest_sha256": "a" * 64, "test_sha256": "b" * 64,
@@ -430,7 +437,7 @@ def test_real_holdout_cannot_be_reused_with_another_manifest(tmp_path):
 
 
 def test_interrupted_report_is_not_published(tmp_path, monkeypatch):
-    from ml import evaluate as evaluation
+    from machine_learning import evaluate as evaluation
 
     def interrupted(report, handle, **kwargs):
         handle.write("{")
@@ -443,7 +450,7 @@ def test_interrupted_report_is_not_published(tmp_path, monkeypatch):
 
 
 def test_malformed_register_fails_closed(tmp_path):
-    from ml.authorization import evaluate_once
+    from machine_learning.authorization import evaluate_once
 
     register = tmp_path / "register.jsonl"
     register.write_text('{"status":')
@@ -455,7 +462,7 @@ def test_malformed_register_fails_closed(tmp_path):
 
 
 def test_approval_path_checked_before_open(tmp_path, monkeypatch):
-    from ml import authorization
+    from machine_learning import authorization
 
     monkeypatch.setattr(authorization, "APPROVALS", tmp_path / "approvals", raising=False)
     with pytest.raises(ValueError, match="approval path"):

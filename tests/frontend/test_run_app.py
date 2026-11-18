@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts import run_app
+from local_execution import run_app
 
 
 @pytest.fixture(autouse=True)
@@ -61,7 +61,7 @@ def test_local_installation_keeps_both_original_dependency_specs():
     root = Path(__file__).resolve().parents[2]
     requirements = (root / "requirements.txt").read_text()
     assert "-r backend/requirements.txt" in requirements
-    assert "-r ml/requirements.txt" in requirements
+    assert "-r machine_learning/requirements.txt" in requirements
 
 
 def test_launcher_uses_native_setup_environment_without_activation(monkeypatch):

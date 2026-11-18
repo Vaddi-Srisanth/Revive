@@ -4,91 +4,345 @@
   assessment.js validates and sends JSON to FastAPI; this HTML contains no precomputed prediction.
 -->
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
-  <title>Loan Assessment · REVIVE</title>
-  <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="module" src="assets/js/assessment.js"></script>
-</head>
-<body data-page="assessment">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="app-shell">
-    <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
-    <aside class="workspace-rail" aria-label="Workspace sidebar">
-      <div class="rail-top">
-        <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark" aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
-        <button class="nav-toggle icon-button" type="button" data-nav-toggle aria-controls="workspace-navigation" aria-expanded="false" aria-label="Toggle workspace navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      </div>
-      <nav id="workspace-navigation" class="workspace-navigation" data-workspace-navigation aria-label="Main navigation">
-        <p class="rail-label">YOUR WORKSPACE</p>
-        <a class="nav-link" href="index.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a>
-<a class="nav-link is-current" href="assessment.html" data-page-link aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg><span>Loan Assessment</span><span class="nav-current-dot" aria-hidden="true"></span></a>
-<a class="nav-link" href="results.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Assessment Results</span></a>
-<a class="nav-link" href="stability.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 14l4-5 4 3 4-7"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="9" r="1"/><circle cx="16" cy="12" r="1"/></svg><span>Decision Stability</span></a>
-<a class="nav-link" href="explore.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 12 1.5 1.5L12 11M14 13h2m-8 5h8"/></svg><span>Evidence &amp; Alternatives</span></a>
-<a class="nav-link" href="report.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h8M8 20h5"/></svg><span>Decision Report</span></a>
-        <div class="rail-workspace">
-          <span class="workspace-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <p class="small-label">EDUCATIONAL MODE</p>
-          <p id="workspace-mode" class="workspace-mode">Fictional inputs only</p>
-          <p class="rail-note">A place to explore a loan assessment. No actual lending decisions.</p>
-          <button id="clear-workspace" class="button button-quiet clear-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1.5L20 8M4 16l2.3 2.5A7 7 0 0 0 17.9 17"/></svg><span>Clear workspace</span></button>
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description"
+      content="REVIVE is a fictional educational workspace for historical loan risk, illustrative eligibility and affordability.">
+    <title>Loan Assessment · REVIVE</title>
+    <!-- Local CSS and module scripts preserve the shared design and avoid external script dependencies. -->
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script type="module" src="assets/js/assessment.js"></script>
+  </head>
+
+  <body data-page="assessment">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <!-- Shared navigation and Clear workspace are wired by navigation.js and the page controller. -->
+      <aside class="workspace-rail" aria-label="Workspace sidebar">
+        <div class="rail-top">
+          <a class="brand" href="index.html" aria-label="REVIVE overview"><span class="brand-mark"
+              aria-hidden="true">r.</span><span>REVIVE<span class="brand-caption">LOAN INTELLIGENCE</span></span></a>
+          <button class="nav-toggle icon-button" type="button" data-nav-toggle aria-controls="workspace-navigation"
+            aria-expanded="false" aria-label="Toggle workspace navigation"><svg class="icon" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg></button>
         </div>
-      </nav>
-      <div class="rail-footer"><span class="small-dot" aria-hidden="true"></span><span>Built for thoughtful review</span><p>SDC PROJECT · REVIVE</p></div>
-    </aside>
-    <div class="workspace-main">
-      <header class="masthead">
-        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Loan Assessment</strong></div>
-        <div class="masthead-meta"><span class="research-label">US historical research</span><span id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span></div>
-      </header>
-      <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
-      <main id="main-content" class="page-content" tabindex="-1">
-        <noscript><div class="notice notice-error" role="alert">JavaScript is required to load metadata and run an assessment. Submission stays disabled until the application is ready. Financial inputs must never appear in a URL. Use fictional educational details only.</div></noscript>
+        <nav id="workspace-navigation" class="workspace-navigation" data-workspace-navigation
+          aria-label="Main navigation">
+          <p class="rail-label">YOUR WORKSPACE</p>
+          <a class="nav-link" href="index.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg><span>Overview</span></a>
+          <a class="nav-link is-current" href="assessment.html" data-page-link aria-current="page"><svg class="icon"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" />
+              <path d="M8 11h8M8 15h5" />
+            </svg><span>Loan Assessment</span><span class="nav-current-dot" aria-hidden="true"></span></a>
+          <a class="nav-link" href="results.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg><span>Assessment Results</span></a>
+          <a class="nav-link" href="stability.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M4 19V5M4 19h16M8 14l4-5 4 3 4-7" />
+              <circle cx="8" cy="14" r="1" />
+              <circle cx="12" cy="9" r="1" />
+              <circle cx="16" cy="12" r="1" />
+            </svg><span>Decision Stability</span></a>
+          <a class="nav-link" href="explore.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3" />
+              <rect x="9" y="2" width="6" height="5" rx="1" />
+              <path d="m8 12 1.5 1.5L12 11M14 13h2m-8 5h8" />
+            </svg><span>Evidence &amp; Alternatives</span></a>
+          <a class="nav-link" href="report.html" data-page-link><svg class="icon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 12h8M8 16h8M8 20h5" />
+            </svg><span>Decision Report</span></a>
+          <div class="rail-workspace">
+            <span class="workspace-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg></span>
+            <p class="small-label">EDUCATIONAL MODE</p>
+            <p id="workspace-mode" class="workspace-mode">Fictional inputs only</p>
+            <p class="rail-note">A place to explore a loan assessment. No actual lending decisions.</p>
+            <button id="clear-workspace" class="button button-quiet clear-button" type="button"><svg class="icon"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7v5h-5M4 17v-5h5" />
+                <path d="M6.1 7a7 7 0 0 1 11.6-1.5L20 8M4 16l2.3 2.5A7 7 0 0 0 17.9 17" />
+              </svg><span>Clear workspace</span></button>
+          </div>
+        </nav>
+        <div class="rail-footer"><span class="small-dot" aria-hidden="true"></span><span>Built for thoughtful
+            review</span>
+          <p>SDC PROJECT · REVIVE</p>
+        </div>
+      </aside>
+      <div class="workspace-main">
+        <header class="masthead">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider"
+              aria-hidden="true">/</span><strong>Loan Assessment</strong></div>
+          <div class="masthead-meta"><span class="research-label">US historical research</span><span
+              id="metadata-status" class="status-pill" role="status" aria-live="polite">Checking local backend…</span>
+          </div>
+        </header>
+        <!-- Main content keeps field errors, loading states and result announcements accessible by keyboard. -->
+        <main id="main-content" class="page-content" tabindex="-1">
+          <noscript>
+            <div class="notice notice-error" role="alert">JavaScript is required to load metadata and run an assessment.
+              Submission stays disabled until the application is ready. Financial inputs must never appear in a URL. Use
+              fictional educational details only.</div>
+          </noscript>
 
-<section class="page-heading compact-heading" aria-labelledby="page-title"><div><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> LOAN ASSESSMENT</p><h1 id="page-title">Start with the facts.</h1><p class="page-description">A careful assessment begins with evidence. Use fictional details and leave anything unverified blank.</p></div><span class="page-index">01 <span>/ APPLICATION</span></span></section>
-<div class="demo-banner"><div class="demo-banner-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg></div><div><strong>A fictional case. A real calculation.</strong><p>Load a clearly labeled demonstration applicant, then assess it using the local model.</p></div><button id="load-demo" class="button button-secondary" type="button">Load fictional demo</button></div>
-<div id="form-feedback" class="notice" role="status" aria-live="polite" hidden></div>
-<div class="assessment-layout"><!-- Native POST plus the initially disabled submit protect financial fields before JavaScript is ready. -->
-<form id="assessment-form" class="assessment-form" method="post" action="assessment.html" novalidate autocomplete="off"><div id="form-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
-<fieldset class="form-section"><legend><span class="section-number">01</span><span>Requested financing</span></legend><p class="section-intro">A fixed 36-month term keeps this application within the model’s research scope.</p><div class="field-grid financing-grid">
-<div class="field" ><label for="loan_amnt">Loan amount · USD</label><input id="loan_amnt" name="loan_amnt" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 15000" aria-describedby="help-loan_amnt error-loan_amnt"><p id="help-loan_amnt" class="field-help">The historical listed amount may reflect lender adjustment.</p><p id="error-loan_amnt" class="field-error" aria-live="polite"></p></div>
-<div class="field"><label for="term_months">Loan term · months</label><div class="readonly-input"><input id="term_months" name="term_months" type="number" value="36" readonly aria-describedby="help-term_months"><span>Fixed term</span></div><p id="help-term_months" class="field-help">36 months is the only supported scored term.</p></div>
-<div class="field"><label for="interest-rate">Annual interest rate · %</label><div class="readonly-input"><input id="interest-rate" type="number" readonly placeholder="Checking backend…" aria-describedby="help-interest-rate"><span>Illustrative APR</span></div><p id="help-interest-rate" class="field-help">Backend rate used for EMI: nominal annual interest on a reducing balance, with fees excluded. An educational assumption, not a lender quote.</p></div>
-<div class="field" ><label for="purpose">Loan purpose</label><select id="purpose" name="purpose" aria-describedby="help-purpose error-purpose"><option value="">Not known / not supplied</option></select><p id="help-purpose" class="field-help">Choose a purpose supported by the model metadata.</p><p id="error-purpose" class="field-error" aria-live="polite"></p></div>
-</div></fieldset>
-<fieldset class="form-section"><legend><span class="section-number">02</span><span>Income &amp; existing obligations</span></legend><p class="section-intro">Existing debt and the proposed loan payment are different parts of the assessment.</p><div class="field-grid">
-<div class="field" ><label for="annual_inc">Annual income · USD / year</label><input id="annual_inc" name="annual_inc" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 60000" aria-describedby="help-annual_inc error-annual_inc"><p id="help-annual_inc" class="field-help">Annual income before converting to monthly affordability.</p><p id="error-annual_inc" class="field-error" aria-live="polite"></p></div>
-<div class="field"><label for="debt-mode">How will you enter existing obligations?</label><select id="debt-mode" name="debt_mode" aria-describedby="help-debt_mode"><option value="debt">Calculate DTI from monthly debt payments</option><option value="dti">Enter a known DTI manually instead</option><option value="both">Advanced: check two manually supplied values</option></select><p id="help-debt_mode" class="field-help">DTI calculates automatically from annual income and monthly debt payments. Use manual entry only if you already know your DTI.</p></div>
-<div class="field" id="debt-field"><label for="existing_monthly_debt_usd">Existing monthly debt · USD / month</label><input id="existing_monthly_debt_usd" name="existing_monthly_debt_usd" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1000" aria-describedby="help-existing_monthly_debt_usd error-existing_monthly_debt_usd"><p id="help-existing_monthly_debt_usd" class="field-help">Qualifying obligations; exclude mortgage and this proposed loan.</p><p id="error-existing_monthly_debt_usd" class="field-error" aria-live="polite"></p></div>
-<div class="field" id="dti-field"><label for="dti">Existing debt-to-income ratio · %</label><input id="dti" name="dti" type="number" readonly inputmode="decimal" step="any" min="0" placeholder="Enter income and monthly debt above" aria-describedby="help-dti error-dti"><p id="help-dti" class="field-help">Percentage points: 20 means 20%. Excludes the proposed loan payment.</p><p id="error-dti" class="field-error" aria-live="polite"></p></div>
-</div></fieldset>
-<fieldset class="form-section"><legend><span class="section-number">03</span><span>Employment &amp; housing</span></legend><p class="section-intro">Use the source categories available from the local backend.</p><div class="field-grid">
-<div class="field" ><label for="emp_length">Employment length</label><select id="emp_length" name="emp_length" aria-describedby="help-emp_length error-emp_length"><option value="">Not known / not supplied</option></select><p id="help-emp_length" class="field-help">A blank value uses the model’s Unknown category, with a warning.</p><p id="error-emp_length" class="field-error" aria-live="polite"></p></div>
-<div class="field" ><label for="home_ownership">Home ownership</label><select id="home_ownership" name="home_ownership" aria-describedby="help-home_ownership error-home_ownership"><option value="">Not known / not supplied</option></select><p id="help-home_ownership" class="field-help">Missing housing evidence withholds the model score.</p><p id="error-home_ownership" class="field-error" aria-live="polite"></p></div>
-</div></fieldset>
-<fieldset class="form-section"><legend><span class="section-number">04</span><span>Credit-bureau evidence</span></legend><p class="section-intro">These are bureau attributes. Do not guess missing evidence. A known zero is valid.</p><div class="field-grid">
-<div class="field" ><label for="fico_range_low">FICO range · lower bound</label><input id="fico_range_low" name="fico_range_low" type="number" inputmode="numeric" step="1" min="300" max="850" placeholder="e.g. 680" aria-describedby="help-fico_range_low error-fico_range_low"><p id="help-fico_range_low" class="field-help">A FICO score from 300 to 850. Unknown evidence withholds the score.</p><p id="error-fico_range_low" class="field-error" aria-live="polite"></p></div>
-<div class="field" ><label for="revol_util">Revolving utilisation · %</label><input id="revol_util" name="revol_util" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 35" aria-describedby="help-revol_util error-revol_util"><p id="help-revol_util" class="field-help">May be left blank; fitted imputation will be explicitly disclosed.</p><p id="error-revol_util" class="field-error" aria-live="polite"></p></div>
-<div class="field" ><label for="delinq_2yrs">Delinquencies · past 2 years</label><input id="delinq_2yrs" name="delinq_2yrs" type="number" inputmode="numeric" step="1" min="0" placeholder="e.g. 0" aria-describedby="help-delinq_2yrs error-delinq_2yrs"><p id="help-delinq_2yrs" class="field-help">Number of delinquency events. Blank is unknown; 0 means none.</p><p id="error-delinq_2yrs" class="field-error" aria-live="polite"></p></div>
-<div class="field" ><label for="inq_last_6mths">Credit inquiries · past 6 months</label><input id="inq_last_6mths" name="inq_last_6mths" type="number" inputmode="numeric" step="1" min="0" placeholder="e.g. 1" aria-describedby="help-inq_last_6mths error-inq_last_6mths"><p id="help-inq_last_6mths" class="field-help">A whole-number count of recent inquiries.</p><p id="error-inq_last_6mths" class="field-error" aria-live="polite"></p></div>
-<div class="field" ><label for="open_acc">Open credit accounts</label><input id="open_acc" name="open_acc" type="number" inputmode="numeric" step="1" min="0" placeholder="e.g. 6" aria-describedby="help-open_acc error-open_acc"><p id="help-open_acc" class="field-help">A whole-number count of open credit accounts.</p><p id="error-open_acc" class="field-error" aria-live="polite"></p></div>
-</div></fieldset>
-<div class="form-submit-row"><p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Fictional educational inputs only.<br><span>Real applicant information must not be entered.</span></p><button id="submit-assessment" class="button button-primary" type="submit" disabled>Run assessment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-</form><aside class="assessment-aside" aria-label="Assessment guidance"><div class="aside-card"><p class="small-label">A THOUGHTFUL REVIEW</p><h2>Evidence first.<br>Context always.</h2><ol class="review-checklist"><li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Unknown stays unknown</strong><p>Blank fields never become invented zero values or guessed bureau evidence.</p></div></li><li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Different questions stay separate</strong><p>Model risk, illustrative policy and affordability each have their own answer.</p></div></li><li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>A score needs support</strong><p>Missing evidence or unfamiliar categories can withhold a prediction.</p></div></li></ol></div><div class="support-card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><h3>About model support</h3><p id="support-note">Support information will load from the backend. Values outside observed ranges are flagged for review, rather than silently changed.</p><button id="retry-metadata" class="button button-small button-secondary support-retry" type="button">Retry backend status</button></div><p class="aside-footnote">US historical funded, resolved loans · USD &amp; FICO · 36 months.<br>Not actual lender approval.</p></aside></div>
-<p id="inline-results-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-<!-- A browser without cross-page volatile handoff displays manual results here instead of persisting the profile. -->
-<section id="inline-results" class="inline-results" aria-labelledby="inline-results-heading" tabindex="-1" hidden><div class="section-heading"><div><p class="small-label">CURRENT WORKSPACE · IN MEMORY ONLY</p><h2 id="inline-results-heading">Current assessment</h2></div></div><div id="inline-results-body"></div></section>
+          <section class="page-heading compact-heading" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> LOAN ASSESSMENT</p>
+              <h1 id="page-title">Start with the facts.</h1>
+              <p class="page-description">A careful assessment begins with evidence. Use fictional details and leave
+                anything unverified blank.</p>
+            </div><span class="page-index">01 <span>/ APPLICATION</span></span>
+          </section>
+          <div class="demo-banner">
+            <div class="demo-banner-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
+                <rect x="8" y="2" width="8" height="4" rx="1" />
+                <path d="M8 11h8M8 15h5" />
+              </svg></div>
+            <div><strong>A fictional case. A real calculation.</strong>
+              <p>Load a clearly labeled demonstration applicant, then assess it using the local model.</p>
+            </div><button id="load-demo" class="button button-secondary" type="button">Load fictional demo</button>
+          </div>
+          <div id="form-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="assessment-layout">
+            <!-- Native POST plus the initially disabled submit protect financial fields before JavaScript is ready. -->
+            <form id="assessment-form" class="assessment-form" method="post" action="assessment.html" novalidate
+              autocomplete="off">
+              <div id="form-errors" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
+              <fieldset class="form-section">
+                <legend><span class="section-number">01</span><span>Requested financing</span></legend>
+                <p class="section-intro">A fixed 36-month term keeps this application within the model’s research scope.
+                </p>
+                <div class="field-grid financing-grid">
+                  <div class="field"><label for="loan_amnt">Loan amount · USD</label><input id="loan_amnt"
+                      name="loan_amnt" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 15000"
+                      aria-describedby="help-loan_amnt error-loan_amnt">
+                    <p id="help-loan_amnt" class="field-help">The money you want to borrow, in US dollars. Historical listed amounts may reflect lender adjustment.</p>
+                    <p id="error-loan_amnt" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="term_months">Loan term · months</label>
+                    <div class="readonly-input"><input id="term_months" name="term_months" type="number" value="36"
+                        readonly aria-describedby="help-term_months"><span>Fixed term</span></div>
+                    <p id="help-term_months" class="field-help">36 months is the only supported scored term.</p>
+                  </div>
+                  <div class="field"><label for="interest-rate">Annual interest rate · %</label>
+                    <div class="readonly-input"><input id="interest-rate" type="number" readonly
+                        placeholder="Checking backend…" aria-describedby="help-interest-rate"><span>Illustrative
+                        APR</span></div>
+                    <p id="help-interest-rate" class="field-help">Backend rate used for EMI: nominal annual interest on
+                      a reducing balance, with fees excluded. An educational assumption, not a lender quote.</p>
+                  </div>
+                  <div class="field"><label for="purpose">Loan purpose</label><select id="purpose" name="purpose"
+                      aria-describedby="help-purpose error-purpose">
+                      <option value="">Not known / not supplied</option>
+                    </select>
+                    <p id="help-purpose" class="field-help">The stated reason for borrowing, using a category supported by the historical model.</p>
+                    <p id="error-purpose" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="form-section">
+                <legend><span class="section-number">02</span><span>Income &amp; existing obligations</span></legend>
+                <p class="section-intro">Existin g debt and the proposed loan payment are different parts of the
+                  assessment.</p>
+                <div class="field-grid">
+                  <div class="field"><label for="annual_inc">Annual income · USD / year</label><input id="annual_inc"
+                      name="annual_inc" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 60000"
+                      aria-describedby="help-annual_inc error-annual_inc">
+                    <p id="help-annual_inc" class="field-help">Total yearly income before deductions, in US dollars. Divide by 12 to compare it with monthly payments.</p>
+                    <p id="error-annual_inc" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="debt-mode">How will you enter existing obligations?</label><select
+                      id="debt-mode" name="debt_mode" aria-describedby="help-debt_mode">
+                      <option value="debt">Calculate DTI from monthly debt payments</option>
+                      <option value="dti">Enter a known DTI manually instead</option>
+                      <option value="both">Advanced: check two manually supplied values</option>
+                    </select>
+                    <p id="help-debt_mode" class="field-help">DTI calculates automatically from annual income and
+                      monthly debt payments. Use manual entry only if you already know your DTI.</p>
+                  </div>
+                  <div class="field" id="debt-field"><label for="existing_monthly_debt_usd">Existing monthly debt · USD
+                      / month</label><input id="existing_monthly_debt_usd" name="existing_monthly_debt_usd"
+                      type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1000"
+                      aria-describedby="help-existing_monthly_debt_usd error-existing_monthly_debt_usd">
+                    <p id="help-existing_monthly_debt_usd" class="field-help">Payments already due each month on qualifying existing debts. Exclude mortgage payments and this proposed new loan.</p>
+                    <p id="error-existing_monthly_debt_usd" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field" id="dti-field"><label for="dti">Existing debt-to-income ratio · %</label><input
+                      id="dti" name="dti" type="number" readonly inputmode="decimal" step="any" min="0"
+                      placeholder="Enter income and monthly debt above" aria-describedby="help-dti error-dti">
+                    <p id="help-dti" class="field-help">Debt-to-Income ratio: the percentage of monthly income already used for qualifying existing debt payments. Excludes the proposed loan.</p>
+                    <p id="error-dti" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="form-section">
+                <legend><span class="section-number">03</span><span>Employment &amp; housing</span></legend>
+                <p class="section-intro">Use the source categories available from the local backend.</p>
+                <div class="field-grid">
+                  <div class="field"><label for="emp_length">Employment length</label><select id="emp_length"
+                      name="emp_length" aria-describedby="help-emp_length error-emp_length">
+                      <option value="">Not known / not supplied</option>
+                    </select>
+                    <p id="help-emp_length" class="field-help">How long the applicant has been employed, using the historical categories. Leave blank if unknown; it is not treated as zero years.</p>
+                    <p id="error-emp_length" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="home_ownership">Home ownership</label><select id="home_ownership"
+                      name="home_ownership" aria-describedby="help-home_ownership error-home_ownership">
+                      <option value="">Not known / not supplied</option>
+                    </select>
+                    <p id="help-home_ownership" class="field-help">The applicant’s housing situation, such as renting or owning. Missing housing evidence withholds historical risk.</p>
+                    <p id="error-home_ownership" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="form-section">
+                <legend><span class="section-number">04</span><span>Credit-bureau evidence</span></legend>
+                <p class="section-intro">These are bureau attributes. Do not guess missing evidence. A known zero is
+                  valid.</p>
+                <div class="field-grid">
+                  <div class="field"><label for="fico_range_low">FICO range · lower bound</label><input
+                      id="fico_range_low" name="fico_range_low" type="number" inputmode="numeric" step="1" min="300"
+                      max="850" placeholder="e.g. 680" aria-describedby="help-fico_range_low error-fico_range_low">
+                    <p id="help-fico_range_low" class="field-help">The lower end of a US FICO credit-score band (300–850). This is historical credit-score evidence, not an Indian CIBIL score. Missing it withholds historical risk.</p>
+                    <p id="error-fico_range_low" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="revol_util">Revolving utilisation · %</label><input id="revol_util"
+                      name="revol_util" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 35"
+                      aria-describedby="help-revol_util error-revol_util">
+                    <p id="help-revol_util" class="field-help">The percentage of available revolving credit currently used. Leave blank if unknown; the model’s fitted development-only imputation is disclosed.</p>
+                    <p id="error-revol_util" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="delinq_2yrs">Delinquencies · past 2 years</label><input
+                      id="delinq_2yrs" name="delinq_2yrs" type="number" inputmode="numeric" step="1" min="0"
+                      placeholder="e.g. 0" aria-describedby="help-delinq_2yrs error-delinq_2yrs">
+                    <p id="help-delinq_2yrs" class="field-help">How many recorded delinquency events occurred in the past two years. Zero means none; a blank means unknown.</p>
+                    <p id="error-delinq_2yrs" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="inq_last_6mths">Credit inquiries · past 6 months</label><input
+                      id="inq_last_6mths" name="inq_last_6mths" type="number" inputmode="numeric" step="1" min="0"
+                      placeholder="e.g. 1" aria-describedby="help-inq_last_6mths error-inq_last_6mths">
+                    <p id="help-inq_last_6mths" class="field-help">How many credit inquiries were recorded in the past six months. Zero is a known count; do not guess missing evidence.</p>
+                    <p id="error-inq_last_6mths" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field"><label for="open_acc">Open credit accounts</label><input id="open_acc"
+                      name="open_acc" type="number" inputmode="numeric" step="1" min="0" placeholder="e.g. 6"
+                      aria-describedby="help-open_acc error-open_acc">
+                    <p id="help-open_acc" class="field-help">How many credit accounts are open. This is a count, not an amount owed; zero and unknown have different meanings.</p>
+                    <p id="error-open_acc" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <div class="form-submit-row">
+                <p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg> Fictional educational inputs only.<br><span>Real applicant information must not be
+                    entered.</span></p><button id="submit-assessment" class="button button-primary" type="submit"
+                  disabled>Run assessment <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg></button>
+              </div>
+            </form>
+            <aside class="assessment-aside" aria-label="Assessment guidance">
+              <div class="aside-card">
+                <p class="small-label">A THOUGHTFUL REVIEW</p>
+                <h2>Evidence first.<br>Context always.</h2>
+                <ol class="review-checklist">
+                  <li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                      </svg></span>
+                    <div><strong>Unknown stays unknown</strong>
+                      <p>Blank fields never become invented zero values or guessed bureau evidence.</p>
+                    </div>
+                  </li>
+                  <li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                      </svg></span>
+                    <div><strong>Different questions stay separate</strong>
+                      <p>Model risk, illustrative policy and affordability each have their own answer.</p>
+                    </div>
+                  </li>
+                  <li><span class="check-marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                      </svg></span>
+                    <div><strong>A score needs support</strong>
+                      <p>Missing evidence or unfamiliar categories can withhold a prediction.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+              <div class="support-card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6M12 7h.01" />
+                </svg>
+                <h3>About model support</h3>
+                <p id="support-note">Support information will load from the backend. Values outside observed ranges are
+                  flagged for review, rather than silently changed.</p><button id="retry-metadata"
+                  class="button button-small button-secondary support-retry" type="button">Retry backend status</button>
+              </div>
+              <p class="aside-footnote">US historical funded, resolved loans · USD &amp; FICO · 36 months.<br>Not actual
+                lender approval.</p>
+            </aside>
+          </div>
+          <p id="inline-results-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <!-- A browser without cross-page volatile handoff displays manual results here instead of persisting the profile. -->
+          <section id="inline-results" class="inline-results" aria-labelledby="inline-results-heading" tabindex="-1"
+            hidden>
+            <div class="section-heading">
+              <div>
+                <p class="small-label">CURRENT WORKSPACE · IN MEMORY ONLY</p>
+                <h2 id="inline-results-heading">Current assessment</h2>
+              </div>
+            </div>
+            <div id="inline-results-body"></div>
+          </section>
 
-      </main>
-      <footer class="page-footer"><span>Research, with its limits in view.</span><span>REVIVE <span aria-hidden="true">/</span> Fictional educational use</span></footer>
+        </main>
+        <footer class="page-footer"><span>Research, with its limits in view.</span><span>REVIVE <span
+              aria-hidden="true">/</span> Fictional educational use</span></footer>
+      </div>
     </div>
-  </div>
-</body>
+  </body>
+
 </html>

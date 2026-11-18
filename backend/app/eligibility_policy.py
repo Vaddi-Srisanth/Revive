@@ -1,5 +1,11 @@
 """Illustrative affordability policy, independent of charge-off predictions."""
 
+# HUMAN READING MAP
+# START HERE for the illustrative policy assumptions, not bank approval.
+# APR is a fraction (0.12); BURDEN_GUIDELINE is percentage points (40).
+# assess_affordability returns structured checks separately from the historical model risk.
+# Missing evidence or excessive burden requests review; neither proves inability to repay.
+
 from .loan_affordability import combined_burden_pct, monthly_emi
 from .schemas import Affordability, AssessmentRequest, Eligibility, PolicyCheck
 

@@ -10,7 +10,7 @@ The app is one clear decision workflow, **not** a collection of disconnected AI 
 
 ### Academic local startup
 
-Run `python scripts/run_app.py` and open `http://127.0.0.1:8000`. One local
+Run `python local_execution/run_app.py` and open `http://127.0.0.1:8000`. One local
 FastAPI application serves the six HTML files/seven experiences and the existing
 API; there is no mode-selector screen, text switch, separate frontend server or
 cloud prerequisite. Preserve the approved visual identity and all genuine

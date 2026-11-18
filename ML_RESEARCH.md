@@ -270,7 +270,7 @@ loans. The observation cutoff is unknown, listed amounts may reflect lender
 adjustments, and decision-stage bureau timing is unverified. The owner
 approved a restricted educational demonstration. API support rules and
 illustrative affordability policy are deployment assumptions. See
-[the model card](ml/model_card.md).
+[the model card](machine_learning/model_card.md).
 
 ## Faculty submission roadmap
 
@@ -307,7 +307,7 @@ parameters, seeds, input hashes, runtime versions and limitations. PCA is an
 explicit optional experiment rather than an assumed improvement; do not conflate
 it with feature importance. Report unavailable data or infeasible experiments
 honestly. Details and actual run artifacts belong to the isolated
-[research workflow](ml/s9_research/README.md) and status.md.
+[research workflow](machine_learning/s9_research/README.md) and status.md.
 
 Experimental estimators/artifacts remain private, separate from serving bundles
 and disconnected from the live frontend/API. S9 never retrains, replaces or makes

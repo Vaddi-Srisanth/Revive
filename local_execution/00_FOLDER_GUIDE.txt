@@ -1,0 +1,21 @@
+REVIVE FOLDER GUIDE — local_execution
+
+OPEN THIS FILE FIRST
+This guide is for Finder/File Explorer and a plain text editor. No IDE is required.
+
+Sipivistha leads local execution, product/research integration and HOD demonstration. These utilities prepare and run the one local Python app.
+
+WHAT IS IN THIS FOLDER
+
+check_readiness.py — Non-persistent fictional HTTP smoke check, before sharing an approved live URL. Accept HTTPS or loopback HTTP only; never send a real applicant or credentials. This client does not provision files, start a cloud service or publish anything.
+Find these functions/symbols: NoRedirects, check_origin, smoke, main
+
+run_app.py — Run the complete local REVIVE application: python local_execution/run_app.py.
+Find these functions/symbols: local_port, main
+
+setup_local.py — Prepare a native local environment and import only the trusted private bundle. Run ``python local_execution/setup_local.py`` with Python 3.13.3. The ZIP is supplied privately by the owner; this script never downloads a model or deserializes it.
+Find these functions/symbols: environment_python, verify_native_environment, local_environment, read_private_zip, verified_bundle, serving_paths, safe_target, import_private_bundle, check_existing_bundle, install_requirements, check_dependencies, main
+
+HOW TO EXPLAIN THIS FOLDER
+Say what enters, what changes, what leaves, and which next component uses it.
+Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.

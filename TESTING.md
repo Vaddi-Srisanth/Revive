@@ -241,18 +241,18 @@ full-suite prerequisites, not required steps for the ordinary demo setup/run.
 macOS/Linux:
 
 ```bash
-.venv-revive/bin/python -m pytest backend/tests ml tests/frontend -q
+.venv-revive/bin/python -m pytest backend/tests machine_learning tests/frontend -q
 node --test tests/frontend/*.test.mjs
-.venv-revive/bin/python -m ruff check backend ml scripts tests/frontend
+.venv-revive/bin/python -m ruff check backend machine_learning local_execution tests/frontend
 .venv-revive/bin/python -m pip check
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\.venv-revive\Scripts\python.exe -m pytest backend/tests ml tests/frontend -q
+.\.venv-revive\Scripts\python.exe -m pytest backend/tests machine_learning tests/frontend -q
 node --test tests/frontend/*.test.mjs
-.\.venv-revive\Scripts\python.exe -m ruff check backend ml scripts tests/frontend
+.\.venv-revive\Scripts\python.exe -m ruff check backend machine_learning local_execution tests/frontend
 .\.venv-revive\Scripts\python.exe -m pip check
 ```
 
@@ -266,7 +266,7 @@ Maintain a **fast synthetic CI suite** that runs without Kaggle data and a **sep
 
 | ID | Check | Expected |
 |---|---|---|
-| CLEAN-01 | One local startup | `python scripts/run_app.py` serves six pages/seven experiences and FastAPI on loopback port 8000 |
+| CLEAN-01 | One local startup | `python local_execution/run_app.py` serves six pages/seven experiences and FastAPI on loopback port 8000 |
 | CLEAN-02 | Browser/Postman integration | Relative same-origin calls, genuine frozen inference, unchanged validation/WITHHELD/finance/error semantics |
 | CLEAN-03 | Static/privacy boundary | Explicit pages/assets only; model/data/source/private paths denied; no financial access logs or durable manual profiles |
 | CLEAN-04 | Clear source organization | Updated imports and feature/function walkthrough; no stale current launch/runtime configuration |

@@ -1,12 +1,19 @@
 """Build local, deterministic chronological CSV splits after reconciliation."""
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Build local, deterministic chronological CSV splits after reconciliation.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import argparse
 import csv
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ml.audit_raw import (
+from machine_learning.audit_raw import (
     EXPECTED,
     FEATURES,
     LABELS,

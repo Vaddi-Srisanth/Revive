@@ -1,5 +1,10 @@
 """Map assessment evidence to the historical predictor contract."""
 
+# HUMAN READING MAP
+# START HERE for existing-debt accounting and missing-input consequences.
+# prepare_evidence derives the missing side of consistent debt/DTI where possible and preserves required unknown evidence.
+# support_checks flags unfamiliar categories and observed-range warnings without clipping values or claiming validated OOD detection.
+
 from .loan_affordability import existing_monthly_debt_from_dti, model_dti_pct
 from .schemas import MODEL_FEATURES, AssessmentRequest
 

@@ -8,7 +8,7 @@ export const MODEL_FEATURES = Object.freeze([
   "fico_range_low", "delinq_2yrs", "revol_util", "inq_last_6mths", "open_acc",
 ]);
 
-// This immutable public sample matches samples/applicant_a.json and is never a real borrower record.
+// This immutable public sample matches data/samples/applicant_a.json and is never a real borrower record.
 export const FICTIONAL_APPLICANT = Object.freeze({
   term_months: 36, loan_amnt: 15000, annual_inc: 60000, dti: 20,
   existing_monthly_debt_usd: 1000, emp_length: "5 years", home_ownership: "RENT",
@@ -68,6 +68,7 @@ function inconsistentDebt(income, debt, dti) {
 }
 
 // Read only the selected debt source; hidden stale controls must not add obligations a second time.
+// In plain English: Convert form strings to exact typed API keys; blank evidence stays null and zero stays a known number.
 export function serializeApplication(values, debtMode = "debt") {
   const source = values && typeof values === "object" ? values : {};
   const errors = {};

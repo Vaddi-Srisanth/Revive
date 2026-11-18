@@ -4,6 +4,13 @@ The running application uses the already frozen model; it does not call these
 training commands. Real fitting requires the existing private authorization.
 """
 
+# HUMAN READING MAP
+# This is offline machine-learning/data source, not a browser prediction endpoint.
+# Offline S2 fitting and selection, retained for reproducibility and synthetic tests.
+# Read the named functions and the guarded CLI at the bottom; importing does not request real training.
+# Real data requires the existing authorization; do not reopen the consumed 2014 final holdout.
+# The running app uses the separate frozen artifact, which this organization task never rewrites.
+
 import argparse
 import json
 import platform
@@ -33,8 +40,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
 
-from ml.audit_raw import CATEGORIES, FEATURES, LABELS, NUMERIC, sha256
-from ml.authorization import output_path, reject_holdout_alias, training_inputs
+from machine_learning.audit_raw import CATEGORIES, FEATURES, LABELS, NUMERIC, sha256
+from machine_learning.authorization import (
+    output_path,
+    reject_holdout_alias,
+    training_inputs,
+)
 
 SEED = 42
 FOLDS = 3

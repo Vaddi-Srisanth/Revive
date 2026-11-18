@@ -109,6 +109,7 @@ export function buildEvidenceRequest(source, metadata, requestId) {
 }
 
 // Reuse the shared JSON transport; this endpoint returns evidence findings, not a new risk estimate.
+// In plain English: Request the backend evidence review with current assessment/version references.
 export async function getEvidencePriority(request, options = {}) {
   let response;
   try { response = await fetchJSON('/api/v1/evidence/priority', {...options, method: 'POST', body: request}); }
