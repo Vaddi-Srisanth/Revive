@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assessmentView, explainAssessment, formatMoney, formatAssessmentTime, renderAssessment, renderInlineAssessment, renderResultsState} from '../../frontend/assets/js/results-view.js';
+import {assessmentView, explainAssessment, formatMoney, formatAssessmentTime, formatProbabilityPercent, renderAssessment, renderInlineAssessment, renderResultsState} from '../../frontend/assets/js/results-view.js';
 
 // These fixtures are synthetic UI test responses, never application predictions.
 const result = (status = 'AVAILABLE', probability = 0) => ({
@@ -60,14 +60,14 @@ test('withheld view never turns null risk or absent finance into zero', () => {
   assert.equal(view.burden, 'Not available'); assert.equal(view.debt, '$0.00'); assert.match(view.action[0], /missing evidence/);
 });
 test('genuine zero probability stays available without an approval claim', () => {
-  const view = assessmentView(result('AVAILABLE', 0)); assert.equal(view.probability, '0.0%'); assert.match(view.riskDescription, /not an approval/);
+  const view = assessmentView(result('AVAILABLE', 0)); assert.equal(view.probability, '0.00%'); assert.match(view.riskDescription, /not an approval/);
 });
 test('render model rejects a fabricated available-null combination', () => assert.throws(() => assessmentView(result('AVAILABLE', null))));
 test('money rounds genuine server precision for presentation only', () => assert.equal(formatMoney(498.214647), '$498.21'));
 
 test('full renderer distinguishes real zero from withheld and hides irrelevant withholding reasons', () => {
   const doc = documentWithResults(); renderAssessment(doc, assessment());
-  assert.equal(doc.querySelector('#risk-value').textContent, '0.0%');
+  assert.equal(doc.querySelector('#risk-value').textContent, '0.00%');
   assert.equal(doc.querySelector('#risk-reasons').hidden, true);
   assert.equal(doc.querySelector('#risk-status').dataset.state, 'available');
   renderAssessment(doc, assessment(result('WITHHELD', null)));
@@ -152,4 +152,40 @@ test('plain explanations preserve zero debt, missing income and withheld risk wi
   a.request.annual_inc = null; text = explainAssessment(a); assert.match(text.finance, /Unknown values/); assert.doesNotMatch(text.finance, /\$0.00/);
   a.request.annual_inc = 60000; a.response.affordability.combined_burden_pct = 8; text = explainAssessment(a);
   assert.match(text.finance, /Existing monthly debt payments are \$0.00/);
+});
+
+test('formatProbabilityPercent shows exact zero as 0.00%', () => {
+  assert.equal(formatProbabilityPercent(0), '0.00%');
+});
+test('formatProbabilityPercent shows tiny positive probabilities as below threshold', () => {
+  assert.equal(formatProbabilityPercent(0.0001), '<0.1%');
+  assert.equal(formatProbabilityPercent(0.0004), '<0.1%');
+  assert.equal(formatProbabilityPercent(0.000999), '<0.1%');
+});
+test('formatProbabilityPercent shows exactly 0.001 as 0.10%', () => {
+  assert.equal(formatProbabilityPercent(0.001), '0.10%');
+});
+test('formatProbabilityPercent shows exactly 0.999 as 99.90%', () => {
+  assert.equal(formatProbabilityPercent(0.999), '99.90%');
+});
+test('formatProbabilityPercent formats the frozen reference probability', () => {
+  assert.equal(formatProbabilityPercent(0.1553717735807111), '15.54%');
+});
+test('formatProbabilityPercent formats mid values with two decimals', () => {
+  assert.equal(formatProbabilityPercent(0.5), '50.00%');
+});
+test('formatProbabilityPercent shows above-99.9-percent as greater-than threshold', () => {
+  assert.equal(formatProbabilityPercent(0.999001), '>99.9%');
+  assert.equal(formatProbabilityPercent(0.9995), '>99.9%');
+});
+test('formatProbabilityPercent shows exact one as 100.00%', () => {
+  assert.equal(formatProbabilityPercent(1), '100.00%');
+});
+test('formatProbabilityPercent keeps null and undefined as Withheld', () => {
+  assert.equal(formatProbabilityPercent(null), 'Withheld');
+  assert.equal(formatProbabilityPercent(undefined), 'Withheld');
+});
+test('formatProbabilityPercent rejects non-finite values', () => {
+  assert.equal(formatProbabilityPercent(NaN), 'Not available');
+  assert.equal(formatProbabilityPercent(Infinity), 'Not available');
 });

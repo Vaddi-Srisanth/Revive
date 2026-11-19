@@ -4,13 +4,13 @@
  */
 import {featureLabel} from './loan-contract.js';
 import {validateAssessmentResponse} from './api-client.js';
-import {formatAssessmentTime, formatMoney} from './results-view.js';
+import {formatAssessmentTime, formatMoney, formatProbabilityPercent} from './results-view.js';
 import {baselineControls} from './stability-model.js';
 
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const percent = (value) => finite(value) ? value.toFixed(2) + '%' : 'Not available';
 const riskValue = (assessment) => assessment.response.risk.status === 'AVAILABLE'
-  ? percent(assessment.response.risk.predicted_chargeoff_probability * 100) : 'Withheld';
+  ? formatProbabilityPercent(assessment.response.risk.predicted_chargeoff_probability) : 'Withheld';
 const signedMoney = (value) => {
   if (!finite(value)) return 'Not comparable';
   if (value !== 0 && Math.abs(value) < 0.005) return (value < 0 ? '−' : '+') + '<$0.01';

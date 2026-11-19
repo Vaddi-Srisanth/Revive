@@ -3,14 +3,14 @@
  * This file explains recorded outputs; it performs no fresh inference and does not certify a lending decision.
  */
 import {MODEL_FEATURES, featureLabel} from './loan-contract.js';
-import {assessmentView, explainAssessment, formatMoney} from './results-view.js';
+import {assessmentView, explainAssessment, formatMoney, formatProbabilityPercent} from './results-view.js';
 import {validateReportSnapshot} from './report-state.js';
 import {createAlternativesTable, describeAlternative, signedComparisonMoney, signedComparisonPp} from './alternatives-view.js';
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const money = value => finite(value) ? formatMoney(value) : 'Not available';
 const percent = value => finite(value) ? value.toFixed(2) + '%' : 'Not available';
-const risk = response => response.risk.status === 'AVAILABLE' ? percent(response.risk.predicted_chargeoff_probability * 100) : 'WITHHELD';
+const risk = response => response.risk.status === 'AVAILABLE' ? formatProbabilityPercent(response.risk.predicted_chargeoff_probability) : 'WITHHELD';
 const outputLabels = {HISTORICAL_RISK: 'Historical model risk', EMI: 'Illustrative EMI', COMBINED_BURDEN: 'Combined debt burden', ILLUSTRATIVE_ELIGIBILITY: 'Illustrative eligibility'};
 const effectLabels = {WITHHELD: 'withheld', UNAVAILABLE: 'unavailable', REVIEW: 'review needed', CAVEAT: 'caveat applies'};
 const sourceLabels = {'evidence-completeness': 'Evidence completeness rule', 'model-support': 'Model support check', 'affordability-policy': 'Illustrative affordability policy'};
