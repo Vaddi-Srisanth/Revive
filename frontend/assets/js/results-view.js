@@ -8,6 +8,19 @@ import {validateAssessmentResponse} from './api-client.js';
 const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 2});
 export const formatMoney = (value) => value === null || value === undefined ? 'Not available' : money.format(value);
 export const formatPercent = (value) => value === null || value === undefined ? 'Not available' : `${value.toFixed(1)}%`;
+
+// Format a raw model-risk probability (fraction 0 to 1) for display as a percentage.
+// Thresholds are applied to the raw fraction, not the multiplied percentage, so there is
+// no unit ambiguity: 0.001 raw = 0.1%, shown as '0.10%'; anything below shows '<0.1%'.
+export const formatProbabilityPercent = (rawProbability) => {
+  if (rawProbability === null || rawProbability === undefined) return 'Withheld';
+  if (typeof rawProbability !== 'number' || !Number.isFinite(rawProbability)) return 'Not available';
+  if (rawProbability === 0) return '0.00%';
+  if (rawProbability > 0 && rawProbability < 0.001) return '<0.1%';
+  if (rawProbability > 0.999 && rawProbability < 1) return '>99.9%';
+  if (rawProbability === 1) return '100.00%';
+  return `${(rawProbability * 100).toFixed(2)}%`;
+};
 export function formatAssessmentTime(value) {
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date.toLocaleString() : 'Not available';
@@ -52,7 +65,7 @@ export function assessmentView(response) {
   validateAssessmentResponse(response);
   const available = response.risk.status === 'AVAILABLE';
   return {
-    probability: available ? formatPercent(response.risk.predicted_chargeoff_probability * 100) : 'Withheld',
+    probability: available ? formatProbabilityPercent(response.risk.predicted_chargeoff_probability) : 'Withheld',
     riskDescription: available ? `The model estimates a historical charge-off probability of approximately ${(response.risk.predicted_chargeoff_probability * 100).toFixed(2)}% for this profile. This statistical estimate reflects patterns in historical US lending data, not a guarantee of future repayment. This is not an approval decision or a prediction validated for current applicants.` : 'No model probability is available for this assessment. Review the missing evidence and support warnings below.',
     reasons: response.risk.reason_codes.map((code) => REASONS[code] || code),
     emi: formatMoney(response.affordability.emi_usd), debt: formatMoney(response.affordability.existing_monthly_debt_usd),
