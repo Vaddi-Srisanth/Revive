@@ -19,3 +19,8 @@ Find these functions/symbols: environment_python, verify_native_environment, loc
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+setup_reviews.py - main starts the dedicated local MySQL instance.
+review_schema.py - initialize_schema provisions the review table and scoped user.
+run_reviews.py - main starts the loopback-only review app.
+run_demo.ps1 and run_demo.py - Start or reuse verified local REVIVE services and stop only launcher-owned processes.

@@ -16,3 +16,5 @@ tokens.css — Presentation rules only: layout, spacing, colors, focus or printi
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+review-records.css - Responsive layout for the fictional review page.

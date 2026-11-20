@@ -102,3 +102,5 @@ Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
 
 New shared explanation: describeAlternative(baseline, option) describes the actual returned amount and EMI changes. Both the screen and printable report reuse it; no risk calculation is added.
+
+review-records.js - recordPayload, reviewRequest, renderRecords and initReviewPage implement authorized CRUD and safe rendering.

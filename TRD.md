@@ -609,3 +609,20 @@ satisfies the local OpenAPI documentation check in section 12.
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
 S4 uses HTML, CSS and vanilla JavaScript. Fetch calls the existing S3 endpoints. Use DOM updates and event listeners, and serve pages over HTTP locally or HTTPS for release. See docs/s3.5-hosting.md for the same-origin plan and loader provisioning.
+
+
+## 13. Local fictional Review Records — November 20, 2026
+
+The database restriction in §3 governs the original inference and assessment flow. The owner-approved separate Review Records app uses 127.0.0.1:8001 and MySQL on 127.0.0.1:3307. The port-8000 app registers no review routes, and MySQL never gates health, readiness, inference or the original six pages.
+
+All review APIs require a generated local bearer token. Reject public Hosts, cross-origin browser requests and forwarded requests. Do not bind the review service to non-loopback or configure an ngrok tunnel to it. The app SQL user has SELECT, INSERT, UPDATE and DELETE on the review table alone. All JSON writes have size and field bounds. UTC timestamps are stored and transmitted without an offset. Input and response schemas omit credit scores, financial fields, assessment references and risk outputs.
+
+| Method and path | Behavior |
+| --- | --- |
+| POST /api/v1/review-records | Validated fictional label and optional notes. Return HTTP 201 with server-generated UUID and OPEN workflow. |
+| GET /api/v1/review-records | Bounded list ordered by newest creation time, with limit 1–50 and offset 0–10000. |
+| GET /api/v1/review-records/{id} | Return record or HTTP 404. |
+| PATCH /api/v1/review-records/{id} | Edit any supplied label, notes or workflow fields. Transition between OPEN and IN_REVIEW, or IN_REVIEW and CLOSED. Same status permits note edits. Invalid transitions return HTTP 409. |
+| DELETE /api/v1/review-records/{id} | Delete the selected record and return HTTP 204, or HTTP 404 for an unknown UUID. |
+
+Typed validation errors use HTTP 422. Missing or invalid credentials use HTTP 401. Database errors return HTTP 503 with a fixed message. See [local setup and faculty walkthrough](docs/REVIEW_RECORDS.md).

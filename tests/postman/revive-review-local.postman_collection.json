@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "REVIVE Local MySQL Review Records",
+    "description": "Run locally in order. Set review_access_token in a private Postman environment. This run creates and deletes one fictional record.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{review_access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.info.requestName === '01 - Read without credentials') pm.collectionVariables.unset('review_record_id');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Read without credentials",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/v1/review-records",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Create fictional record",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8001/api/v1/review-records",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicant_label\": \"Fictional Postman verification\",\n  \"review_notes\": \"Synthetic notes.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Server generated UUID', () => pm.expect(pm.response.json().id).to.match(/^[0-9a-f-]{36}$/));",
+              "pm.test('Starts OPEN', () => pm.expect(pm.response.json().workflow_status).to.eql('OPEN'));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('review_record_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - List records",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/v1/review-records?limit=50"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Bounded JSON array', () => { const rows = pm.response.json(); pm.expect(rows).to.be.an('array'); pm.expect(rows.length).to.be.at.most(50); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Read the created record",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Original fictional notes', () => pm.expect(pm.response.json().review_notes).to.eql('Synthetic notes.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Reject unauthenticated edit",
+      "request": {
+        "method": "PATCH",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_notes\": \"Unauthorized change.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Update notes and workflow",
+      "request": {
+        "method": "PATCH",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workflow_status\": \"IN_REVIEW\",\n  \"review_notes\": \"Updated fictional notes.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Workflow is IN_REVIEW', () => pm.expect(pm.response.json().workflow_status).to.eql('IN_REVIEW'));",
+              "pm.test('Notes were updated', () => pm.expect(pm.response.json().review_notes).to.eql('Updated fictional notes.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Read the committed update",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Committed update persisted', () => pm.expect(pm.response.json()).to.include({workflow_status: 'IN_REVIEW', review_notes: 'Updated fictional notes.'}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Reject unauthenticated deletion",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Delete created record",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Confirm deletion",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/v1/review-records/{{review_record_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.collectionVariables.unset('review_record_id');"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

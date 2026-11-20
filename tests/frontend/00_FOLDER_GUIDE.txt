@@ -49,3 +49,5 @@ view.test.mjs — Node regression tests with explicitly synthetic browser/API fi
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+review-records.test.mjs - Review Records form, Fetch, rendering and CRUD controller tests.

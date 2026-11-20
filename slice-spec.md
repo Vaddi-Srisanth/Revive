@@ -1,3 +1,9 @@
+# Active slice — Local fictional MySQL Review Records
+
+Owner-approved November 20, 2026. Implement on feature/mysql-review-records-crud from canonical b3eb46f. Add a dedicated FastAPI review service on 127.0.0.1:8001, a window-accessible Review Records page, and a dedicated MySQL 8.0 database on 127.0.0.1:3307. The store contains fictional scenario labels, notes, workflow status, generated IDs and timestamps. Never copy applicant fields, model scores, credit scores, financial records or assessment session state.
+
+Require a local bearer token for every CRUD route. Keep the review app off the port-8000 ngrok tunnel. Verify MySQL against the existing installed binaries, real persistence on restart, failure isolation, current public inference, frozen hashes and existing regressions. The owner authorizes a reviewed feature commit and local non-destructive merge into codex/academic-cleanup after verification and a backup ref, followed by full regression and hash checks. No deployment, push, model work or Kaggle changes. The following slices are historical.
+
 # Active work — HOD organization and viva preparation
 
 Owner-approved November 18, 2026. Work on `codex/hod-organization` from `97a1932`. Preserve the backed-up assessment formatting edit and all scientific artifacts. Organize source into frontend, backend, machine_learning, data and local_execution; improve plain-language explanations without changing model, finance or API contracts. Add detailed source comments and folder TXT guides.

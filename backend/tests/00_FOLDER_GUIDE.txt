@@ -31,3 +31,5 @@ Find these functions/symbols: FictionalBundle, client, assert_headers, test_six_
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+test_review_records.py - API protection, validation, error handling and real MySQL persistence tests.

@@ -349,3 +349,8 @@ Gate owner / approval:
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
 Verify the Kaggle URL, version, access and downloaded digests after publication. For S4 verify direct page loads, keyboard and responsive navigation, Fetch error states and stale-result invalidation, and a fictional browser-to-API assessment. If origins differ, test preflight from the actual frontend origin. Confirm the distinct Kaggle and API URLs in the handoff.
+
+
+## Local Review Records verification
+
+Install the optional dependencies in backend/requirements-review.txt and provision the dedicated loopback MySQL server before running backend/tests/test_review_records.py. Its live integration check skips when the dedicated configuration is absent. The existing suites remain independent of that MySQL server. Run tests/frontend/review-records.test.mjs for the UI controller, safe rendering and Fetch behavior. See [setup and evidence commands](docs/REVIEW_RECORDS.md).
