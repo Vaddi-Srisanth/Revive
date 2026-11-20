@@ -23,7 +23,7 @@ export class ApiError extends Error {
     this.fieldErrors = fieldErrors;
   }
 }
-const malformed = () => new ApiError("The API returned an unsupported response. Retry or check the local backend.", {code: "MALFORMED_RESPONSE"});
+const malformed = () => new ApiError("The API returned an unsupported response. Retry or check the backend.", {code: "MALFORMED_RESPONSE"});
 
 // Reject unsupported or contradictory response shapes before a renderer can display a probability.
 export function validateAssessmentResponse(value, {expectedModelVersion} = {}) {
@@ -94,7 +94,7 @@ function validationErrors(payload) {
 // All page features use this one transport: allowlisted relative route, JSON body and no browser credentials.
 // In plain English: Send a bounded request to an allowed backend route, check the HTTP response and parse JSON; errors do not create fallback risk.
 export async function fetchJSON(path, {method = "GET", body, signal, timeoutMs = 12000, fetchImpl = globalThis.fetch} = {}) {
-  if (!PATHS.has(path) || !["GET", "POST"].includes(method)) throw new ApiError("Unsupported local API route.", {code: "INVALID_ROUTE"});
+  if (!PATHS.has(path) || !["GET", "POST"].includes(method)) throw new ApiError("Unsupported API route.", {code: "INVALID_ROUTE"});
   // A single deadline covers the connection and response body; cancelling also rejects delayed mock/transport work.
   const controller = new AbortController();
   let timer, timedOut = false;
@@ -107,11 +107,18 @@ export async function fetchJSON(path, {method = "GET", body, signal, timeoutMs =
     controller.signal.addEventListener("abort", () => reject(aborted()), {once: true});
   });
   timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
+  // ngrok's free-domain interstitial can answer credential-free fetches with non-JSON.
+  const location = globalThis.location;
+  const ngrok = location?.protocol === "https:" && /\.ngrok-free\.(dev|app)$/.test(location.hostname);
   try {
     checkAborted();
     const response = await Promise.race([fetchImpl(path, {
       method, signal: controller.signal, credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
-      headers: {Accept: "application/json", ...(body === undefined ? {} : {"Content-Type": "application/json"})},
+      headers: {
+        Accept: "application/json",
+        ...(ngrok ? {"ngrok-skip-browser-warning": "1"} : {}),
+        ...(body === undefined ? {} : {"Content-Type": "application/json"}),
+      },
       ...(body === undefined ? {} : {body: JSON.stringify(body)}),
     }), abortPromise]);
     checkAborted();
@@ -135,7 +142,7 @@ export async function fetchJSON(path, {method = "GET", body, signal, timeoutMs =
   } catch (error) {
     checkAborted();
     if (error instanceof ApiError) throw error;
-    throw new ApiError("Cannot reach the local backend. Start the server and retry.", {code: "NETWORK_ERROR"});
+    throw new ApiError("Cannot reach the REVIVE API. Check the connection and retry.", {code: "NETWORK_ERROR"});
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", cancel);

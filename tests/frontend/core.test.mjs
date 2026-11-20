@@ -430,3 +430,30 @@ test("readiness superseded during a version write cannot publish its old metadat
     assert.equal(writes.length, count);
   });
 });
+
+test("ngrok HTTPS API fetches skip the interstitial and retain same-origin credential-free transport", async () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "location");
+  try {
+    for (const [protocol, hostname, expected] of [
+      ["https:", "example.ngrok-free.dev", "1"],
+      ["https:", "example.ngrok-free.app", "1"],
+      ["http:", "127.0.0.1", undefined],
+      ["https:", "example.ngrok-free.dev.example.org", undefined],
+    ]) {
+      Object.defineProperty(globalThis, "location", {configurable: true, value: {protocol, hostname}});
+      await fetchJSON("/api/v1/assess", {
+        method: "POST", body: {},
+        fetchImpl: async (path, options) => {
+          assert.equal(path, "/api/v1/assess");
+          assert.equal(options.credentials, "omit");
+          assert.equal(options.headers["ngrok-skip-browser-warning"], expected);
+          assert.equal(options.headers["Content-Type"], "application/json");
+          return new Response("{}", {headers: {"Content-Type": "application/json"}});
+        },
+      });
+    }
+  } finally {
+    if (original) Object.defineProperty(globalThis, "location", original);
+    else delete globalThis.location;
+  }
+});
