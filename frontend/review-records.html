@@ -38,7 +38,8 @@
       <section class="section-block" aria-labelledby="editor-heading">
         <h2 id="editor-heading">Create a record</h2>
         <form id="review-editor" class="review-form">
-          <fieldset id="review-fields" disabled>
+          <p id="review-save-help">You can draft a record now. Enter your access token and select Load records to enable saving.</p>
+          <fieldset id="review-fields">
             <label for="applicant-label">Fictional scenario label</label>
             <input id="applicant-label" required maxlength="64" placeholder="Fictional scenario A">
             <label for="review-notes">Review notes</label>
@@ -52,7 +53,7 @@
               </select>
             </div>
             <div class="button-row">
-              <button class="button button-primary" type="submit">Save record</button>
+              <button id="review-save" class="button button-primary" type="submit" aria-describedby="review-save-help" disabled>Save record</button>
               <button id="review-cancel" class="button button-secondary" type="button" hidden>Cancel edit</button>
             </div>
           </fieldset>

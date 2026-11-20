@@ -76,6 +76,8 @@ export function initReviewPage(doc = document, {
   if (!access) return;
   const fieldset = byId('review-fields');
   const editor = byId('review-editor');
+  const save = byId('review-save');
+  const saveHelp = byId('review-save-help');
   const list = byId('review-list');
   const empty = byId('review-empty');
   const announce = byId('review-status');
@@ -113,7 +115,9 @@ export function initReviewPage(doc = document, {
     } finally {
       busy = false;
       list.inert = false;
-      fieldset.disabled = !unlocked;
+      fieldset.disabled = false;
+      save.disabled = !unlocked;
+      saveHelp.hidden = unlocked;
       prev.disabled = !unlocked || offset === 0;
       next.disabled = !unlocked || !hasNext || offset >= 10000;
     }
@@ -173,7 +177,7 @@ export function initReviewPage(doc = document, {
       token = byId('review-token').value.trim();
       byId('review-token').value = '';
       unlocked = false;
-      resetEditor();
+      if (selected !== null) resetEditor();
       list.replaceChildren();
       empty.textContent = 'Enter the local access token to load records.';
       await load(0);

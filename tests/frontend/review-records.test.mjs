@@ -107,6 +107,44 @@ test('controller loads, creates, views, edits and confirms deletion with safe te
   assert.deepEqual(calls, ['GET', 'POST', 'GET', 'GET', 'GET', 'PATCH', 'GET', 'DELETE', 'GET', 'POST']);
 });
 
+test('unauthenticated users can draft but cannot save, and loading records preserves the draft', async () => {
+  const elements = new Map();
+  const field = id => {
+    if (!elements.has(id)) elements.set(id, new Element());
+    return elements.get(id);
+  };
+  field('review-fields').disabled = false;
+  field('review-save').disabled = true;
+  field('review-editor').reset = () => {
+    field('applicant-label').value = '';
+    field('review-notes').value = '';
+  };
+  const calls = [];
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  initReviewPage({getElementById: field}, {
+    request: async (token, method) => {
+      calls.push(method);
+      if (token !== 'test token') throw new Error('Unauthorized');
+      return [];
+    },
+  });
+  field('applicant-label').value = 'Fictional draft';
+  field('review-notes').value = 'Synthetic note';
+  field('review-editor').fire('submit');
+  assert.deepEqual(calls, []);
+  for (const token of ['incorrect', 'test token']) {
+    field('review-token').value = token;
+    field('review-access').fire('submit');
+    await settle();
+    assert.equal(field('review-fields').disabled, false);
+    assert.equal(field('review-save').disabled, token !== 'test token');
+    assert.equal(field('review-save-help').hidden, token === 'test token');
+    assert.equal(field('applicant-label').value, 'Fictional draft');
+    assert.equal(field('review-notes').value, 'Synthetic note');
+  }
+  assert.deepEqual(calls, ['GET', 'GET']);
+});
+
 test('confirmation dialog uses safe text and defaults to cancel', async () => {
   let close;
   const dialog = {
