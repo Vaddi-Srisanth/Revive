@@ -25,3 +25,5 @@ stability.html — A real browser page. Start at <main>, then find labelled form
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+review-records.html - Fictional Review Records editor and list, served by the dedicated loopback review app.

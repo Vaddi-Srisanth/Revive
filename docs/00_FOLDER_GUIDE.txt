@@ -38,3 +38,5 @@ slice-spec-s8.md — Active slice S8 — Deployment readiness and HOD demonstrat
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+REVIEW_RECORDS.md - Windows setup, demo steps, security boundary, code walkthrough and faculty questions.

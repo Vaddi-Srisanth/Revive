@@ -16,3 +16,5 @@ tests/ — open its 00_FOLDER_GUIDE.txt for the next level.
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+requirements-review.txt - Optional pinned dependencies for the local MySQL Review Records demonstration.

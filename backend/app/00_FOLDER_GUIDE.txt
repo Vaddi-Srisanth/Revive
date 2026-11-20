@@ -52,3 +52,5 @@ Find these functions/symbols: WebSecurityHeaders, public_file, create_web_app
 HOW TO EXPLAIN THIS FOLDER
 Say what enters, what changes, what leaves, and which next component uses it.
 Use fictional inputs only. A readable comment is not permission to retrain, publish, or change the frozen model.
+
+review_records.py - create_review_app, read_body and mysql_engine serve authenticated, fictional CRUD independently of inference.

@@ -161,3 +161,8 @@ A release is not ready until `TESTING.md` gates pass and `status.md` records evi
 Deadline: November 21, 2026. The submission requires a verifiable Kaggle Models URL and version. The live prediction API URL is separate. See docs/s3.5-academic.md.
 
 The faculty handoff requires the academic brief, verified Kaggle Models URL and version, and a working multi-page browser demonstration. See docs/s3.5-academic.md.
+
+
+## Owner-approved local Review Records demonstration
+
+The separate Review Records page supports CRUD for fictional scenario labels, notes and workflow statuses. It runs on loopback as an educational MySQL demonstration. Existing assessment and report flows remain volatile. See TRD §13 and the active slice.

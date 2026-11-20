@@ -1,5 +1,31 @@
 # REVIVE — Project Status and Decision Log
 
+## Local Review Records integration gate — November 20, 2026
+
+Owner authorized a feature commit and local merge with a backup of b3eb46f. The review service remains separate on port 8001 and MySQL on 3307. The browser uses same-origin fetch and the original navigation exposes the local link only on loopback. Review Records includes links back to all six original pages and an in-page confirmation dialog.
+
+Pre-merge evidence: 505 Python tests passed, five Windows symlink checks skipped, 44 existing Joblib/NumPy warnings. JavaScript reported 242 passed with a single test worker. Ruff, dependency consistency and diff checks passed. Real MySQL rollback and CRUD tests passed. The launcher verified and reused the three existing services without binding duplicate ports.
+
+Chrome verified real token access, create, view, refresh, edit to IN_REVIEW, a second refresh retaining both the status and notes, and confirmed deletion. The deleted UUID was independently queried in MySQL and was absent. The Review Records page linked back to local Overview, where its outgoing link target was confirmed. Browser automation ended while trying to follow that outgoing link because the browser URL could not be verified at that moment. The target loaded independently and is also covered by the localhost-only navigation test. No local Postman Desktop run or new screenshots were produced after browser automation stopped.
+
+Newman executed the new local CRUD collection with 10 requests and 17 passing assertions, the original local inference collection with 10 requests and 10 passing assertions, and the public collection with six requests and 27 passing assertions. The public review route returned 404 and unauthenticated local CRUD returned 401. A controlled shutdown of the dedicated MySQL instance returned 503 from review CRUD. Existing local and public inference stayed ready and Applicant A returned exactly 0.1553717735807111. MySQL was restored. All seven direct page routes returned 200.
+
+## Local MySQL Review Records — November 20, 2026
+
+Owner approved the separate local-only fictional persistence slice. Implemented on feature/mysql-review-records-crud at b3eb46f with uncommitted changes. No integration-owner closeout, push, merge, deployment, model changes or Kaggle actions.
+
+MySQL 8.0.46 binaries provisioned a dedicated server on 127.0.0.1:3307. The existing MySQL80 service on 3306 was left alone. The review API uses a separate loopback app on port 8001, a local bearer token for all CRUD operations, and a restricted four-grant SQL user. Only fictional scenario labels, notes, workflow, UUIDs and timestamps are stored.
+
+Verification:
+- PASS: .venv-revive/Scripts/python.exe -m pytest backend/tests machine_learning tests/frontend -q -rs with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. 505 passed, 5 skipped for Windows symlink permissions, 44 existing NumPy/Joblib warnings. Live MySQL test executed, including CRUD, separate app sessions, real rollback and unknown IDs.
+- PASS: node --test --test-concurrency=1 tests/frontend/*.test.mjs, 240 passed. Default worker fan-out hit a Windows process-spawn error.
+- PASS: Ruff, pip check and git diff --check.
+- PASS: Real MySQL row survived a review API process restart. Dedicated MySQL shutdown returned reviews HTTP 503 while local and public inference stayed ready and returned exact Applicant A probability 0.1553717735807111. Windows memory pressure interrupted the first database restart. After reducing the dedicated instance footprint and adding bounded retries, the recovery check passed with the saved edit retained and deletion returning 204, then 404. The existing inference app and MySQL80 service were never stopped.
+- PASS: Browser rendered the page, verified token-gated empty state, saved a fictional record, retrieved its notes, and saved an In review change. Browser automation ended at the confirmation step because it could not verify the active browser URL. Browser Delete confirmation acceptance was NOT RUN. The frontend controller test exercises both confirmation paths, and the browser-created test row was removed through the real authenticated API.
+- PASS: All six original page routes returned HTTP 200. Public review route returned 404. The unchanged public Postman collection passed 6 requests and 27 assertions in Newman.
+- PASS: Frozen Joblib SHA-256 0725261c57d40547ce3d603632f16c1ecb0593e6de5638d48304295b70fc04b5 and manifest SHA-256 4003c53f5f39212cd3a2f2e344d2a0eca67b9a885409b6385ac63dcb41166795 match before and after.
+
+See docs/REVIEW_RECORDS.md for the faculty demonstration. Optional packages are confined to requirements-review.txt. No production schema or existing API contract changed.
 ## HOD organization and study packages — November 18, 2026
 
 Prepared on `codex/hod-organization`. Owner has now approved committing the reviewed project and editable study documents and pushing them to the existing default `codex/academic-cleanup` branch; ZIP files and private artifacts remain excluded. The owner-approved roles are Srisanth (backend), Mahija (ML/data), Mahathi (frontend, beginner JavaScript support), and Sipivistha (product, integration and local execution).

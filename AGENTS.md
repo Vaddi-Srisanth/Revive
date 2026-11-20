@@ -150,3 +150,9 @@ The latest owner instruction authorizes a reviewed commit/push only to the
 existing Revive origin on `codex/academic-cleanup` after verification. Preserve
 all history/default branch/visibility and keep model data/credentials private.
 No merge, release, public deployment, payment or Kaggle publication is authorized.
+
+
+## Owner-approved local Review Records exception — November 20, 2026
+
+The active slice permits a separate loopback-only FastAPI/MySQL application for fictional labels, notes and workflow status. It adds no routes to the existing inference app. The v1 inference, volatile applicant-input and privacy rules continue to apply. Review Records never persists assessment inputs, credit scores, model outputs or real applicant data. Follow the active slice and TRD §13. Do not publish or tunnel the review service.
+The owner authorizes a local feature commit and merge into codex/academic-cleanup only after the Review Records integration tests pass and a backup ref is created. This integration authorizes no push or deployment.
