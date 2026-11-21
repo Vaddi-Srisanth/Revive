@@ -168,7 +168,7 @@ test('confirmation dialog uses safe text and defaults to cancel', async () => {
   assert.equal(await confirmed, true);
 });
 
-test('Review Records navigation appears only on localhost and precedes workspace controls', () => {
+test('Review Records navigation uses the public overview outside loopback', () => {
   const snapshots = Object.fromEntries(['document', 'location', 'window'].map(
     key => [key, Object.getOwnPropertyDescriptor(globalThis, key)],
   ));
@@ -192,13 +192,17 @@ test('Review Records navigation appears only on localhost and precedes workspace
     for (const [key, value] of Object.entries(values)) {
       Object.defineProperty(globalThis, key, {configurable: true, value});
     }
-    for (const hostname of ['example.ngrok-free.dev', 'localhost.example', '127.0.0.1']) {
+    for (const hostname of ['example.ngrok-free.dev', 'localhost.example', '127.0.0.1', 'localhost']) {
       Object.defineProperty(globalThis, 'location', {configurable: true, value: {hostname}});
       initNavigation();
     }
-    assert.equal(added.length, 1);
-    assert.equal(added[0].link.href, 'http://127.0.0.1:8001/review-records.html');
-    assert.equal(added[0].before, rail);
+    assert.deepEqual(added.map(({link}) => [link.href, link.textContent]), [
+      ['/index.html#review-records', 'Review Records overview'],
+      ['/index.html#review-records', 'Review Records overview'],
+      ['http://127.0.0.1:8001/review-records.html', 'Review Records'],
+      ['http://127.0.0.1:8001/review-records.html', 'Review Records'],
+    ]);
+    assert.ok(added.every(({before}) => before === rail));
   } finally {
     for (const [key, descriptor] of Object.entries(snapshots)) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);

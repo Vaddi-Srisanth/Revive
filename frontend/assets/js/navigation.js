@@ -24,11 +24,12 @@ export function initNavigation({onReset} = {}) {
     link.addEventListener('click', close);
   }
   // The opt-in review server is separate from the public inference origin.
-  if (navigation && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  if (navigation) {
+    const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
     const link = document.createElement('a');
     link.className = 'nav-link';
-    link.href = 'http://127.0.0.1:8001/review-records.html';
-    link.textContent = 'Review Records';
+    link.href = local ? 'http://127.0.0.1:8001/review-records.html' : '/index.html#review-records';
+    link.textContent = local ? 'Review Records' : 'Review Records overview';
     link.addEventListener('click', close);
     navigation.insertBefore(link, navigation.querySelector('.rail-workspace'));
   }
