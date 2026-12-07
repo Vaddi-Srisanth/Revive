@@ -1,4 +1,8 @@
-# Active slice — Local fictional MySQL Review Records
+# Active slice — SDC-I faculty readiness
+
+Owner-approved December 4, 2026. Align the existing educational workflow with the Credit Risk Evaluator, document the manual handoff with REVIVE-DEMO-A, and verify the faculty demo. Scope is UI guidance, documentation and regression verification. The existing local MySQL schema, API contracts, volatile assessment, and frozen model remain the implementation boundary. Leave edits in the working tree for review.
+
+# Completed slice — Local fictional MySQL Review Records
 
 Owner-approved November 20, 2026. Implement on feature/mysql-review-records-crud from canonical b3eb46f. Add a dedicated FastAPI review service on 127.0.0.1:8001, a window-accessible Review Records page, and a dedicated MySQL 8.0 database on 127.0.0.1:3307. The store contains fictional scenario labels, notes, workflow status, generated IDs and timestamps. Never copy applicant fields, model scores, credit scores, financial records or assessment session state.
 

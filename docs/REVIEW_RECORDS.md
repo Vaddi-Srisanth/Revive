@@ -14,7 +14,7 @@ Setup creates a dedicated data directory, starts MySQL at `127.0.0.1:3307`, crea
 
 1. Keep the original app on port 8000 if you also want to demonstrate assessment. Open [Review Records locally](http://127.0.0.1:8001/review-records.html), or use the Review Records link in the local overview navigation.
 2. Privately copy the access token with the PowerShell command below. Paste it into **Access token**, select **Load records**, then clear the clipboard. Keep the token out of screenshots and do not open any tunnel to port 8001 or 3307. The page keeps the token in JavaScript memory, so a browser refresh requires re-entry.
-3. Create **Fictional scenario A** with **Review the fictional scenario summary.** It starts Open. Select View and show the notes. Select Edit, change the notes, select In review, and save.
+3. Create **REVIVE-DEMO-A** with **Review the fictional scenario summary.** It starts Open. Select View and show the notes. Select Edit, change the notes, select In review, and save.
 4. Refresh, re-enter the token and show that the update persisted. Select Delete, confirm, and show the empty list. Keep any unrelated demo rows intact.
 5. The original assessment app can still run Applicant A and return `0.1553717735807111` even if the review database is unavailable.
 
@@ -71,8 +71,7 @@ Select the environment, then choose **Run**, **Functional**, **Local**, and run
 all ten requests in order. The collection targets 127.0.0.1:8001, creates one
 fictional row, checks authorization and persistence, then deletes that row.
 
-For the viva, Sipivistha can open Overview on port 8000 and show that Review
-Records appears only in local navigation. Use the Review Records page to
+For the viva, open Overview on port 8000. The local navigation opens functional Review Records, while public navigation opens an informational overview. The Credit Risk Evaluator enters the case label and observations manually. The MySQL row contains no assessment snapshot or Decision Report. Use the Review Records page to
 create, view, refresh, edit, refresh again, cancel a deletion, then confirm it.
 Explain the distinct browser origins, local bearer authentication and the
 SQLAlchemy transaction. Run the public inference collection separately to

@@ -1,5 +1,15 @@
 # REVIVE — Project Status and Decision Log
 
+## SDC-I faculty readiness — December 4, 2026
+
+Credit Risk Evaluator guidance and the manual `REVIVE-DEMO-A` handoff are
+prepared for owner review. See the [faculty walkthrough](docs/SDC_I_FINAL_REVIEW_DEMO.md).
+The local launcher brought inference, Review Records and MySQL online.
+After startup, the full Python regression run passed 505 tests and skipped
+five Windows symlink checks. The JavaScript suite passed 244 tests. The local
+browser rendered Applicant A at 15.54%, loaded the current Decision Report and
+followed the local Review Records link. All three frozen artifact hashes matched.
+
 ## Local Review Records integration gate — November 20, 2026
 
 Owner authorized a feature commit and local merge with a backup of b3eb46f. The review service remains separate on port 8001 and MySQL on 3307. The browser uses same-origin fetch and the original navigation exposes the local link only on loopback. Review Records includes links back to all six original pages and an in-page confirmation dialog.

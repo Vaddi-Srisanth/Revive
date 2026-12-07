@@ -5,6 +5,8 @@ and illustrative loan affordability. A vanilla JavaScript frontend calls FastAPI
 which uses one trusted frozen Logistic Regression model. It is not a lending
 service, an approval guarantee or a model validated for Indian applicants.
 
+The primary operator is the **Credit Risk Evaluator**, working with fictional cases. Review evidence, historical risk, affordability and hypothetical alternatives, then manually save observations and workflow status in local MySQL Review Records. Generate the Decision Report from the current assessment workspace. See the [SDC-I faculty demo](docs/SDC_I_FINAL_REVIEW_DEMO.md).
+
 ## Find the code by responsibility
 
 - `frontend/`: HTML pages, shared CSS, browser events, Fetch and safe result rendering.

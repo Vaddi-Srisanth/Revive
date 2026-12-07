@@ -76,3 +76,4 @@ byId('print-report').addEventListener('click', async () => {
 window.addEventListener('pagehide', () => { active = false; epoch++; empty(); workspace.close(); }, {once: true});
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && snapshot) verify().catch(() => empty()); });
 await load();
+

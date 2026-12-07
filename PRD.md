@@ -9,7 +9,7 @@
 
 ## 1. Mission and non-negotiable problem fit
 
-Build a **publicly accessible, working decision-support application** for a loan officer or financial reviewer to:
+Build a **publicly accessible, working decision-support application** for a Credit Risk Evaluator reviewing fictional cases to:
 1. assess applicant eligibility against an **explicit illustrative product policy**;
 2. estimate **historical charge-off risk** using a trained, saved, calibrated ML pipeline evaluated on funded Lending Club loans;
 3. explain which application-time features influence model predictions, where supported;
@@ -35,10 +35,10 @@ Unlike a prediction-only model dashboard, REVIVE connects a single applicant inp
 
 | Persona | Primary job | Success condition |
 |---|---|---|
-| Loan review officer (demo persona) | Review application and communicate limitations | Can distinguish eligibility rule outcomes from trained-model risk |
+| Credit Risk Evaluator (primary operator) | Review application and communicate limitations | Can distinguish eligibility rule outcomes from trained-model risk |
 | Applicant (read-only demonstration) | Understand payment capacity and evidence needed | Sees transparent explanations; no guaranteed approval language |
-| Hackathon evaluator | Test system with inputs, inspect provenance and reproduce results | Functional public URL, API docs, local Postman tests, reproducible ML report |
-| Team/ML reviewer | Audit data, drift, and performance claims | Dataset/cohort provenance, frozen model versions, calibration results |
+| SDC-I faculty evaluator | Test system with inputs, inspect provenance and reproduce results | Functional public URL, API docs, local Postman tests, reproducible ML report |
+| Student maintainer / ML reviewer | Audit data, drift, and performance claims | Dataset/cohort provenance, frozen model versions, calibration results |
 
 **Platform:** Desktop-first responsive web UI; mobile legible. **Default currency:** USD everywhere. **Primary term:** 36 months. **Data entry:** application-stage financial and credit bureau attributes. **Accessibility:** readable contrast, descriptive labels, keyboard access, text equivalents for chart signals.
 

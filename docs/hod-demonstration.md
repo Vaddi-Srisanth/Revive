@@ -20,11 +20,7 @@ rules explain illustrative policy, and financial calculations show monthly
 payments and combined obligations. The reviewer can then explore sensitivity,
 evidence gaps and smaller financing amounts without inventing approval.
 
-The primary audience is the HOD/SDC faculty evaluator inspecting a working
-student project. Students and technical reviewers need reproducible contracts,
-stored scientific evidence and clear limitations. A fictional loan-reviewer
-persona explains the workflow; no bank, borrower onboarding, bureau connection
-or actual lending decision is implemented.
+The primary operator is the Credit Risk Evaluator reviewing a fictional case. Faculty assess the prototype, and students develop and demonstrate it. The evaluator manually saves notes and workflow status in local MySQL under `REVIVE-DEMO-A` for Applicant A. The Decision Report uses the current assessment workspace. See the [SDC-I faculty demo](SDC_I_FINAL_REVIEW_DEMO.md).
 
 ## What the model takes and returns
 
